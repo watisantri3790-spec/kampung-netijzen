@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Kampung Netijzen publik · watermark diperbarui 25 Desember 2026 · Episode 3 tayang 25 Desember 2026 11.29 FB / 11.30 IG WIB: joglo susun 5 lantai usul Skyscraper Ordinary sudah berdiri di lahan kosong bekas danau lama di barat daya alun-alun dengan papan kecil “Joglo Susun 5 Lantai”, kata kunci JOGLO · sapaan antar karakter menyebut nama lawan bicara (ke Pak Kades “Halo, Pak Kades!”, ke warga lain “Halo, nama warga!”), tanpa halo warga · daftar warga jadi menu pencarian saja · kualitas grafik disamakan persis web pantauan · warga tercatat 6 dan bergerak hidup keliling desa · warga baru cooyy_01 petak 15 · Ijjad petak 51 · petak 36 dan 42 kosong · cca dinyatakan meninggal dunia · aturan baru 25 Desember 2026: usul bangunan hanya dibangun bila dukungan mencapai ambang minimal max(5, 10% jumlah warga dibulatkan ke atas) — 6 warga jadi minimal 5 dukungan; bila banyak usul, yang dibangun usul dukungan terbanyak dan tetap harus capai ambang · mode Gerakkan Karakterku: warga login nama user + kode rahasia (PBKDF2-HMAC-SHA256 600.000 iterasi bergaram saja di sumber, tanpa kode polos), joystick/WASD, kamera ikut, sapa, mancing di waduk/sungai dengan peluang tangkapan kecil 60%/sedang 30%/besar 10%, hasil pancingan dijual ke KopDes kecil 0,5/sedang 1/besar 2 koin lewat klaim komentar maksimal 5 ikan terjual per warga per hari (sudah terjual hari ini dihitung dari localStorage bertanggal per warga login, Jual Ikan hanya menjual sampai sisa kuota hari ini dan kelebihannya tetap di inventaris buat besok, sisa kuota tampil di panel), alat pancing di katalog KopDes 3 koin (alat_pancing) · tani + lumbung desa: Lumbung Desa berpapan nama di tanah terbuka utara teras sawah teratas (pusat x=30, z=-167,5, menghadap selatan ke sawah) dekat sawah terasering timur waduk, bebas tumpang tindih sawah/waduk/sungai/jalan/petak, grafis sama kedua web · aturan tani: warga pemilik sawah beli benih KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), tanam, panen 3 hari, hasil panen dijual ke KopDes 2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti · panel Tani & Lumbung di mode login: pilih benih yang dimiliki/sudah dibeli lewat komentar + petak sawah, tanggal tanam localStorage per warga, status tumbuh/siap panen setelah 3 hari, tombol Panen lalu pilihan Jual ke KopDes (teks klaim komentar siap salin format: Jual panen ke KopDes: [tanaman] X, total T koin) atau Simpan di Lumbung (inventaris lumbung localStorage per warga, bisa dijual nanti dari panel), visual tanaman tumbuh di sawah tahap kecil→hijau→siap panen · Tabungan Desa: 29 koin (like bersih 15 + komentar 1 + share 3 + pembelian KopDes 10 = 29; like +0,5, 5 komentar +1, share +3, dan pembelian KopDes masuk dana desa sama besar, kata kunci tidak masuk dana, KopDes membeli ikan/panen warga dibayar dari dana desa, saldo warga tidak diubah) terpaku di papan pengumuman sebagai Total Dana Desa: 29 koin · layout full screen 100dvh + menu hamburger: judul kecil melayang, panel menu berisi Gerakkan Karakterku/login, Cari Warga, KopDes + Tabungan Desa 29 koin, Papan Pengumuman, Aturan Desa, Unduh APK Android, musik on/off, isi lama di drawer buka-tutup yang scroll sendiri, joystick/tombol game tetap melayang saat login, identik kedua web · duduk santai: tombol Duduk Santai/Berdiri, duduk di bangku alun-alun terdekat bila dekat atau duduk santai di tanah, berdiri lagi lewat tombol Berdiri atau dorongan analog, warga otomatis sesekali duduk saat berhenti dan tidak saat hujan · tombol Sapa menyapa warga/Pak Kades terdekat dalam radius wajar dengan namanya sambil melambai dan dibalas lambaian menyebut nama penyapa, kalau belum ada yang dekat gelembung Halo! plus arahan mendekat, tidak ada sapaan menyebut nama sendiri · analog floating halus hanya di area 1/3 kiri bawah layar (lebar 1/3 × tinggi 1/3), muncul di titik sentuh jempol di dalam area itu mengikuti geseran jempol dan kembali saat dilepas, sentuh di luar area itu memutar kamera bukan analog, deadzone kecil, kecepatan sebanding dorongan (pelan jalan, penuh lari), akselerasi/deselerasi mulus, belok mulus, kamera follow halus · masuk-keluar bangunan: Balai Warga/KopDes/joglo/lumbung desa bangunan umum siapa saja boleh masuk, rumah Muhammad menengah ke bawah (10 koin) pemilik bebas dan warga lain wajib minta izin di gerbang (pemilik dekat/di rumah menyilakan menyebut nama tamu, pemilik jauh menolak sopan), interior bersekat pintu antarruang sesuai tingkatan rumah KopDes sederhana 5/menengah ke bawah 10/menengah 20/tingkat 25/menengah ke atas 40/mewah 75/sultan 150 dengan nama tingkatan tampil saat masuk, analog jalan antarruang, collision dinding/sekat/perabot, warga otomatis sesekali masuk Balai/rumah sendiri -->
+<!-- Kampung Netijzen publik · watermark diperbarui 25 Desember 2026 · Episode 3 tayang 25 Desember 2026 11.29 FB / 11.30 IG WIB: joglo susun 5 lantai usul Skyscraper Ordinary sudah berdiri di lahan kosong bekas danau lama di barat daya alun-alun dengan papan kecil “Joglo Susun 5 Lantai”, kata kunci JOGLO · sapaan antar karakter menyebut nama lawan bicara (ke Pak Kades “Halo, Pak Kades!”, ke warga lain “Halo, nama warga!”), tanpa halo warga · daftar warga jadi menu pencarian saja · kualitas grafik disamakan persis web pantauan · warga tercatat 6 dan bergerak hidup keliling desa · warga baru cooyy_01 petak 15 · Ijjad petak 51 · petak 36 dan 42 kosong · cca dinyatakan meninggal dunia · aturan baru 25 Desember 2026: usul bangunan hanya dibangun bila dukungan mencapai ambang minimal max(5, 10% jumlah warga dibulatkan ke atas) — 6 warga jadi minimal 5 dukungan; bila banyak usul, yang dibangun usul dukungan terbanyak dan tetap harus capai ambang · mode Gerakkan Karakterku: warga login nama user + kode rahasia dicek server login (token sesi tersimpan di perangkat, ganti password lewat server berlaku semua perangkat, fallback offline memakai penanda sesi lokal sesudah login server berhasil — tanpa verifier hash kode warga di sumber publik), joystick/WASD, kamera Ikut/Orang Pertama (dari mata karakter, hanya tangan+kaki terlihat di bawah layar saat jalan/duduk/mancing, seret buat menoleh, berlaku di luar dan interior)/Bebas, sapa, mancing di waduk/sungai dengan peluang tangkapan kecil 60%/sedang 30%/besar 10%, hasil pancingan dijual ke KopDes kecil 0,5/sedang 1/besar 2 koin lewat klaim komentar maksimal 5 ikan terjual per warga per hari (sudah terjual hari ini dihitung dari localStorage bertanggal per warga login, Jual Ikan hanya menjual sampai sisa kuota hari ini dan kelebihannya tetap di inventaris buat besok, sisa kuota tampil di panel), alat pancing di katalog KopDes 3 koin (alat_pancing) · tani + lumbung desa: Lumbung Desa berpapan nama di tanah terbuka utara teras sawah teratas (pusat x=30, z=-167,5, menghadap selatan ke sawah) dekat sawah terasering timur waduk, bebas tumpang tindih sawah/waduk/sungai/jalan/petak, grafis sama kedua web · aturan tani: warga pemilik sawah beli benih KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), tanam, panen 3 hari, hasil panen dijual ke KopDes 2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti · panel Tani & Lumbung di mode login: pilih benih yang dimiliki/sudah dibeli lewat komentar + petak sawah, tanggal tanam localStorage per warga, status tumbuh/siap panen setelah 3 hari, tombol Panen lalu pilihan Jual ke KopDes (teks klaim komentar siap salin format: Jual panen ke KopDes: [tanaman] X, total T koin) atau Simpan di Lumbung (inventaris lumbung localStorage per warga, bisa dijual nanti dari panel), visual tanaman tumbuh di sawah tahap kecil→hijau→siap panen · Tabungan Desa: 29 koin (like bersih 15 + komentar 1 + share 3 + pembelian KopDes 10 = 29; like +0,5, 5 komentar +1, share +3, dan pembelian KopDes masuk dana desa sama besar, kata kunci tidak masuk dana, KopDes membeli ikan/panen warga dibayar dari dana desa, saldo warga tidak diubah) terpaku di papan pengumuman sebagai Total Dana Desa: 29 koin · layout full screen 100dvh + menu hamburger: judul kecil melayang, panel menu berisi Gerakkan Karakterku/login, Cari Warga, KopDes + Tabungan Desa 29 koin, Papan Pengumuman, Aturan Desa, Unduh APK Android, musik on/off, isi lama di drawer buka-tutup yang scroll sendiri, joystick/tombol game tetap melayang saat login, identik kedua web · duduk santai: tombol Duduk Santai/Berdiri, pose menyesuaikan tempatnya — di kursi/bangku/sofa (alun-alun, gazebo, saung, dan interior Balai/joglo/rumah) pantat di dudukan, paha horizontal ke depan, betis vertikal, kaki menapak tanah/lantai; di tanah/lantai duduk lesehan bersila atau selonjor dengan pantat di tanah/lantai — berlaku karakter login dan warga otomatis di luar dan interior (warga kumpul sesekali duduk di bangku alun-alun, warga yang masuk bangunan sesekali duduk di kursi/sofa atau lesehan di lantai), berdiri lagi lewat tombol Berdiri atau dorongan analog, warga otomatis tidak duduk di tanah saat hujan · tombol Sapa menyapa warga/Pak Kades terdekat dalam radius wajar dengan namanya sambil melambai dan dibalas lambaian menyebut nama penyapa, kalau belum ada yang dekat gelembung Halo! plus arahan mendekat, tidak ada sapaan menyebut nama sendiri · analog floating halus hanya di area 1/3 kiri bawah layar (lebar 1/3 × tinggi 1/3), muncul di titik sentuh jempol di dalam area itu mengikuti geseran jempol dan kembali saat dilepas, sentuh di luar area itu memutar kamera bukan analog, deadzone kecil, kecepatan sebanding dorongan (pelan jalan, penuh lari), akselerasi/deselerasi mulus, belok mulus, kamera follow halus · masuk-keluar bangunan: Balai Warga/KopDes/joglo/lumbung desa bangunan umum siapa saja boleh masuk, rumah Muhammad menengah ke bawah (10 koin) pemilik bebas dan warga lain wajib minta izin di gerbang (pemilik dekat/di rumah menyilakan menyebut nama tamu, pemilik jauh menolak sopan), interior bersekat pintu antarruang sesuai tingkatan rumah KopDes sederhana 5/menengah ke bawah 10/menengah 20/tingkat 25/menengah ke atas 40/mewah 75/sultan 150 dengan nama tingkatan tampil saat masuk, analog jalan antarruang, collision dinding/sekat/perabot, warga otomatis sesekali masuk Balai/rumah sendiri · framing kamera interior joglo/Balai/KopDes/lumbung/rumah semua tingkatan: Kamera Ikut BERADA DI DALAM ruangan dekat belakang-atas karakter (dikurung inset kotak ruangan, tidak mundur keluar dinding), target di depan karakter + FOV interior 66° portrait, dinding depan + plafon + sekat sisi kamera disembunyikan PENUH (visible=false bukan pudarkan), plafon interior menutup langit/desa luar, seluruh interior + perabot + karakter mengisi layar, label nama di dalam ruangan jauh lebih kecil (0,20) dan lebih rendah, kamera orang pertama dari mata dengan tangan/kaki di bawah layar + pose duduk kursi vs lesehan + login server tetap -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -379,6 +379,7 @@
     font-size:14.5px; font-weight:700; border-radius:14px; padding:11px 15px}
   .login-ok.show{display:block}
   .login-actions{display:flex; gap:10px; margin-top:20px}
+  .login-actions[hidden]{display:none}
   .login-actions .btn{flex:1}
   .login-note{margin-top:14px; font-size:13px; color:var(--ink-soft); font-weight:600; text-align:center}
   @keyframes login-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
@@ -575,9 +576,9 @@
   <div class="play-hud" id="play-hud" aria-label="Kendali karakter">
     <div class="play-top">
       <div class="play-who"><small>KAMU MENGGERAKKAN</small><span id="play-who-name">—</span></div>
-      <button type="button" class="play-btn small" id="btn-follow" aria-pressed="true" title="Kamera mengikuti karaktermu">
+      <button type="button" class="play-btn small" id="btn-follow" aria-pressed="true" title="Ganti kamera: Ikut, Orang Pertama (dari mata karakter), atau Bebas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        Kamera Ikut
+        <span id="follow-label">Kamera Ikut</span>
       </button>
     </div>
     <div class="play-toast" id="play-toast" aria-live="polite"></div>
@@ -585,7 +586,7 @@
     <div class="joy-base" id="joy-base" role="application" aria-label="Analog buat jalan — sentuh 1/3 kiri bawah layar, analognya muncul di jempolmu; sentuh di luar area itu buat memutar kamera">
       <div class="joy-knob" id="joy-knob"></div>
     </div>
-    <div class="play-hint">Analog di 1/3 kiri bawah layar · WASD / tombol panah buat jalan · seret di luar area analog buat mutar kamera</div>
+    <div class="play-hint">Analog di 1/3 kiri bawah layar · WASD / tombol panah buat jalan · seret di luar area analog buat mutar kamera / menoleh · tombol Kamera Ikut buat ganti Orang Pertama</div>
     <div class="play-actions">
       <button type="button" class="play-btn bangunan" id="btn-bangunan" hidden title="Masuk bangunan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M10 12h11M17 8l4 4-4 4"/></svg>
@@ -607,7 +608,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
         Sapa
       </button>
-      <button type="button" class="play-btn" id="btn-duduk" aria-pressed="false" title="Duduk santai di bangku alun-alun terdekat atau di tanah">
+      <button type="button" class="play-btn" id="btn-duduk" aria-pressed="false" title="Duduk santai: di kursi/bangku/sofa terdekat, atau lesehan di tanah/lantai">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="4.5" r="2.3"/><path d="M8.5 7.5V14h6l1.8 5.5"/><path d="M8.5 10.5H5v9"/><path d="M5 19.5h14"/></svg>
         <span id="duduk-label">Duduk Santai</span>
       </button>
@@ -625,7 +626,10 @@
     <div class="login-card" id="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
       <form id="login-form" autocomplete="on">
         <h2 id="login-title">Gerakkan Karakterku</h2>
-        <p class="sub">Masuk pakai nama user dan kode rahasia dari Pak Kades, lalu jalan-jalan keliling desa pakai karaktermu sendiri.</p>
+        <p class="sub">Masuk pakai nama user dan kode rahasia dari Pak Kades — dicek server login desa, jadi password yang sama berlaku di semua perangkat. Lalu jalan-jalan keliling desa pakai karaktermu sendiri.</p>
+        <div class="login-actions" id="login-sesi-wrap" hidden>
+          <button type="button" class="btn btn-look" id="login-sesi">Masuk memakai sesi tersimpan</button>
+        </div>
         <div class="login-field">
           <label for="login-user">Nama user</label>
           <input id="login-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nama warga atau username kamu">
@@ -639,11 +643,15 @@
           <button type="button" class="btn btn-ghost" id="login-cancel">Batal</button>
           <button type="submit" class="btn btn-look" id="login-submit">Masuk &amp; Gerakkan</button>
         </div>
-        <p class="login-note">Belum punya kode rahasia? Minta lewat DM Facebook / Instagram Kampung Netijzen — kode tiap warga beda-beda dan cuma dikirim lewat DM.</p>
+        <p class="login-note">Belum punya kode rahasia? Minta lewat DM Facebook / Instagram Kampung Netijzen — kode tiap warga beda-beda dan cuma dikirim lewat DM. Kalau server login sedang tidak terjangkau, perangkat yang pernah login berhasil tetap bisa masuk mode offline.</p>
       </form>
       <form id="ganti-form" hidden>
         <h2>Ganti Password</h2>
-        <p class="sub">Password baru ini <strong>hanya berlaku di perangkat ini</strong>. Di perangkat lain, kode rahasia awal dari Pak Kades tetap yang dipakai.</p>
+        <p class="sub">Password diganti lewat server login, jadi password baru ini <strong>berlaku di semua perangkat</strong>. Masukkan password lamamu dulu buat memastikan ini benar kamu.</p>
+        <div class="login-field">
+          <label for="ganti-lama">Password lama</label>
+          <input id="ganti-lama" type="password" autocomplete="current-password" placeholder="Password yang sekarang berlaku">
+        </div>
         <div class="login-field">
           <label for="ganti-baru">Password baru</label>
           <input id="ganti-baru" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter">
@@ -1079,7 +1087,7 @@
         <div class="step">5</div>
         <div>
           <h3>Gerakkan karaktermu, mancing, jual ikan ke KopDes</h3>
-          <p>Warga tercatat bisa menggerakkan karakternya sendiri di desa ini: ketuk <strong>Gerakkan Karakterku</strong>, masuk pakai nama user dan kode rahasia dari Pak Kades (dikirim lewat DM), lalu jalan-jalan pakai analog di HP — area analognya hanya 1/3 kiri bawah layar, sentuh di situ analognya muncul di titik jempolmu dan mengikuti geserannya, dorong sedikit jalan pelan, dorong penuh lari; sentuh di luar area itu buat memutar kamera — atau tombol WASD/panah di laptop. Ketuk <strong>Sapa</strong> buat menyapa warga atau Pak Kades terdekat dengan namanya, dan <strong>Duduk Santai</strong> buat duduk di bangku alun-alun terdekat atau di tanah; berdiri lagi lewat tombol Berdiri atau dorongan analog. Di tepi waduk atau sungai kamu bisa <strong>mancing</strong> — tunggu beberapa detik sampai ikannya menyambar, dengan peluang tangkapan <strong>ikan kecil 60%, sedang 30%, besar 10%</strong>. Hasil pancingan dijual ke KopDes: <strong>ikan kecil 0,5 koin, sedang 1 koin, besar 2 koin</strong>, tapi <strong>maksimal 5 ikan terjual per warga per hari</strong> — mancing boleh terus, kelebihan ikan tetap di keranjangmu buat dijual besoknya. Ketuk tombol Jual Ikan buat melihat sisa kuota jualmu hari ini, salin klaimnya (maksimal 5 ekor per klaim harian), lalu kirim lewat komentar postingan; <strong>koin masuk saldo aslimu setelah klaim komentar itu diproses</strong>. Alat pancingnya sendiri dijual di KopDes seharga 3 koin dan tercatat resmi sesudah dibeli lewat komentar, tapi tombol Mancing bisa dicoba semua warga. Kamu juga bisa <strong>masuk-keluar bangunan</strong>: dekati pintunya, lalu ketuk tombol <strong>Masuk</strong> yang muncul. <strong>Balai Warga, KopDes, joglo, dan Lumbung Desa adalah bangunan umum — siapa saja boleh masuk</strong>, isinya sesuai fungsi masing-masing (aula dan papan pengumuman, rak barang dan gudang stok, tiang saka guru dan gamelan, karung panen dan rak benih). <strong>Rumah warga hanya boleh dimasuki pemiliknya bebas; warga lain wajib ketuk Minta Izin Masuk di gerbangnya</strong> — kalau pemiliknya di rumah atau dekat, ia menyilakan masuk menyebut namamu dan tombol Masuk aktif; kalau pemiliknya jauh, ia menolak dengan sopan dan kamu belum boleh masuk. Interior rumah bersekat dinding dengan pintu antarruang dan isinya menyesuaikan tingkatan rumah KopDes yang dibeli: <strong>Rumah sederhana 5 koin</strong> satu ruang serbaguna, <strong>menengah ke bawah 10 koin</strong> ruang tamu + kamar tidur + dapur + kamar mandi (rumah Muhammad yang sudah berdiri), <strong>menengah 20 koin</strong> dua kamar, <strong>tingkat 25 koin</strong> dua lantai bertangga, <strong>menengah ke atas 40 koin</strong> ruang keluarga + tiga kamar + garasi, <strong>mewah 75 koin</strong> kolam/taman dalam + dapur besar, dan <strong>sultan 150 koin</strong> paling mewah dengan banyak ruang, lift, dan tangga megah — nama tingkatannya tampil saat kamu masuk. Di dalam, analog tetap jalan antarruang lewat pintu dan dinding/sekat/perabot tidak bisa ditembus; keluar lagi lewat pintu depan. Warga yang rumahnya belum dibangun bisa membeli rumah lewat komentar KopDes dulu.</p>
+          <p>Warga tercatat bisa menggerakkan karakternya sendiri di desa ini: ketuk <strong>Gerakkan Karakterku</strong>, masuk pakai nama user dan kode rahasia dari Pak Kades (dikirim lewat DM) yang dicek server login desa — password yang sama berlaku di semua perangkat, dan tombol <strong>Ganti Password</strong> menggantinya lewat server untuk semua perangkat; kalau server sedang tidak terjangkau, perangkat yang pernah login berhasil tetap bisa masuk mode offline memakai sesi tersimpannya — lalu jalan-jalan pakai analog di HP — area analognya hanya 1/3 kiri bawah layar, sentuh di situ analognya muncul di titik jempolmu dan mengikuti geserannya, dorong sedikit jalan pelan, dorong penuh lari; sentuh di luar area itu buat memutar kamera — atau tombol WASD/panah di laptop. Tombol <strong>Kamera Ikut</strong> mengganti pandangan: <strong>Kamera Orang Pertama</strong> melihat dari mata karaktermu sendiri, hanya tangan dan kakimu yang kelihatan di bawah layar saat jalan, duduk, dan mancing, seret di luar area analog buat menoleh — berlaku di luar ruangan dan di dalam bangunan. Ketuk <strong>Sapa</strong> buat menyapa warga atau Pak Kades terdekat dengan namanya, dan <strong>Duduk Santai</strong> buat duduk menyesuaikan tempatnya: dekat kursi, bangku, atau sofa — di alun-alun, gazebo, maupun di dalam Balai, joglo, dan rumah — karaktermu duduk di dudukannya dengan paha lurus ke depan, betis tegak, dan kaki menapak lantai; jauh dari tempat duduk, karaktermu duduk lesehan bersila atau selonjor di tanah/lantai. Berdiri lagi lewat tombol Berdiri atau dorongan analog. Warga yang bergerak sendiri juga begitu: sesekali duduk di bangku alun-alun saat kumpul, dan duduk di kursi/sofa atau lesehan di lantai saat masuk bangunan. Di tepi waduk atau sungai kamu bisa <strong>mancing</strong> — tunggu beberapa detik sampai ikannya menyambar, dengan peluang tangkapan <strong>ikan kecil 60%, sedang 30%, besar 10%</strong>. Hasil pancingan dijual ke KopDes: <strong>ikan kecil 0,5 koin, sedang 1 koin, besar 2 koin</strong>, tapi <strong>maksimal 5 ikan terjual per warga per hari</strong> — mancing boleh terus, kelebihan ikan tetap di keranjangmu buat dijual besoknya. Ketuk tombol Jual Ikan buat melihat sisa kuota jualmu hari ini, salin klaimnya (maksimal 5 ekor per klaim harian), lalu kirim lewat komentar postingan; <strong>koin masuk saldo aslimu setelah klaim komentar itu diproses</strong>. Alat pancingnya sendiri dijual di KopDes seharga 3 koin dan tercatat resmi sesudah dibeli lewat komentar, tapi tombol Mancing bisa dicoba semua warga. Kamu juga bisa <strong>masuk-keluar bangunan</strong>: dekati pintunya, lalu ketuk tombol <strong>Masuk</strong> yang muncul. <strong>Balai Warga, KopDes, joglo, dan Lumbung Desa adalah bangunan umum — siapa saja boleh masuk</strong>, isinya sesuai fungsi masing-masing (aula dan papan pengumuman, rak barang dan gudang stok, tiang saka guru dan gamelan, karung panen dan rak benih). <strong>Rumah warga hanya boleh dimasuki pemiliknya bebas; warga lain wajib ketuk Minta Izin Masuk di gerbangnya</strong> — kalau pemiliknya di rumah atau dekat, ia menyilakan masuk menyebut namamu dan tombol Masuk aktif; kalau pemiliknya jauh, ia menolak dengan sopan dan kamu belum boleh masuk. Interior rumah bersekat dinding dengan pintu antarruang dan isinya menyesuaikan tingkatan rumah KopDes yang dibeli: <strong>Rumah sederhana 5 koin</strong> satu ruang serbaguna, <strong>menengah ke bawah 10 koin</strong> ruang tamu + kamar tidur + dapur + kamar mandi (rumah Muhammad yang sudah berdiri), <strong>menengah 20 koin</strong> dua kamar, <strong>tingkat 25 koin</strong> dua lantai bertangga, <strong>menengah ke atas 40 koin</strong> ruang keluarga + tiga kamar + garasi, <strong>mewah 75 koin</strong> kolam/taman dalam + dapur besar, dan <strong>sultan 150 koin</strong> paling mewah dengan banyak ruang, lift, dan tangga megah — nama tingkatannya tampil saat kamu masuk. Di dalam, analog tetap jalan antarruang lewat pintu dan dinding/sekat/perabot tidak bisa ditembus; keluar lagi lewat pintu depan. Warga yang rumahnya belum dibangun bisa membeli rumah lewat komentar KopDes dulu.</p>
         </div>
       </div>
       <div class="rule">
@@ -2325,6 +2333,23 @@ var pondPos = new THREE.Vector3(-42, 0, -132); /* bebek-bebek berenang di danau 
    Semua pohon, ilalang, dan batu di kawasan ini ditolak kalau masuk
    air, bendungan, saluran, jalan, petak, sawah, atau lereng gunung
    (clearSpot di atas). */
+/* Tempat duduk di luar ruangan (bangku alun-alun, gazebo, saung):
+   tiap titik duduk dicatat posisi, arah hadap, dan tinggi dudukannya
+   relatif titik asal karakter, supaya pose duduk di kursi/bangku
+   (pantat di dudukan, paha horizontal, betis vertikal, kaki menapak)
+   beda jelas dari duduk lesehan di tanah. Diisi saat bangku dibuat. */
+var TEMPAT_DUDUK_LUAR = [];
+function daftarBangkuGazebo(gz, scale, nama){
+  var yaw = gz.rotation.y;
+  [-0.6,0.6].forEach(function(off){
+    var lx = off*scale, lz = -1.1*scale;
+    TEMPAT_DUDUK_LUAR.push({
+      x: gz.position.x + lx*Math.cos(yaw) + lz*Math.sin(yaw),
+      z: gz.position.z - lx*Math.sin(yaw) + lz*Math.cos(yaw),
+      yaw:yaw, seatY: gz.position.y + 0.92*scale,
+      nama:nama, jenis:"bangku", radius:2.4 });
+  });
+}
 var makeGazebo;
 (function(){
   var lseed = 987654;
@@ -2631,6 +2656,7 @@ var makeGazebo;
   };
   var gazebo = makeGazebo(1);
   gazebo.position.set(-87, 0.1, -118); gazebo.rotation.y = 0.5; scene.add(gazebo);
+  daftarBangkuGazebo(gazebo, 1, "bangku gazebo waduk");
   for (var d2=0;d2<10;d2++){
     var plank = box(0.78,0.12,1.9,0x8a5c30,0.95);
     plank.position.set(-85.5+d2*0.82, 0.62, -134); scene.add(plank);
@@ -2971,12 +2997,17 @@ function makePerson(o){
   torso.position.y=0.33; torso.castShadow=true; hips.add(torso);
   var shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.23,16,12), shirtMat);
   shoulders.scale.set(1.25,0.62,0.9); shoulders.position.y=0.64; shoulders.castShadow=true; hips.add(shoulders);
+  /* Badan (torso/bahu/rok/ikat pinggang) dicatat terpisah dari
+     tangan+kaki: kamera orang pertama menyembunyikan badan+kepala,
+     menyisakan tangan dan kaki di bawah layar. */
+  var badan = [torso, shoulders], rok = null;
   if (o.skirt){
-    var skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.44,0.95,16), mat(o.skirt,0.95));
-    skirt.position.y=-0.42; skirt.castShadow=true; hips.add(skirt);
+    rok = new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.44,0.95,16), mat(o.skirt,0.95));
+    rok.position.y=-0.42; rok.castShadow=true; hips.add(rok); badan.push(rok);
   }
   if (o.belt){ var belt=cyl(0.285,0.285,0.1,0x3a2a18,16); belt.position.y=0.05; hips.add(belt);
-    var buckle=box(0.14,0.09,0.04,0xe9a820,0.3); buckle.position.set(0,0.05,0.28); hips.add(buckle); }
+    var buckle=box(0.14,0.09,0.04,0xe9a820,0.3); buckle.position.set(0,0.05,0.28); hips.add(buckle);
+    badan.push(belt, buckle); }
 
   var head = new THREE.Group(); head.position.y=0.78; hips.add(head);
   var skull = ball(0.21, skin, 0.65); skull.scale.set(0.94,1.05,0.98); skull.position.y=0.14; head.add(skull);
@@ -3041,7 +3072,8 @@ function makePerson(o){
     var shoe = box(0.13,0.08,0.27, o.shoe||0x4a3520); shoe.position.set(0,-0.44,0.06); knee.add(shoe);
     return { hip:hip, knee:knee };
   }
-  var parts = { group:g, hips:hips, head:head, armL:arm(-1), armR:arm(1), legL:leg(-1), legR:leg(1) };
+  var parts = { group:g, hips:hips, head:head, badan:badan, rok:rok,
+                armL:arm(-1), armR:arm(1), legL:leg(-1), legR:leg(1) };
   if (o.cane){
     var cane = cyl(0.025,0.025,1.0,0x7a4f28,8);
     cane.position.set(0.42,0.5,0.12); cane.rotation.z=0.1; g.add(cane);
@@ -3186,14 +3218,15 @@ var villagers = [], villagerByKey = {};
    supaya animasi warga tahu siapa yang berhenti jalan otomatis. */
 var kontrol = { agent:null, key:null, velX:0, velZ:0, speedAmt:0,
   sapaT:0, sapaBalas:null, mancing:false, mancingAmt:0, mancingT:0, follow:true,
+  modeKamera:"ikut", lihatYaw:0, lihatPitch:-0.16, sesiMode:null,
   duduk:false, dudukJenis:null, dudukBangku:null, dudukGeser:null, sitTunggu:false,
   joyX:0, joyY:0, keys:{}, rod:null, bobber:null, line:null, ripple:null,
   saveT:0, toastT:null, resetAnalog:null,
   dalam:null, lantaiDalam:0, izinBangunan:null,
   mintaIzinPending:null, mintaIzinCooldown:0 };
-/* Bangku-bangku alun-alun mengelilingi pohon besar (diisi saat bangku
-   dibuat) — buat duduk santai kalau karaktermu dekat salah satunya. */
-var BANGKU_ALUN = [];
+/* Tempat duduk luar ruangan ada di TEMPAT_DUDUK_LUAR (diisi saat
+   bangku alun-alun/gazebonya dibuat); tempat duduk interior dicatat
+   per bangunan di ctx.tempatDuduk saat interiornya dibangun. */
 var speechTexCache = {};
 function speechTex(text){
   if (speechTexCache[text]) return speechTexCache[text];
@@ -3318,7 +3351,8 @@ function registerVillager(cfg){
     cycles:[], cycleIdx:0, cycleT:0, walkPhase:(cfg.phase||0)*3, walkAmt:0,
     waveAmt:0, pointAmt:0, greetT:0, greetCooldown:0, lookAgent:null, lookT:0,
     bubbleT:0, bubbleDur:0, headYaw:0, labelScale:1,
-    sitAmt:0, sitTarget:false, sitKind:"tanah"
+    sitAmt:0, sitTarget:false, sitKind:"tanah", sitGayaTanah:"bersila",
+    sitSeat:null, sitSeatY:null, sitAsal:null, sitGeser:null, sitKembali:false
   };
   agent.cycles = [buildCycle(agent, route, false), buildCycle(agent, route, true)];
   agent.steps = agent.cycles[0];
@@ -3346,7 +3380,24 @@ function villagerNextStep(agent){
   }
   villagerStartStep(agent);
 }
+/* Warga otomatis yang tadi duduk di bangku/kursi: berdiri lalu
+   melangkah balik ke titik singgahnya dulu, baru jalan lagi —
+   rute keliling desanya tidak berubah. */
+function geserDudukWarga(agent, x, z, laluDuduk){
+  var pos = agent.p.group.position;
+  agent.sitGeser = { dx:x-pos.x, dz:z-pos.z, t:0,
+    dur:Math.min(1.1, 0.45 + Math.hypot(x-pos.x, z-pos.z)*0.16),
+    sudahX:0, sudahZ:0, laluDuduk:!!laluDuduk };
+}
 function villagerStartStep(agent){
+  if (agent.sitAsal && !agent.sitKembali){
+    agent.sitTarget = false;
+    agent.sitKembali = true;
+    agent.state = "pause";
+    agent.timer = Math.max(agent.timer, 1.2);
+    geserDudukWarga(agent, agent.sitAsal[0], agent.sitAsal[1], false);
+    return;
+  }
   var step = agent.steps[agent.stepIdx];
   agent.act = step.act || "look";
   if (step.to){
@@ -3371,13 +3422,37 @@ function villagerBeginPause(agent, step){
   if (excess > 1.5 && agent.timer > 2)
     agent.timer = Math.max(step.act === "gather" ? 6 : 1.8, agent.timer - (excess - 1));
   agent.pauseDur = agent.timer;
-  /* Berhenti agak lama dan cuaca kering? Sesekali duduk santai di tanah
-     dulu. Hujan turun, warga nggak duduk-duduk di tanah basah. */
+  /* Berhenti agak lama dan cuaca kering? Sesekali duduk santai dulu,
+     posenya menyesuaikan tempatnya: dekat bangku (terutama bangku
+     alun-alun saat kumpul) duduk di bangkunya — pantat di dudukan,
+     paha horizontal, betis vertikal, kaki menapak tanah — selain
+     itu duduk lesehan bersila/selonjor di tanah. Hujan turun, warga
+     nggak duduk-duduk di tanah basah. */
   agent.sitKind = "tanah";
-  agent.sitTarget = cuaca.hujan < 0.12 && agent.timer >= 4 &&
+  agent.sitSeat = null; agent.sitSeatY = null; agent.sitTarget = false;
+  var mauDuduk = cuaca.hujan < 0.12 && agent.timer >= 4 &&
     (agent.act === "gather" || agent.act === "home" ||
      agent.act === "look" || agent.act === "read") &&
     Math.random() < (agent.act === "gather" ? 0.45 : 0.3);
+  if (mauDuduk){
+    var posDuduk = agent.p.group.position;
+    var bangku = agent.key !== "kades"
+      ? tempatDudukTerdekat(posDuduk, agent, null, 0,
+          agent.act === "gather" ? 8.5 : 3.2)
+      : null;
+    if (bangku && Math.random() < 0.75){
+      agent.sitKind = "kursi";
+      agent.sitSeat = bangku;
+      agent.sitSeatY = bangku.seatY;
+      agent.sitAsal = [posDuduk.x, posDuduk.z];
+      geserDudukWarga(agent,
+        bangku.x + Math.sin(bangku.yaw)*0.05,
+        bangku.z + Math.cos(bangku.yaw)*0.05, true);
+    } else {
+      agent.sitGayaTanah = Math.random() < 0.5 ? "bersila" : "selonjor";
+      agent.sitTarget = true;
+    }
+  }
   if (step.face){
     agent.desiredYaw = Math.atan2(step.face[0]-agent.p.group.position.x,
                                   step.face[1]-agent.p.group.position.z);
@@ -3426,8 +3501,38 @@ animated.push(function(t, dt){
     agent.greetT = Math.max(0, agent.greetT - dt);
     agent.greetCooldown = Math.max(0, agent.greetCooldown - dt);
     agent.lookT = Math.max(0, agent.lookT - dt);
-    if (kontrol.agent !== agent && cuaca.hujan > 0.18)
-      agent.sitTarget = false; /* hujan: yang lagi duduk santai berdiri */
+    if (kontrol.agent !== agent && !agent.kunjungan && cuaca.hujan > 0.18)
+      agent.sitTarget = false; /* hujan: yang lagi duduk di luar berdiri */
+    /* Geseran halus menuju bangku/kursi (lalu duduk) atau balik ke
+       titik singgah (lalu jalan lagi) buat warga otomatis. */
+    if (kontrol.agent !== agent && agent.sitGeser){
+      var gsW = agent.sitGeser, posW = agent.p.group.position;
+      gsW.t = Math.min(1, gsW.t + dt/gsW.dur);
+      var eW = 1 - Math.pow(1-gsW.t, 3);
+      posW.x += gsW.dx*eW - gsW.sudahX;
+      posW.z += gsW.dz*eW - gsW.sudahZ;
+      gsW.sudahX = gsW.dx*eW; gsW.sudahZ = gsW.dz*eW;
+      if (gsW.laluDuduk && gsW.t < 1)
+        agent.desiredYaw = Math.atan2(gsW.dx, gsW.dz);
+      if (gsW.t >= 1){
+        var laluDudukW = gsW.laluDuduk;
+        agent.sitGeser = null;
+        if (laluDudukW){
+          agent.sitTarget = true;
+          if (agent.sitSeat) agent.desiredYaw = agent.sitSeat.yaw;
+        } else if (agent.sitKembali){
+          agent.sitKembali = false;
+          agent.sitAsal = null;
+          agent.sitSeat = null; agent.sitSeatY = null;
+          villagerStartStep(agent);
+        }
+      }
+      if (agent.kunjungan){
+        agent.kunjungan.sisa -= dt;
+        if (agent.kunjungan.sisa <= 0) selesaiKunjunganWarga(agent);
+      }
+      return; /* selama menggeser, rute/timer singgah dibekukan */
+    }
     if (kontrol.agent === agent) return; /* dikendalikan pemiliknya */
     if (agent.kunjungan){ /* lagi di dalam bangunan: rute dibekukan */
       agent.kunjungan.sisa -= dt;
@@ -3534,37 +3639,61 @@ animated.push(function(t, dt){
     var dikendalikan = kontrol.agent === agent;
     agent.walkAmt = dekati(agent.walkAmt,
       dikendalikan ? kontrol.speedAmt : agent.state === "walk" ? 1 : 0, 6, dt);
-    /* Duduk santai diblend halus: di bangku kaki menekuk ke bawah, di
-       tanah duduk lesehan bersila; pinggul turun mengikuti. */
+    /* Duduk santai diblend halus, posenya menyesuaikan tempatnya:
+       - kursi/bangku/sofa: pantat persis di dudukan (pinggul turun
+         ke tinggi dudukan), paha horizontal ke depan, betis
+         vertikal, kaki menapak tanah/lantai di depan kursi.
+       - tanah/lantai lesehan: pantat di tanah/lantai (pinggul
+         turun sampai dekat permukaan), kaki bersila menyilang
+         atau selonjor lurus ke depan di permukaan. */
     agent.sitAmt = dekati(agent.sitAmt || 0, agent.sitTarget ? 1 : 0, 4.6, dt);
     if (Math.abs(agent.sitAmt - (agent.sitTarget ? 1 : 0)) < 0.01)
       agent.sitAmt = agent.sitTarget ? 1 : 0;
-    var sitW = agent.sitAmt, diBangku = agent.sitKind === "bangku";
-    var sitDrop = sitW * (diBangku ? 0.3 : 0.56);
+    var sitW = agent.sitAmt;
+    var diKursi = agent.sitKind === "kursi" || agent.sitKind === "bangku";
+    var selonjor = !diKursi && agent.sitGayaTanah === "selonjor";
+    var sitHipsY = diKursi
+      ? (agent.sitSeatY != null ? agent.sitSeatY : 0.48) : 0.2;
+    var sitDrop = sitW * (0.92 - sitHipsY);
     var w = agent.walkAmt, s = Math.sin(agent.walkPhase), c = Math.cos(agent.walkPhase);
     var amp = 0.48 * w;
     var legLx = s*amp, legRx = -s*amp;
     var kneeL = Math.max(0,-c)*amp*1.1, kneeR = Math.max(0,c)*amp*1.1;
-    var sitThigh = diBangku ? -1.42 : -1.12;
+    var sitThigh = diKursi ? -1.52 : selonjor ? -1.35 : -1.0;
+    var sitHipZ = diKursi ? 0.05 : selonjor ? 0.14 : 0.88;
+    var sitHipY = diKursi || selonjor ? 0 : 0.75;
+    var sitKneeL = diKursi ? 1.52 : selonjor ? 0.1 : 1.6;
+    var sitKneeR = diKursi ? 1.52 : selonjor ? 0.1 : 1.45;
     p.legL.hip.rotation.x = legLx + (sitThigh - legLx)*sitW;
     p.legR.hip.rotation.x = legRx + (sitThigh - legRx)*sitW;
-    p.legL.hip.rotation.z = (diBangku ? -0.06 : -0.58)*sitW;
-    p.legR.hip.rotation.z = (diBangku ? 0.06 : 0.58)*sitW;
-    p.legL.hip.rotation.y = (diBangku ? 0 : 0.38)*sitW;
-    p.legR.hip.rotation.y = (diBangku ? 0 : -0.38)*sitW;
-    p.legL.knee.rotation.x = kneeL + ((diBangku ? 1.42 : 2.05) - kneeL)*sitW;
-    p.legR.knee.rotation.x = kneeR + ((diBangku ? 1.42 : 1.8) - kneeR)*sitW;
+    p.legL.hip.rotation.z = -sitHipZ*sitW;
+    p.legR.hip.rotation.z = sitHipZ*sitW;
+    p.legL.hip.rotation.y = sitHipY*sitW;
+    p.legR.hip.rotation.y = -sitHipY*sitW;
+    p.legL.knee.rotation.x = kneeL + (sitKneeL - kneeL)*sitW;
+    p.legR.knee.rotation.x = kneeR + (sitKneeR - kneeR)*sitW;
     var hipsY = 0.92 + Math.abs(c)*0.045*w
       + (1-w)*Math.abs(Math.sin(t*2.2+agent.phase))*0.018;
-    p.hips.position.y = hipsY + ((diBangku ? 0.62 : 0.32) - hipsY)*sitW;
+    p.hips.position.y = hipsY + (sitHipsY - hipsY)*sitW;
     p.hips.rotation.y = s*0.06*w*(1-sitW);
-    p.hips.rotation.x = w*0.06 + (diBangku ? -0.05 : 0.07)*sitW;
+    p.hips.rotation.x = w*0.06
+      + (diKursi ? -0.05 : selonjor ? -0.12 : 0.07)*sitW;
+    if (p.rok){ /* rok ikut menyesuaikan, tidak menembus lantai */
+      var rokSy = 1 - sitW*(diKursi ? 0.42 : 0.62);
+      p.rok.scale.y = rokSy;
+      p.rok.position.y = -0.42 + sitW*(diKursi ? 0.3 : 0.44);
+    }
     var armLx = -s*amp*0.75 + (1-w)*Math.sin(t*1.5+agent.phase+2)*0.09;
     var armLz = -0.14, elbowLx = -0.35 - Math.max(0,s)*0.3*w;
     if (sitW > 0.01){
-      armLx += (-0.32 - armLx)*sitW;
-      armLz += (-0.38 - armLz)*sitW;
-      elbowLx += (-0.5 - elbowLx)*sitW;
+      /* tangan santai: di paha (kursi), di lutut (bersila),
+         menopang di belakang badan (selonjor) */
+      var sitArmX = diKursi ? -0.55 : selonjor ? 0.55 : -0.42;
+      var sitArmZ = diKursi ? 0.3 : selonjor ? 0.42 : 0.55;
+      var sitElbow = diKursi ? -0.35 : selonjor ? -0.1 : -0.25;
+      armLx += (sitArmX - armLx)*sitW;
+      armLz += (-sitArmZ - armLz)*sitW;
+      elbowLx += (sitElbow - elbowLx)*sitW;
     }
     p.armL.sh.rotation.x = armLx;
     p.armL.sh.rotation.z = armLz;
@@ -3578,10 +3707,13 @@ animated.push(function(t, dt){
     p.armL.elbow.rotation.z = 0;
     var armRx = s*amp*0.75 + (1-w)*Math.sin(t*1.5+agent.phase)*0.09;
     var armRz = 0.14, elbowRx = -0.35 - Math.max(0,-s)*0.3*w, elbowRz = 0;
-    if (sitW > 0.01){ /* tangan santai di lutut; lambaian tetap menang */
-      armRx += (-0.32 - armRx)*sitW;
-      armRz += (0.38 - armRz)*sitW;
-      elbowRx += (-0.5 - elbowRx)*sitW;
+    if (sitW > 0.01){ /* tangan santai menyesuaikan pose; lambaian tetap menang */
+      var sitArmXR = diKursi ? -0.55 : selonjor ? 0.55 : -0.42;
+      var sitArmZR = diKursi ? 0.3 : selonjor ? 0.42 : 0.55;
+      var sitElbowR = diKursi ? -0.35 : selonjor ? -0.1 : -0.25;
+      armRx += (sitArmXR - armRx)*sitW;
+      armRz += (sitArmZR - armRz)*sitW;
+      elbowRx += (sitElbowR - elbowRx)*sitW;
     }
     var pauseElapsed = agent.pauseDur - agent.timer;
     var wantWave = dikendalikan ? kontrol.sapaT > 0
@@ -3623,9 +3755,25 @@ animated.push(function(t, dt){
     p.head.rotation.y = agent.headYaw;
     p.head.rotation.x = w*0.05 + sitW*0.06
       + (agent.act === "read" && agent.state === "pause" ? Math.sin(t*2+agent.phase)*0.06 : 0);
-    agent.labelScale = dekati(agent.labelScale, agent.act === "gather" ? 0.8 : 1, 3, dt);
+    /* Di dalam bangunan kamera dekat, jadi label nama warga yang
+       sedang di ruangan yang sama dikecilkan — label ukuran desa
+       (5 satuan) memenuhi layar dan menutupi karakter + perabot. */
+    var diRuanganSama = kontrol.dalam &&
+      (kontrol.agent === agent ||
+       (agent.kunjungan && agent.kunjungan.id === kontrol.dalam));
+    /* 0,20 = label 1,0 satuan lebar (dari 5 di desa): di layar HP
+       portrait label lama 0,42 masih memenuhi sepertiga layar dan
+       menutupi ruangan. Mengecilnya cepat biar begitu masuk ruangan
+       labelnya langsung mungil, membesar lagi pelan saat keluar. */
+    agent.labelScale = dekati(agent.labelScale,
+      diRuanganSama ? 0.14 : agent.act === "gather" ? 0.8 : 1,
+      diRuanganSama ? 7 : 3, dt);
     agent.label.scale.set(5.0*agent.labelScale, 1.25*agent.labelScale, 1);
-    agent.label.position.y = 2.95 - sitDrop + Math.sin(t*1.6+agent.phase)*0.05;
+    /* Label mungil juga diturunkan mendekati kepala, tidak melayang
+       jauh di atas karakter sampai keluar frame ruangan. */
+    var labelY = 2.95 - sitDrop - (1-agent.labelScale)*0.6 +
+                 Math.sin(t*1.6+agent.phase)*0.05;
+    agent.label.position.y = labelY;
     if (agent.bubbleT > 0){
       agent.bubbleT -= dt;
       var age = agent.bubbleDur - agent.bubbleT;
@@ -3633,8 +3781,11 @@ animated.push(function(t, dt){
       pop = 1 + 2.2*Math.pow(pop-1,3) + 1.2*Math.pow(pop-1,2);
       agent.bubble.visible = agent.bubbleT > 0;
       agent.bubble.material.opacity = Math.min(1, agent.bubbleT/0.4);
-      agent.bubble.scale.set(3.3*pop, 1.65*pop, 1);
-      agent.bubble.position.y = 2.95 - sitDrop + 0.625*agent.labelScale + 0.82;
+      var skalaGelembung = agent.labelScale < 0.6 ? 0.2 : 1;
+      agent.bubble.scale.set(3.3*pop*skalaGelembung,
+                             1.65*pop*skalaGelembung, 1);
+      agent.bubble.position.y = labelY + 0.625*agent.labelScale +
+        (agent.labelScale < 0.6 ? 0.36 : 0.82);
     } else {
       agent.bubble.visible = false;
     }
@@ -4599,6 +4750,7 @@ var SAWAH = [];
   var saung = makeGazebo(1.15);
   saung.position.set(-4, 0.1, -163.5); saung.rotation.y = 0.4;
   scene.add(saung);
+  daftarBangkuGazebo(saung, 1.15, "bangku saung sawah");
   (function(){
     var mid = SAWAH[7];
     var crow = new THREE.Group();
@@ -4789,14 +4941,22 @@ function makeTree(scale, tone){
   for (var i=0;i<4;i++){
     var a = i*Math.PI/2 + 0.6;
     var bench = new THREE.Group();
-    var seat = box(2.2,0.14,0.6,0x8a5c30); seat.position.y=0.55; bench.add(seat);
-    var back = box(2.2,0.5,0.1,0x8a5c30); back.position.set(0,0.95,-0.28); back.rotation.x=-0.12; bench.add(back);
-    [-0.9,0.9].forEach(function(x){ var l=box(0.14,0.55,0.5,0x5d3b1e); l.position.set(x,0.27,0); bench.add(l); });
+    /* Tinggi dudukan 0,48 menyesuaikan kaki karakter: duduk di
+       bangku ini paha horizontal, betis vertikal, kaki menapak tanah */
+    var seat = box(2.2,0.14,0.6,0x8a5c30); seat.position.y=0.41; bench.add(seat);
+    var back = box(2.2,0.5,0.1,0x8a5c30); back.position.set(0,0.72,-0.28); back.rotation.x=-0.12; bench.add(back);
+    [-0.9,0.9].forEach(function(x){ var l=box(0.14,0.41,0.5,0x5d3b1e); l.position.set(x,0.2,0); bench.add(l); });
     bench.position.set(Math.cos(a)*3.4, 0, 2+Math.sin(a)*3.4);
     bench.rotation.y = -a + Math.PI/2 + Math.PI;
     scene.add(bench);
-    BANGKU_ALUN.push({ x:bench.position.x, z:bench.position.z,
-      yaw:Math.atan2(0-bench.position.x, 2-bench.position.z) });
+    var yawBangku = Math.atan2(0-bench.position.x, 2-bench.position.z);
+    [-0.55,0.55].forEach(function(off){
+      TEMPAT_DUDUK_LUAR.push({
+        x:bench.position.x + Math.cos(yawBangku)*off,
+        z:bench.position.z - Math.sin(yawBangku)*off,
+        yaw:yawBangku, seatY:0.48,
+        nama:"bangku alun-alun", jenis:"bangku", radius:2.6 });
+    });
   }
   animated.push(function(time){ t.crown.rotation.z = Math.sin(time*0.8)*0.015; t.crown.rotation.x = Math.cos(time*0.65)*0.012; });
 })();
@@ -5281,8 +5441,11 @@ animated.push(function(t){
   pelangiBahan.forEach(function(b){ b.opacity = b.userData.kuat * cuaca.pelangi; });
 
   /* payung */
-  payung.forEach(function(u){
-    u.buka = dekati(u.buka, hj > u.ambang ? 1 : 0, 3.2, dt);
+  payung.forEach(function(u, i){
+    /* Di dalam bangunan payung ditutup (interior di x>300) */
+    var diDalam = umbrellaFolks[i] && umbrellaFolks[i].group &&
+      umbrellaFolks[i].group.position.x > 300;
+    u.buka = dekati(u.buka, (!diDalam && hj > u.ambang) ? 1 : 0, 3.2, dt);
     var k = u.buka;
     u.g.visible = k > 0.02;
     if (u.g.visible){
@@ -5335,42 +5498,21 @@ animated.push(function(t){
    WASD/tombol panah di laptop, kamera mengikuti, bisa menyapa dan
    mancing di tepi waduk/sungai (peluang tangkapan kecil 60% /
    sedang 30% / besar 10%), hasil pancingan dijual ke KopDes lewat
-   klaim komentar maksimal 5 ikan per warga per hari. Di sumber web
-   ini TIDAK ada kode polos: yang
-   disimpan cuma hasil PBKDF2-HMAC-SHA256 600.000 iterasi bergaram
-   per warga, membungkus hash SHA-256 bergaram lama supaya kode warga
-   tetap sama tapi brute-force offline jauh lebih mahal; verifikasi
-   di browser menghitung SHA-256 dari garam + ":" + nama warga persis
-   + ":" + kode yang dimasukkan, lalu PBKDF2-nya. Password yang
-   diganti warga disimpan dengan cara yang sama di localStorage
-   perangkat ini saja (format lama di perangkat dimigrasikan ke
-   PBKDF2 saat login berhasil). Posisi
-   terakhir dan keranjang ikan juga tersimpan di perangkat ini. */
+   klaim komentar maksimal 5 ikan per warga per hari. Login dicek
+   server login desa (password tidak pernah disimpan/dicek di
+   sumber publik ini — tidak ada verifier hash kode warga di sini):
+   server memberi token sesi yang tersimpan di perangkat ini, dan
+   ganti password lewat server berlaku di semua perangkat. Kalau
+   server tidak terjangkau, warga yang pernah login server berhasil
+   di perangkat ini tetap bisa masuk mode offline memakai penanda
+   sesi lokalnya. Posisi terakhir dan keranjang ikan juga tersimpan di perangkat ini. */
 var WARGA_LOGIN = {
-  petak2:    { nama:"Muhammad Khayat Tello", petak:2,
-               garam:"967df98ab7399785",
-               garamKdf:"ecb2abfbc5a4252f107c57c133c1b1b2", iterasi:600000,
-               hash:"6cbf5a16e2db66d154d779983ff53a9475df1143f8c19ae66cdba77b7b347fd8" },
-  petak3:    { nama:"Telo", petak:3,
-               garam:"dfaa2599e2631d33",
-               garamKdf:"9a78ce71acf7726f9cfc38790991875b", iterasi:600000,
-               hash:"e01e254949fcbe758c5caa69b4244588fcc0b7911d916b944e7883d3a0503ccd" },
-  serdadu:   { nama:"Serdadu Erf", petak:33,
-               garam:"ef42213de5c74aee",
-               garamKdf:"91883160598c7a1a431e0a355ff6f485", iterasi:600000,
-               hash:"ae73ef7f0048ee16aef95da2be7083c8470c11683849116176ceffa892c6620c" },
-  skyscraper:{ nama:"Skyscraper Ordinary", petak:13,
-               garam:"8cc04c4bbab4f6e4",
-               garamKdf:"2785e7c3539cbced588a64b2dc881482", iterasi:600000,
-               hash:"44138048d318784c9ec9962c6cd244a8a2a276e8f4d01943bfd24cbe20ca79a4" },
-  ijjad:     { nama:"Ijjad", petak:51,
-               garam:"5b59d13eb1cd581f",
-               garamKdf:"feb200bb001dc50bee50c65f92975ff0", iterasi:600000,
-               hash:"d83e59710bd33a1d3625818fe30c4e17834d9431d535ff2527751267d1cec736" },
-  cooyy:     { nama:"cooyy_01", petak:15,
-               garam:"60113c9221649f86",
-               garamKdf:"7c97e5efb2dc05d5bf74a0c8f2e046fe", iterasi:600000,
-               hash:"f57a1733ce34e3842f5d68338297067c6e3993e0e4825fa0e13ade4157896654" }
+  petak2:    { nama:"Muhammad Khayat Tello", petak:2 },
+  petak3:    { nama:"Telo", petak:3 },
+  serdadu:   { nama:"Serdadu Erf", petak:33 },
+  skyscraper:{ nama:"Skyscraper Ordinary", petak:13 },
+  ijjad:     { nama:"Ijjad", petak:51 },
+  cooyy:     { nama:"cooyy_01", petak:15 }
 };
 /* Nama user diterima dalam variasi wajar: huruf besar/kecil dan spasi
    berlebih diabaikan, tanda @ di depan boleh ada boleh tidak. */
@@ -5386,111 +5528,78 @@ var ALIAS_LOGIN = {
 function normalNamaUser(v){
   return String(v || "").trim().toLowerCase().replace(/\s+/g, " ").replace(/^@+/, "");
 }
-/* SHA-256 murni JS (cadangan kalau crypto.subtle tidak tersedia,
-   misalnya konteks file/tidak aman). */
-function sha256Murni(teks){
-  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  var bytes = [];
-  var utf8 = unescape(encodeURIComponent(teks));
-  for (var i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i) & 255);
-  var bitLen = bytes.length * 8;
-  bytes.push(0x80);
-  while (bytes.length % 64 !== 56) bytes.push(0);
-  for (var b=7;b>=0;b--) bytes.push(Math.floor(bitLen / Math.pow(2, b*8)) & 255);
-  function rotr(x,n){ return ((x>>>n) | (x<<(32-n))) >>> 0; }
-  var w = new Array(64);
-  for (var blok=0; blok<bytes.length; blok+=64){
-    var t;
-    for (t=0;t<16;t++)
-      w[t] = ((bytes[blok+t*4]<<24) | (bytes[blok+t*4+1]<<16) |
-              (bytes[blok+t*4+2]<<8) | bytes[blok+t*4+3]) >>> 0;
-    for (t=16;t<64;t++){
-      var s0 = (rotr(w[t-15],7) ^ rotr(w[t-15],18) ^ (w[t-15]>>>3)) >>> 0;
-      var s1 = (rotr(w[t-2],17) ^ rotr(w[t-2],19) ^ (w[t-2]>>>10)) >>> 0;
-      w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
-    }
-    var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
-    for (t=0;t<64;t++){
-      var S1 = (rotr(e,6) ^ rotr(e,11) ^ rotr(e,25)) >>> 0;
-      var ch = ((e & f) ^ (~e & g)) >>> 0;
-      var t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
-      var S0 = (rotr(a,2) ^ rotr(a,13) ^ rotr(a,22)) >>> 0;
-      var maj = ((a & bb) ^ (a & c) ^ (bb & c)) >>> 0;
-      var t2 = (S0 + maj) >>> 0;
-      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=bb; bb=a; a=(t1+t2)>>>0;
-    }
-    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+bb)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
-    H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
-  }
-  return H.map(function(x){
-    var s = x.toString(16);
-    while (s.length < 8) s = "0" + s;
-    return s;
-  }).join("");
+function kunciWargaDariNama(nama){
+  return ALIAS_LOGIN[normalNamaUser(nama)] || null;
 }
-function sha256Hex(teks){
-  if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks))
-      .then(function(buf){
-        return Array.prototype.map.call(new Uint8Array(buf), function(x){
-          return ("0" + x.toString(16)).slice(-2);
-        }).join("");
-      })
-      .catch(function(){ return sha256Murni(teks); });
-  }
-  return Promise.resolve(sha256Murni(teks));
+
+/* ----- Server login desa -----
+   POST /login {nama,password} -> {ok,nama,token,kedaluwarsa}
+   POST /cek-sesi {token} -> {ok,nama,kedaluwarsa}
+   POST /ganti-password {token,passwordLama,passwordBaru}
+   Galat server berbentuk {ok:false,pesan} dan pesannya ditampilkan
+   apa adanya. Token sesi tersimpan di localStorage perangkat ini;
+   ganti password lewat server berlaku di semua perangkat.
+   Fallback offline: sesudah login server berhasil, perangkat ini
+   menyimpan penanda sesi lokal; kalau server tidak terjangkau,
+   penanda itu yang dipakai masuk mode offline (password tidak
+   dicek ulang, dan memang tidak ada verifier hash di sumber ini).
+   Password salah dari server TIDAK memakai fallback. */
+var SERVER_LOGIN = "https://kampung-netijzen-login.watisantri3790.workers.dev";
+var SESI_KUNCI = "kampungNetijzenSesi";
+var OFFLINE_MAKS_MS = 30 * 24 * 60 * 60 * 1000;
+function kedaluwarsaMs(v){
+  if (v == null) return null;
+  if (typeof v === "number")
+    return v > 1e12 ? v : v > 1e9 ? v*1000 : null;
+  var t = Date.parse(v);
+  return isFinite(t) ? t : null;
 }
-/* PBKDF2-HMAC-SHA256 (600.000 iterasi, anjuran OWASP) membungkus hash
-   SHA-256 bergaram lama: kode warga tidak berubah, tapi menebak kode
-   dari sumber publik sekarang harus membayar 600.000 putaran HMAC
-   untuk setiap tebakan, bukan satu SHA-256 saja. */
-function pbkdf2Hex(teks, garamHex, iterasi){
-  if (!(window.crypto && crypto.subtle && crypto.subtle.importKey &&
-        crypto.subtle.deriveBits && window.TextEncoder))
-    return Promise.reject(new Error("PBKDF2 tidak tersedia di browser ini"));
-  var garamBytes = new Uint8Array(garamHex.length/2);
-  for (var i=0;i<garamBytes.length;i++)
-    garamBytes[i] = parseInt(garamHex.substr(i*2, 2), 16);
-  return crypto.subtle.importKey("raw", new TextEncoder().encode(teks),
-                                 "PBKDF2", false, ["deriveBits"])
-    .then(function(kunci){
-      return crypto.subtle.deriveBits(
-        { name:"PBKDF2", salt:garamBytes, iterations:iterasi, hash:"SHA-256" },
-        kunci, 256);
-    })
-    .then(function(buf){
-      return Array.prototype.map.call(new Uint8Array(buf), function(x){
-        return ("0" + x.toString(16)).slice(-2);
-      }).join("");
-    });
+function panggilServerLogin(jalur, isi){
+  var pengendali = window.AbortController ? new AbortController() : null;
+  var batas = pengendali
+    ? setTimeout(function(){ pengendali.abort(); }, 9000) : null;
+  return fetch(SERVER_LOGIN + jalur, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify(isi),
+    signal: pengendali ? pengendali.signal : undefined
+  }).then(function(res){
+    if (batas) clearTimeout(batas);
+    return res.json().catch(function(){ return null; })
+      .then(function(data){
+        if (data && typeof data.ok === "boolean")
+          return { terjangkau:true, status:res.status, data:data };
+        /* Balasan bukan format server login: anggap tidak terjangkau */
+        return { terjangkau:false, status:res.status, data:null };
+      });
+  }).catch(function(){
+    if (batas) clearTimeout(batas);
+    return { terjangkau:false, status:0, data:null };
+  });
 }
-function garamAcakHex(jumlahByte){
-  var hasil = "";
-  if (window.crypto && crypto.getRandomValues){
-    var acak = new Uint8Array(jumlahByte);
-    crypto.getRandomValues(acak);
-    hasil = Array.prototype.map.call(acak, function(x){
-      return ("0" + x.toString(16)).slice(-2);
-    }).join("");
-  } else {
-    for (var i=0;i<jumlahByte*2;i++)
-      hasil += "0123456789abcdef"[Math.floor(Math.random()*16)];
-  }
-  return hasil;
+function simpanSesiLogin(key, nama, token, kedaluwarsa){
+  var sesi = { key:key, nama:nama, token:token || null,
+               kedaluwarsa:kedaluwarsaMs(kedaluwarsa),
+               disimpanPada:Date.now() };
+  simpanLokal(SESI_KUNCI, sesi);
+  /* Penanda offline perangkat ini, dibuat hanya sesudah login
+     server berhasil — bukan verifier password. */
+  simpanLokal("kampungNetijzenOffline:" + key,
+              { nama:nama, sejak:Date.now() });
+  try { localStorage.removeItem("kampungNetijzenPassword:" + key); }
+  catch(e){}
+  return sesi;
 }
-function samaKonstan(a, b){
-  if (!a || !b || a.length !== b.length) return false;
-  var beda = 0;
-  for (var i=0;i<a.length;i++) beda |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return beda === 0;
+function sesiTersimpan(){
+  var sesi = bacaLokal(SESI_KUNCI);
+  return sesi && sesi.key && WARGA_LOGIN[sesi.key] ? sesi : null;
+}
+function penandaOffline(key){
+  if (!key) return null;
+  var tanda = bacaLokal("kampungNetijzenOffline:" + key);
+  if (!tanda || !tanda.sejak) return null;
+  if (Date.now() - tanda.sejak > OFFLINE_MAKS_MS) return null;
+  return tanda;
 }
 function simpanLokal(kunci, nilai){
   try { localStorage.setItem(kunci, JSON.stringify(nilai)); return true; }
@@ -6281,7 +6390,8 @@ function buatInterior(b){
   var g = new THREE.Group();
   g.position.set(b.interior[0], 0, b.interior[1]);
   scene.add(g);
-  var ctx = { g:g, w:W, d:D, halangan:[], lantaiY:0.14, lantaiGambar:0,
+  var ctx = { g:g, w:W, d:D, halangan:[], dinding:[], tempatDuduk:[],
+    lantaiY:0.14, lantaiGambar:0,
     spawn:[0, D/2-1.7], pintuDalam:[0, D/2-0.7], naik:null,
     ruang:(tingkat ? tingkat.ruang : b.ruang) || [] };
   var dindingWarna = tingkat ? tingkat.dinding : 0xf6ead2;
@@ -6293,11 +6403,24 @@ function buatInterior(b){
     ctx.halangan.push({ x1:x-w/2, x2:x+w/2, z1:z-d/2, z2:z+d/2,
                         lantai:ctx.lantaiGambar });
   }
-  function ibox(w,h,d,color,x,y,z,ry,blok){
+  /* Dinding/sekat/atap-lantai-atas yang bisa dipudarkan saat kamera di
+     dalam bangunan: materialnya dikloning sendiri (tidak berbagi cache)
+     dan meshnya dicatat, jadi cuma bagian yang menghalangi pandangan
+     ke karakter yang memudar, sisanya tetap utuh. */
+  function tandaiPudar(obj){
+    obj.traverse(function(m){
+      if (!m.isMesh) return;
+      m.material = m.material.clone();
+      m.material.transparent = true;
+      ctx.dinding.push({ m:m, box:null });
+    });
+  }
+  function ibox(w,h,d,color,x,y,z,ry,blok,pudar){
     var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), matDalam(color));
     m.position.set(x,y,z); if (ry) m.rotation.y = ry;
     g.add(m);
     if (blok) halangi(x,z,w,d);
+    if (pudar) tandaiPudar(m);
     return m;
   }
   function icyl(rt,rb,h,color,x,y,z,blok,seg){
@@ -6337,7 +6460,7 @@ function buatInterior(b){
       var daun = new THREE.Mesh(new THREE.BoxGeometry(0.36,1.5,0.06), matDalam(aksen));
       daun.position.set(o,0,0.03); jg.add(daun);
     });
-    g.add(jg);
+    g.add(jg); tandaiPudar(jg);
   }
   function daunPintu(x, z, ry, warna){
     var dg = new THREE.Group(); dg.position.set(x,0.14,z); dg.rotation.y = ry||0;
@@ -6348,24 +6471,27 @@ function buatInterior(b){
     panel.position.set(0.48,1.45,0.06); dg.add(panel);
     var knob = new THREE.Mesh(new THREE.SphereGeometry(0.07,10,8), matDalam(0xe9a820,0.35));
     knob.position.set(0.86,1.05,0.1); dg.add(knob);
-    g.add(dg);
+    g.add(dg); tandaiPudar(dg);
   }
   /* Dinding luar: selatan berlubang pintu di tengah (satu-satunya jalur) */
   function dindingLuar(){
     ibox(W,0.28,D, lantaiWarna, 0,0,0);                       /* lantai */
     ibox(W+0.7,0.16,D+0.7, 0xcbb28a, 0,-0.2,0);               /* fondasi */
-    ibox(W,3.1,0.28, dindingWarna, 0,1.69,-D/2, 0, true);    /* utara */
-    ibox(0.28,3.1,D, dindingWarna, -W/2,1.69,0, 0, true);    /* barat */
-    ibox(0.28,3.1,D, dindingWarna,  W/2,1.69,0, 0, true);    /* timur */
+    ibox(W,3.1,0.28, dindingWarna, 0,1.69,-D/2, 0, true, true);    /* utara */
+    ibox(0.28,3.1,D, dindingWarna, -W/2,1.69,0, 0, true, true);    /* barat */
+    ibox(0.28,3.1,D, dindingWarna,  W/2,1.69,0, 0, true, true);    /* timur */
     var seg = (W-1.8)/2;
-    ibox(seg,3.1,0.28, dindingWarna, -(0.9+seg/2),1.69,D/2, 0, true);
-    ibox(seg,3.1,0.28, dindingWarna,  (0.9+seg/2),1.69,D/2, 0, true);
-    ibox(1.8,0.75,0.28, dindingWarna, 0,2.87,D/2);            /* ambang pintu */
-    ibox(W+0.3,0.22,0.4, aksen, 0,3.32,-D/2);
-    ibox(W+0.3,0.22,0.4, aksen, 0,3.32,D/2);
-    ibox(0.4,0.22,D+0.3, aksen, -W/2,3.32,0);
-    ibox(0.4,0.22,D+0.3, aksen,  W/2,3.32,0);
-    [-0.95,0.95].forEach(function(x){ ibox(0.16,2.5,0.4, kayuTua, x,1.39,D/2); });
+    ibox(seg,3.1,0.28, dindingWarna, -(0.9+seg/2),1.69,D/2, 0, true, true);
+    ibox(seg,3.1,0.28, dindingWarna,  (0.9+seg/2),1.69,D/2, 0, true, true);
+    ibox(1.8,0.75,0.28, dindingWarna, 0,2.87,D/2, 0, false, true); /* ambang pintu */
+    ibox(W+0.3,0.22,0.4, aksen, 0,3.32,-D/2, 0, false, true);
+    ibox(W+0.3,0.22,0.4, aksen, 0,3.32,D/2, 0, false, true);
+    ibox(0.4,0.22,D+0.3, aksen, -W/2,3.32,0, 0, false, true);
+    ibox(0.4,0.22,D+0.3, aksen,  W/2,3.32,0, 0, false, true);
+    [-0.95,0.95].forEach(function(x){ ibox(0.16,2.5,0.4, kayuTua, x,1.39,D/2, 0, false, true); });
+    /* Plafon: ruangan terasa di dalam, desa/langit luar tidak
+       mendominasi frame. Rumah berlantai atas plafonnya tinggi. */
+    ibox(W,0.14,D, 0xf3e8d2, 0,(tingkat && tingkat.lantai2)?6.55:3.42,0, 0, false, true);
     daunPintu(-0.9, D/2-0.15, -2.25, aksen);                   /* pintu terbuka */
     ibox(2.0,0.05,1.1, 0xb84a2e, 0,0.17,D/2-1.15);            /* keset */
     var nx = Math.max(1, Math.floor(W/5));
@@ -6386,10 +6512,10 @@ function buatInterior(b){
     titik.push(z2);
     for (var i=0;i<titik.length;i+=2){
       var a=titik[i], bb=titik[i+1];
-      if (bb-a > 0.05) ibox(0.22,2.9,bb-a, dindingWarna, x,1.59,(a+bb)/2, 0, true);
+      if (bb-a > 0.05) ibox(0.22,2.9,bb-a, dindingWarna, x,1.59,(a+bb)/2, 0, true, true);
     }
     (celah || []).forEach(function(c){
-      ibox(0.3,0.55,1.44, dindingWarna, x,2.85,c);
+      ibox(0.3,0.55,1.44, dindingWarna, x,2.85,c, 0, false, true);
       daunPintu(x, c-0.72, Math.PI/2+0.85);
     });
   }
@@ -6399,14 +6525,22 @@ function buatInterior(b){
     titik.push(x2);
     for (var i=0;i<titik.length;i+=2){
       var a=titik[i], bb=titik[i+1];
-      if (bb-a > 0.05) ibox(bb-a,2.9,0.22, dindingWarna, (a+bb)/2,1.59,z, 0, true);
+      if (bb-a > 0.05) ibox(bb-a,2.9,0.22, dindingWarna, (a+bb)/2,1.59,z, 0, true, true);
     }
     (celah || []).forEach(function(c){
-      ibox(1.44,0.55,0.3, dindingWarna, c,2.85,z);
+      ibox(1.44,0.55,0.3, dindingWarna, c,2.85,z, 0, false, true);
       daunPintu(c-0.72, z, 0.85);
     });
   }
   /* ----- Perabot ----- */
+  /* Catat titik duduk kursi/sofa interior: posisi lokal, arah hadap,
+     tinggi dudukan relatif lantai ruangan — pose duduk di kursi
+     (paha horizontal, betis vertikal, kaki menapak lantai) memakai
+     data ini, beda dari lesehan di lantai/karpet. */
+  function daftarDuduk(x, z, yaw, seatY, nama, radius){
+    ctx.tempatDuduk.push({ x:x, z:z, yaw:yaw, seatY:seatY, nama:nama,
+      jenis:"kursi", radius:radius || 1.5, lantai:ctx.lantaiGambar });
+  }
   function karpet(x,z,w,d,warna){ ibox(w,0.045,d, warna||0xb84a2e, x,0.165,z); }
   function meja(x,z,w,d,warna){
     ibox(w,0.1,d, warna||kayu, x,0.92,z, 0, true);
@@ -6416,15 +6550,18 @@ function buatInterior(b){
   }
   function kursi(x,z,ry,warna){
     var cg = new THREE.Group(); cg.position.set(x,0.14,z); cg.rotation.y = ry||0;
+    /* Dudukan 0,48 di atas lantai: pantat di dudukan, paha
+       horizontal, betis vertikal, kaki menapak lantai */
     var duduk = new THREE.Mesh(new THREE.BoxGeometry(0.55,0.09,0.55), matDalam(warna||kayu));
-    duduk.position.y = 0.5; cg.add(duduk);
+    duduk.position.y = 0.435; cg.add(duduk);
     var sandar = new THREE.Mesh(new THREE.BoxGeometry(0.55,0.65,0.08), matDalam(warna||kayu));
-    sandar.position.set(0,0.88,-0.26); cg.add(sandar);
+    sandar.position.set(0,0.78,-0.26); cg.add(sandar);
     [[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(function(p){
-      var kaki = new THREE.Mesh(new THREE.BoxGeometry(0.07,0.5,0.07), matDalam(kayuTua));
-      kaki.position.set(p[0],0.25,p[1]); cg.add(kaki);
+      var kaki = new THREE.Mesh(new THREE.BoxGeometry(0.07,0.435,0.07), matDalam(kayuTua));
+      kaki.position.set(p[0],0.217,p[1]); cg.add(kaki);
     });
     g.add(cg); halangi(x,z,0.55,0.55);
+    daftarDuduk(x, z, ry||0, 0.48, "kursi", 1.5);
   }
   function sofa(x,z,w,ry,warna){
     var sg = new THREE.Group(); sg.position.set(x,0.14,z); sg.rotation.y = ry||0;
@@ -6432,14 +6569,23 @@ function buatInterior(b){
       var m = new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd), matDalam(c));
       m.position.set(bx,by,bz); sg.add(m);
     }
-    sb(w,0.5,1.0, warna||aksen, 0,0.42,0);
-    sb(w,0.85,0.28, warna||aksen, 0,0.85,-0.42);
-    sb(0.3,0.62,1.0, warna||aksen, -(w/2-0.15),0.68,0);
-    sb(0.3,0.62,1.0, warna||aksen,  (w/2-0.15),0.68,0);
+    /* Bantalan duduk 0,475 di atas lantai, menyesuaikan kaki
+       karakter seperti kursi: paha horizontal, kaki menapak lantai */
+    sb(w,0.34,1.0, warna||aksen, 0,0.17,0);
+    sb(w,0.78,0.28, warna||aksen, 0,0.66,-0.42);
+    sb(0.3,0.52,1.0, warna||aksen, -(w/2-0.15),0.44,0);
+    sb(0.3,0.52,1.0, warna||aksen,  (w/2-0.15),0.44,0);
     var n = Math.max(2, Math.round(w/1.1));
     for (var i=0;i<n;i++)
-      sb(w/n-0.14,0.18,0.78, 0xf6ead2, -w/2+(i+0.5)*(w/n),0.72,0.05);
+      sb(w/n-0.14,0.15,0.78, 0xf6ead2, -w/2+(i+0.5)*(w/n),0.4,0.05);
     g.add(sg);
+    for (var j=0;j<n;j++){
+      var lxSofa = -w/2+(j+0.5)*(w/n), rySofa = ry||0;
+      daftarDuduk(
+        x + lxSofa*Math.cos(rySofa) + 0.05*Math.sin(rySofa),
+        z - lxSofa*Math.sin(rySofa) + 0.05*Math.cos(rySofa),
+        rySofa, 0.475, "sofa", 1.6);
+    }
     if (Math.abs(Math.sin(ry||0)) > 0.7) halangi(x,z,1.05,w);
     else halangi(x,z,w,1.05);
   }
@@ -6569,7 +6715,7 @@ function buatInterior(b){
       new THREE.MeshStandardMaterial({
         map:signTexture(teks, "#14532f", "#ffffff", "#e9a820"), roughness:0.85 }));
     muka.position.z = 0.07; pg.add(muka);
-    g.add(pg);
+    g.add(pg); tandaiPudar(pg);
   }
   function tvSet(x,z,ry){
     var tg = new THREE.Group(); tg.position.set(x,0.14,z); tg.rotation.y = ry||0;
@@ -6610,8 +6756,8 @@ function buatInterior(b){
     /* Lantai atas di strip utara + tangga di sisi timur: analog tetap
        jalan naik tangga, railing atas jadi penghalang lantai atas. */
     var zAtas = -D/2+3.6, yAtas = 3.24;
-    ibox(W-0.4,0.24,3.6, kayu, 0,3.02,-D/2+1.8);
-    ibox(W-0.4,0.16,0.3, kayuTua, 0,2.82,zAtas);
+    ibox(W-0.4,0.24,3.6, kayu, 0,3.02,-D/2+1.8, 0, false, true);
+    ibox(W-0.4,0.16,0.3, kayuTua, 0,2.82,zAtas, 0, false, true);
     var tanggaX = W/2-1.05, zBawah = zAtas+3.1;
     for (var i=0;i<8;i++)
       ibox(1.25,0.18,0.46, kayu, tanggaX,0.35+i*0.4,zBawah-0.25-i*0.4);
@@ -6823,8 +6969,8 @@ function buatInterior(b){
     }
     if (tingkat.lift){
       var lx = W/2-2.9, lz = -D/2+4.6;
-      ibox(1.9,3.1,1.9, 0xbfe6f5, lx,1.69,lz, 0, true);     /* lift kaca */
-      ibox(2.05,0.28,2.05, 0xe9a820, lx,3.32,lz);
+      ibox(1.9,3.1,1.9, 0xbfe6f5, lx,1.69,lz, 0, true, true); /* lift kaca */
+      ibox(2.05,0.28,2.05, 0xe9a820, lx,3.32,lz, 0, false, true);
       ibox(0.95,2.15,0.1, 0xe9a820, lx,1.22,lz+0.98);
       labelRuang("Lift", lx, lz+1.65, 2.75, 0);
       lampuGantung(0,-1,4.6); lampuGantung(-5,2,4.6); lampuGantung(5,2,4.6);
@@ -6921,12 +7067,229 @@ function berhentiDudukUntukPindah(){
   kontrol.duduk = false; kontrol.sitTunggu = false;
   kontrol.dudukJenis = null; kontrol.dudukBangku = null;
   kontrol.dudukGeser = null;
-  if (kontrol.agent) kontrol.agent.sitTarget = false;
+  if (kontrol.agent){
+    kontrol.agent.sitTarget = false;
+    kontrol.agent.sitSeat = null; kontrol.agent.sitSeatY = null;
+  }
   perbaruiTombolDuduk();
+}
+
+/* ----- Kamera di dalam bangunan -----
+   Interior ada jauh dari desa (x=430), jadi kamera TIDAK diterbangkan
+   dari desa ke sana dan targetnya TIDAK boleh dikurung batas desa —
+   itu yang dulu bikin kamera entah ke mana saat masuk joglo/Balai.
+   Masuk: kamera langsung pindah ke dalam ruangan, di belakang-atas
+   dekat karakter, menghadap ke dalam ruangan; karakter, sekat, dan
+   perabot kelihatan. Selama di dalam: jarak putar dibatasi dekat,
+   pan dimatikan, kamera dikurung kotak ruangan (+sedikit longgar
+   buat sudut putar), dan dinding/sekat/lantai-atas yang menghalangi
+   garis kamera→karakter dipudarkan. Keluar: kamera langsung kembali
+   normal di depan pintu, batas desa berlaku lagi. */
+var CAM_DALAM_MIN = 2.0, CAM_DALAM_MAX = 7.5;
+function segmenKenaKotak(a, b, box){
+  var t0 = 0.01, t1 = 0.98;
+  var sumbu = [["x","x"],["y","y"],["z","z"]];
+  for (var i=0;i<3;i++){
+    var k = sumbu[i][0];
+    var d = b[k] - a[k];
+    if (Math.abs(d) < 1e-9){
+      if (a[k] < box.min[k] || a[k] > box.max[k]) return false;
+    } else {
+      var ta = (box.min[k] - a[k]) / d, tb = (box.max[k] - a[k]) / d;
+      if (ta > tb){ var tmp = ta; ta = tb; tb = tmp; }
+      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+      if (t0 > t1) return false;
+    }
+  }
+  return true;
+}
+function pulihkanDinding(b){
+  if (!b || !b._dalam) return;
+  b._dalam.dinding.forEach(function(d){
+    d.m.visible = true;
+    d.m.material.opacity = 1;
+    d.m.material.depthWrite = true;
+  });
+}
+function aturKameraDalam(b){
+  var agent = kontrol.agent;
+  if (!agent) return;
+  var pos = agent.p.group.position;
+  camTween = null;
+  if (kontrol.modeKamera === "bebas") kontrol.modeKamera = "ikut";
+  kontrol.follow = true;
+  if (typeof perbaruiTombolKamera === "function") perbaruiTombolKamera();
+  controls.autoRotate = false;
+  controls.enablePan = false;
+  controls.minDistance = CAM_DALAM_MIN;
+  controls.maxDistance = CAM_DALAM_MAX;
+  if (kontrol.modeKamera === "orangPertama"){
+    /* Tetap dari mata karakter di dalam ruangan */
+    kontrol.lihatYaw = agent.yaw;
+    kontrol.lihatPitch = -0.42;
+    if (typeof terapkanKameraOrangPertama === "function")
+      terapkanKameraOrangPertama();
+    return;
+  }
+  /* Kamera Ikut di dalam ruangan BERADA DI DALAM ruangan, dekat
+     belakang-atas karakter (bukan di luar dinding selatan seperti
+     rumah boneka — itu yang bikin dinding depan menutupi frame dan
+     desa luar mendominasi). Karakter masuk menghadap utara, jadi
+     kamera di tenggara karakter, masih di dalam kotak ruangan,
+     target sedikit di depan karakter: badan karakter di bagian
+     bawah-tengah frame, seluruh interior + perabot mengisi layar.
+     Dinding/sekat sisi kamera disembunyikan penuh oleh
+     perbaruiPudarDinding. Analog tetap: dorong atas = ke dalam. */
+  var portrait = camera.aspect < 0.75;
+  agent.labelScale = 0.14; /* label langsung mungil di dalam ruangan */
+  var ctxDalam = buatInterior(b);
+  var cxD = b.interior[0], czD = b.interior[1];
+  if (b.jenis === "rumah"){
+    /* Rumah bersekat: kamera dari sisi timur ruang tamu menghadap
+       barat laut, sekat kamar di belakang karakter, sofa/meja/TV
+       ikut terlihat, bukan bidang sekat menutupi frame. */
+    controls.target.set(pos.x - 0.3, pos.y + 1.0, pos.z + 0.35);
+    camera.position.set(
+      Math.min(cxD + ctxDalam.w/2 - 0.6, pos.x + 4.3),
+      pos.y + 2.85,
+      Math.max(czD - ctxDalam.d/2 + 0.6, pos.z - 2.15));
+  } else {
+    /* Diagonal belakang-atas yang cukup jauh: target hanya sedikit
+       di depan karakter supaya karakter tidak kepotong tepi layar
+       portrait (FOV horizontal sempit) dan tidak memenuhi frame. */
+    controls.target.set(pos.x + 0.05, pos.y + 1.0, pos.z - 0.6);
+    camera.position.set(
+      Math.min(cxD + ctxDalam.w/2 - 0.65, pos.x + (portrait ? 2.9 : 3.4)),
+      pos.y + 2.95,
+      Math.min(czD + ctxDalam.d/2 - 0.6, pos.z + (portrait ? 3.6 : 3.9)));
+  }
+  /* FOV lebar selama di dalam (portrait 66°) biar sekat dan
+     perabot kiri-kanan ikut kelihatan; resize() mengembalikan FOV
+     normal begitu keluar ruangan. */
+  var fovDalam = portrait ? 66 : 54;
+  if (Math.abs(camera.fov - fovDalam) > 0.1){
+    camera.fov = fovDalam;
+    camera.updateProjectionMatrix();
+  }
+  batasiKameraDalam();
+  perbaruiPudarDinding(true);
+}
+function aturKameraLuar(b){
+  var agent = kontrol.agent;
+  pulihkanDinding(b);
+  if (typeof resize === "function") resize(); /* FOV desa normal lagi */
+  camTween = null;
+  controls.enablePan = true;
+  controls.minDistance = 6;
+  controls.maxDistance = 260;
+  if (!agent || !b) return;
+  if (kontrol.modeKamera === "orangPertama"){
+    kontrol.lihatYaw = agent.yaw;
+    kontrol.lihatPitch = -0.42;
+    if (typeof terapkanKameraOrangPertama === "function")
+      terapkanKameraOrangPertama();
+    return;
+  }
+  var pos = agent.p.group.position;
+  var fx = Math.sin(b.keluarYaw), fz = Math.cos(b.keluarYaw);
+  /* Kamera kembali normal DI DEPAN pintu: di sisi luar bangunan
+     menghadap karakter + pintunya, sedikit menyamping dan dari atas
+     — bukan di belakang karakter yang bisa masuk ke atap/bangunan
+     (joglo 5 lantai, Balai) dan menembus mesh-nya. */
+  controls.target.set(pos.x, 1.8, pos.z);
+  camera.position.set(pos.x + fx*12 + fz*3.5, 7.8,
+                      pos.z + fz*12 - fx*3.5);
+}
+/* Kurung target + kamera di kotak ruangan selama di dalam, jadi
+   putar/zoom/pan tidak bisa menembus keluar jauh dari bangunan. */
+function batasiKameraDalam(){
+  var b = bangunanById(kontrol.dalam);
+  if (!b) return;
+  var ctx = buatInterior(b);
+  var cx = b.interior[0], cz = b.interior[1];
+  /* Kamera dikurung DI DALAM kotak ruangan (inset dari dinding),
+     tidak boleh mundur keluar dinding depan lagi. */
+  var inset = 0.55;
+  controls.target.x = Math.max(cx-ctx.w/2+0.3, Math.min(cx+ctx.w/2-0.3, controls.target.x));
+  controls.target.z = Math.max(cz-ctx.d/2+0.3, Math.min(cz+ctx.d/2-0.3, controls.target.z));
+  controls.target.y = Math.max(0.6, Math.min(6.4, controls.target.y));
+  camera.position.x = Math.max(cx-ctx.w/2+inset,
+                        Math.min(cx+ctx.w/2-inset, camera.position.x));
+  camera.position.z = Math.max(cz-ctx.d/2+inset,
+                        Math.min(cz+ctx.d/2-inset, camera.position.z));
+  camera.position.y = Math.max(0.85, Math.min(6.3, camera.position.y));
+  var dx = camera.position.x - controls.target.x;
+  var dy = camera.position.y - controls.target.y;
+  var dz = camera.position.z - controls.target.z;
+  var dist = Math.hypot(dx, dy, dz);
+  if (dist > CAM_DALAM_MAX){
+    var f = CAM_DALAM_MAX / dist;
+    camera.position.set(controls.target.x + dx*f,
+                        controls.target.y + dy*f,
+                        controls.target.z + dz*f);
+  }
+}
+/* Sembunyikan PENUH (visible=false, bukan pudarkan sebagian)
+   dinding depan + atap/plafon + sekat yang berada di sisi kamera
+   atau menghalangi garis kamera ke karakter. Dinding di belakang
+   karakter tetap utuh biar ruangan terbaca. Orang Pertama: semua
+   dinding tampil (pandangan dari mata di dalam ruangan). */
+function perbaruiPudarDinding(langsung){
+  var b = bangunanById(kontrol.dalam);
+  if (!b || !kontrol.agent) return;
+  var ctx = buatInterior(b);
+  if (kontrol.modeKamera === "orangPertama"){ pulihkanDinding(b); return; }
+  var pos = kontrol.agent.p.group.position;
+  var titikBadan = [
+    { x:pos.x, y:pos.y + 0.25, z:pos.z },
+    { x:pos.x, y:pos.y + 0.95, z:pos.z },
+    { x:pos.x, y:pos.y + 1.7,  z:pos.z },
+    { x:pos.x, y:pos.y + 1.05, z:pos.z - 1.55 }
+  ];
+  /* Arah karakter -> kamera: dinding yang pusatnya di sisi kamera
+     dari bidang karakter (dot > -0,25) disembunyikan penuh. Ini
+     menutup kasus lama: garis kamera lewat lubang pintu sehingga
+     dinding selatan tidak kena uji segmen tapi tetap menutupi
+     hampir seluruh frame. */
+  var keKameraX = camera.position.x - pos.x;
+  var keKameraZ = camera.position.z - pos.z;
+  var panjang = Math.hypot(keKameraX, keKameraZ) || 1;
+  keKameraX /= panjang; keKameraZ /= panjang;
+  ctx.dinding.forEach(function(d){
+    if (!d.box){
+      d.box = new THREE.Box3().setFromObject(d.m);
+      d.box.expandByScalar(0.06);
+    }
+    var pusatX = (d.box.min.x + d.box.max.x) / 2;
+    var pusatZ = (d.box.min.z + d.box.max.z) / 2;
+    var sisiKamera = (pusatX - pos.x) * keKameraX +
+                     (pusatZ - pos.z) * keKameraZ > -0.25;
+    /* Plafon/atap di atas kepala karakter selalu disembunyikan di
+       Kamera Ikut biar interior terbuka terbaca dari belakang-atas;
+       dinding utara/belakang karakter tetap tampil. */
+    var plafon = d.box.min.y > pos.y + 2.9 &&
+                 Math.abs(pusatX - b.interior[0]) < 0.6 &&
+                 Math.abs(pusatZ - b.interior[1]) < 0.6;
+    var kena = sisiKamera || plafon;
+    for (var i=0;i<titikBadan.length && !kena;i++)
+      kena = segmenKenaKotak(camera.position, titikBadan[i], d.box);
+    d.m.visible = !kena;
+    d.m.material.opacity = 1;
+    d.m.material.depthWrite = true;
+  });
 }
 function masukBangunan(b){
   var agent = kontrol.agent;
   if (!agent || kontrol.dalam) return;
+  /* Izin ditegakkan di sini juga, bukan cuma di tombol: rumah warga
+     lain hanya bisa dimasuki pemiliknya atau tamu yang baru saja
+     diizinkan pemiliknya. Bangunan umum siapa saja boleh. */
+  if (b.jenis === "rumah" && b.pemilik !== kontrol.key &&
+      !izinMasukValid(b)){
+    toastKendali("Minta izin dulu ke " + (b.pemilikNama || "pemiliknya") +
+                 " di gerbangnya ya.", 4200);
+    return;
+  }
   berhentiMancing(true);
   berhentiDudukUntukPindah();
   var ctx = buatInterior(b);
@@ -6940,9 +7303,7 @@ function masukBangunan(b){
   agent.yaw = agent.desiredYaw = Math.PI;
   kontrol.velX = kontrol.velZ = 0;
   perbaruiNamaPemain();
-  var jarakCam = Math.min(17, Math.max(11.5, ctx.w*0.82));
-  tweenCam(new THREE.Vector3(pos.x, jarakCam*0.78, pos.z+jarakCam),
-           new THREE.Vector3(pos.x, ctx.lantaiY+1.7, pos.z), 900);
+  aturKameraDalam(b);
   if (b.jenis === "rumah"){
     var t = tingkatanRumah(b.tingkatan);
     toastKendali("Masuk " + b.nama + " — " + t.nama + " (" + t.harga +
@@ -6968,9 +7329,7 @@ function keluarBangunan(diam){
   agent.yaw = agent.desiredYaw = b.keluarYaw;
   kontrol.velX = kontrol.velZ = 0;
   perbaruiNamaPemain();
-  var fx = Math.sin(b.keluarYaw), fz = Math.cos(b.keluarYaw);
-  tweenCam(new THREE.Vector3(pos.x-fx*15, 11, pos.z-fz*15),
-           new THREE.Vector3(pos.x, 2.2, pos.z), 900);
+  aturKameraLuar(b);
   if (!diam)
     toastKendali("Keluar dari " + b.nama +
                  ". Kamu kembali di depan pintunya.", 3600);
@@ -7063,14 +7422,36 @@ document.addEventListener("keydown", function(e){
 function mulaiKunjunganWarga(agent, b){
   var ctx = buatInterior(b);
   var pos = agent.p.group.position;
-  agent.kunjungan = { id:b.id, sisa:9+Math.random()*6,
+  agent.kunjungan = { id:b.id, sisa:11+Math.random()*6,
                       asal:[pos.x,pos.z], yaw:agent.yaw };
   agent.sitTarget = false;
+  agent.sitGeser = null; agent.sitAsal = null; agent.sitKembali = false;
+  agent.sitSeat = null; agent.sitSeatY = null;
   var idx = villagers.indexOf(agent);
   pos.set(b.interior[0]+ctx.spawn[0]+((idx%3)-1)*1.35, ctx.lantaiY,
           b.interior[1]+ctx.spawn[1]-0.9-Math.floor(idx/3)*0.75);
   agent.yaw = agent.desiredYaw = Math.PI;
   agent.state = "pause"; agent.act = "dalam";
+  /* Di dalam bangunan warga otomatis duduk menyesuaikan tempatnya:
+     kebanyakan di kursi/sofa yang kosong (paha horizontal, betis
+     vertikal, kaki menapak lantai), sisanya lesehan bersila atau
+     selonjor di lantai — sama seperti karakter login. */
+  var kursiDalam = daftarTempatDuduk(b.id, 0).filter(function(seat){
+    return !tempatDudukDipakai(seat, agent, b.id);
+  });
+  if (kursiDalam.length && Math.random() < 0.78){
+    var seat = kursiDalam[Math.floor(Math.random()*kursiDalam.length)];
+    agent.sitKind = "kursi";
+    agent.sitSeat = seat;
+    agent.sitSeatY = seat.seatY;
+    geserDudukWarga(agent,
+      seat.x + Math.sin(seat.yaw)*0.05,
+      seat.z + Math.cos(seat.yaw)*0.05, true);
+  } else {
+    agent.sitKind = "tanah";
+    agent.sitGayaTanah = Math.random() < 0.5 ? "bersila" : "selonjor";
+    agent.sitTarget = true;
+  }
   if (kontrol.dalam === b.id)
     villagerSpeak(agent, "Permisi, masuk dulu ya!", 2.8);
 }
@@ -7082,6 +7463,7 @@ function selesaiKunjunganWarga(agent){
   agent.kunjungan = null;
   agent.kunjunganCooldown = 80 + Math.random()*70;
   agent.sitTarget = false;
+  agent.sitGeser = null; agent.sitSeat = null; agent.sitSeatY = null;
   agent.state = "pause";
 }
 animated.push(function(t, dt){
@@ -7159,6 +7541,114 @@ window.kampungUjiInteriorTingkatan = function(){
   });
 };
 
+/* ---------- Kamera: Ikut / Orang Pertama / Bebas ----------
+   Orang Pertama: pandangan dari mata karakter sendiri — badan dan
+   kepala disembunyikan, yang kelihatan cuma tangan dan kaki di
+   bawah layar saat jalan, duduk, dan mancing, seperti diri kita
+   di dalam game. Seret di luar area analog buat menoleh. Berlaku
+   di luar ruangan dan di dalam bangunan. */
+function perbaruiTombolKamera(){
+  var btn = document.getElementById("btn-follow");
+  var label = document.getElementById("follow-label");
+  if (!btn || !label) return;
+  label.textContent = kontrol.modeKamera === "orangPertama"
+    ? "Orang Pertama"
+    : kontrol.modeKamera === "bebas" ? "Kamera Bebas" : "Kamera Ikut";
+  btn.setAttribute("aria-pressed",
+    String(kontrol.modeKamera !== "bebas"));
+  btn.title = kontrol.modeKamera === "orangPertama"
+    ? "Kamu melihat dari mata karaktermu — ketuk buat ganti kamera"
+    : "Ganti kamera: Ikut, Orang Pertama (dari mata karakter), atau Bebas";
+}
+function aturBadanOrangPertama(agent, sembunyi){
+  if (!agent) return;
+  agent.p.head.visible = !sembunyi;
+  (agent.p.badan || []).forEach(function(m){ m.visible = !sembunyi; });
+  if (agent.label) agent.label.visible = !sembunyi;
+  if (sembunyi && agent.bubble) agent.bubble.visible = false;
+}
+function terapkanKameraOrangPertama(){
+  var agent = kontrol.agent;
+  if (!agent || kontrol.modeKamera !== "orangPertama") return;
+  var pos = agent.p.group.position;
+  var mataY = pos.y + agent.p.hips.position.y + 0.95;
+  if (!reduced)
+    mataY += Math.abs(Math.sin(agent.walkPhase)) * 0.035 * agent.walkAmt;
+  /* Sedikit di belakang mata + near-plane dekat, supaya tangan dan
+     kaki sendiri tidak terpotong near plane (0,5) dan terlihat di
+     bawah layar. */
+  if (Math.abs(camera.near - 0.08) > 0.01){
+    camera.near = 0.08; camera.updateProjectionMatrix();
+  }
+  camera.position.set(
+    pos.x - Math.sin(agent.yaw)*0.16, mataY,
+    pos.z - Math.cos(agent.yaw)*0.16);
+  var cp = Math.cos(kontrol.lihatPitch);
+  var arah = new THREE.Vector3(
+    Math.sin(kontrol.lihatYaw)*cp, Math.sin(kontrol.lihatPitch),
+    Math.cos(kontrol.lihatYaw)*cp);
+  controls.target.copy(camera.position).addScaledVector(arah, 4);
+  camera.lookAt(controls.target);
+  var fovBaru = camera.aspect < 0.75 ? 68 : 60;
+  if (Math.abs(camera.fov - fovBaru) > 0.1){
+    camera.fov = fovBaru;
+    camera.updateProjectionMatrix();
+  }
+  aturBadanOrangPertama(agent, true);
+  /* Tangan terlihat di bawah layar: lengan diarahkan ke depan-bawah
+     (mengayun saat jalan), kaki melangkah terlihat saat menunduk. */
+  if (!kontrol.mancing && !kontrol.duduk){
+    var ayunT = Math.sin(agent.walkPhase) * 0.35 * agent.walkAmt;
+    agent.p.armL.sh.rotation.x = -0.8 + ayunT;
+    agent.p.armR.sh.rotation.x = -0.8 - ayunT;
+    agent.p.armL.elbow.rotation.x = -0.3;
+    agent.p.armR.elbow.rotation.x = -0.3;
+    agent.p.armL.sh.rotation.z = 0.16;
+    agent.p.armR.sh.rotation.z = -0.16;
+  }
+}
+function gantiModeKamera(modeBaru, diam){
+  var agent = kontrol.agent;
+  var lama = kontrol.modeKamera;
+  if (lama === modeBaru){ perbaruiTombolKamera(); return; }
+  kontrol.modeKamera = modeBaru;
+  kontrol.follow = modeBaru !== "bebas";
+  camTween = null;
+  controls.autoRotate = false;
+  var rb = document.getElementById("btn-rotate");
+  if (rb) rb.setAttribute("aria-pressed", "false");
+  if (modeBaru === "orangPertama" && agent){
+    kontrol.lihatYaw = agent.yaw;
+    kontrol.lihatPitch = -0.42;
+    controls.enabled = false;
+    terapkanKameraOrangPertama();
+    if (!diam) toastKendali("Kamera Orang Pertama: kamu melihat dari mata " +
+      agent.name + ". Seret di luar area analog buat menoleh, analog tetap buat jalan.");
+  } else {
+    if (Math.abs(camera.near - 0.5) > 0.01){
+      camera.near = 0.5; camera.updateProjectionMatrix();
+    }
+    if (agent) aturBadanOrangPertama(agent, false);
+    controls.enabled = true;
+    if (typeof resize === "function") resize(); /* FOV normal lagi */
+    if (agent && modeBaru === "ikut"){
+      if (kontrol.dalam){
+        aturKameraDalam(bangunanById(kontrol.dalam));
+      } else {
+        var pos = agent.p.group.position;
+        var fx = Math.sin(agent.yaw), fz = Math.cos(agent.yaw);
+        controls.target.set(pos.x, pos.y + 2.2, pos.z);
+        camera.position.set(pos.x - fx*13 + fz*3, pos.y + 7,
+                            pos.z - fz*13 - fx*3);
+      }
+      if (!diam) toastKendali("Kamera Ikut: kamera mengikuti karaktermu dari belakang-atas.");
+    } else if (modeBaru === "bebas" && !diam){
+      toastKendali("Kamera Bebas: seret buat melihat-lihat desa, karaktermu tetap bisa jalan pakai analog.");
+    }
+  }
+  perbaruiTombolKamera();
+}
+
 /* ---------- Duduk santai + sapa warga terdekat ---------- */
 function perbaruiTombolDuduk(){
   var b = document.getElementById("btn-duduk");
@@ -7167,19 +7657,50 @@ function perbaruiTombolDuduk(){
   document.getElementById("duduk-label").textContent =
     kontrol.duduk ? "Berdiri" : "Duduk Santai";
   b.title = kontrol.duduk ? "Berdiri lagi"
-    : "Duduk santai di bangku alun-alun terdekat atau di tanah";
+    : "Duduk santai: di kursi/bangku/sofa terdekat, atau lesehan di tanah/lantai";
 }
-function bangkuTerdekat(pos){
-  var best = null, bd = 2.6; /* cuma kalau memang dekat bangkunya */
-  BANGKU_ALUN.forEach(function(bk){
-    var d = Math.hypot(bk.x-pos.x, bk.z-pos.z);
-    if (d > bd) return;
-    var dipakai = villagers.some(function(a){
-      return a !== kontrol.agent &&
-        Math.hypot(a.p.group.position.x-bk.x,
-                   a.p.group.position.z-bk.z) < 1.25;
+/* Daftar titik duduk dalam koordinat dunia: luar ruangan dari
+   TEMPAT_DUDUK_LUAR, interior dari kursi/sofa bangunan itu (lantai
+   yang sedang dipakai). Objeknya stabil (dicache per interior)
+   supaya reservasi tempat duduk warga lain terbaca. */
+function daftarTempatDuduk(bangunanId, lantai){
+  if (!bangunanId) return TEMPAT_DUDUK_LUAR;
+  var b = bangunanById(bangunanId);
+  if (!b) return [];
+  var ctx = buatInterior(b);
+  if (!ctx._tempatDudukDunia){
+    ctx._tempatDudukDunia = ctx.tempatDuduk.map(function(s){
+      return { x:b.interior[0]+s.x, z:b.interior[1]+s.z, yaw:s.yaw,
+               seatY:s.seatY, nama:s.nama, jenis:s.jenis,
+               radius:s.radius, lantai:s.lantai };
     });
-    if (!dipakai){ best = bk; bd = d; }
+  }
+  return ctx._tempatDudukDunia.filter(function(s){
+    return (s.lantai || 0) === (lantai || 0);
+  });
+}
+function tempatDudukDipakai(seat, kecuali, bangunanId){
+  return villagers.some(function(a){
+    if (a === kecuali) return false;
+    if (a.sitSeat === seat) return true; /* sudah dipesan/diduduki */
+    var aDalam = a.kunjungan ? a.kunjungan.id
+      : (kontrol.agent === a ? kontrol.dalam : null);
+    if ((aDalam || null) !== (bangunanId || null)) return false;
+    var p = a.p.group.position;
+    return Math.hypot(p.x-seat.x, p.z-seat.z) < 1.0;
+  });
+}
+/* Kursi/bangku/sofa kosong terdekat dari posisi, cuma kalau memang
+   dekat tempat duduknya (radius per tempat, atau batasJarak buat
+   warga otomatis yang mau jalan ke bangku alun-alun). */
+function tempatDudukTerdekat(pos, kecuali, bangunanId, lantai, batasJarak){
+  var best = null, bd = Infinity;
+  daftarTempatDuduk(bangunanId, lantai).forEach(function(seat){
+    var d = Math.hypot(seat.x-pos.x, seat.z-pos.z);
+    var batas = batasJarak != null ? batasJarak : seat.radius;
+    if (d > batas || d >= bd) return;
+    if (tempatDudukDipakai(seat, kecuali, bangunanId)) return;
+    best = seat; bd = d;
   });
   return best;
 }
@@ -7197,45 +7718,73 @@ function mulaiDuduk(){
   if (!agent || kontrol.duduk) return;
   if (kontrol.mancing) berhentiMancing(true);
   var pos = agent.p.group.position;
-  var bk = bangkuTerdekat(pos);
+  /* Pose menyesuaikan tempatnya: dekat kursi/bangku/sofa kosong
+     (di luar maupun interior) duduk di dudukannya; jauh dari
+     tempat duduk, lesehan bersila/selonjor di tanah/lantai. */
+  var seat = tempatDudukTerdekat(pos, agent, kontrol.dalam,
+                                 kontrol.lantaiDalam || 0, null);
   kontrol.duduk = true;
   kontrol.velX = kontrol.velZ = 0;
-  if (bk){
-    kontrol.dudukJenis = "bangku";
-    kontrol.dudukBangku = bk;
-    agent.sitKind = "bangku";
-    /* Menggeser ke bangku dulu, baru duduk menghadap pohon */
+  if (seat){
+    kontrol.dudukJenis = seat.jenis; /* "bangku" di luar, "kursi" di dalam */
+    kontrol.dudukBangku = seat;
+    agent.sitKind = "kursi";
+    agent.sitSeat = seat;
+    agent.sitSeatY = seat.seatY;
+    /* Menggeser ke dudukan dulu, baru duduk menghadap arah kursinya */
     kontrol.sitTunggu = true;
     agent.sitTarget = false;
-    geserKarakter(bk.x + Math.sin(bk.yaw)*0.16,
-                  bk.z + Math.cos(bk.yaw)*0.16);
-    toastKendali("Duduk santai di bangku alun-alun. Ketuk Berdiri atau dorong analog buat berdiri lagi.");
+    geserKarakter(seat.x + Math.sin(seat.yaw)*0.05,
+                  seat.z + Math.cos(seat.yaw)*0.05);
+    toastKendali("Duduk santai di " + seat.nama +
+      " — paha lurus ke depan, kaki menapak " +
+      (kontrol.dalam ? "lantai" : "tanah") +
+      ". Ketuk Berdiri atau dorong analog buat berdiri lagi.");
   } else {
     kontrol.dudukJenis = "tanah";
     kontrol.dudukBangku = null;
     kontrol.sitTunggu = false;
     agent.sitKind = "tanah";
+    agent.sitSeat = null; agent.sitSeatY = null;
+    agent.sitGayaTanah = Math.random() < 0.5 ? "bersila" : "selonjor";
     agent.sitTarget = true;
-    toastKendali("Duduk santai di tanah. Ketuk Berdiri atau dorong analog buat berdiri lagi.");
+    toastKendali("Duduk lesehan " + agent.sitGayaTanah + " di " +
+      (kontrol.dalam ? "lantai" : "tanah") +
+      ". Ketuk Berdiri atau dorong analog buat berdiri lagi.");
   }
   perbaruiTombolDuduk();
+}
+/* Titik melangkah turun dari kursi/bangku: utamakan ke depan
+   kursi, tapi jangan sampai mendarat di dalam meja/perabot —
+   coba menyamping, terakhir ke belakang kursi. */
+function titikBerdiriDariKursi(seat){
+  var f = [Math.sin(seat.yaw), Math.cos(seat.yaw)];
+  var r = [Math.cos(seat.yaw), -Math.sin(seat.yaw)];
+  var calon = [[0,0.95],[0,0.8],[0,0.65],[0.7,0.65],[-0.7,0.65],
+               [0.85,0],[-0.85,0],[0,-0.85]];
+  for (var i=0;i<calon.length;i++){
+    var x = seat.x + r[0]*calon[i][0] + f[0]*calon[i][1];
+    var z = seat.z + r[1]*calon[i][0] + f[1]*calon[i][1];
+    if (bolehJalanKarakter(x, z)) return [x, z];
+  }
+  return [seat.x + f[0]*0.95, seat.z + f[1]*0.95];
 }
 function berdiriDariDuduk(cepat){
   var agent = kontrol.agent;
   if (!agent || !kontrol.duduk) return;
-  var bk = kontrol.dudukBangku;
+  var seat = kontrol.dudukBangku;
   kontrol.duduk = false;
   kontrol.sitTunggu = false;
   agent.sitTarget = false;
-  if (bk){
-    var fx = bk.x + Math.sin(bk.yaw)*0.95;
-    var fz = bk.z + Math.cos(bk.yaw)*0.95;
+  agent.sitSeat = null; agent.sitSeatY = null;
+  if (seat){
+    var titik = titikBerdiriDariKursi(seat);
     if (cepat){
-      agent.p.group.position.x = fx;
-      agent.p.group.position.z = fz;
+      agent.p.group.position.x = titik[0];
+      agent.p.group.position.z = titik[1];
       kontrol.dudukGeser = null;
     } else {
-      geserKarakter(fx, fz); /* melangkah turun dari bangku */
+      geserKarakter(titik[0], titik[1]); /* melangkah turun dari kursi */
     }
   }
   kontrol.dudukJenis = null;
@@ -7268,7 +7817,7 @@ function sapaTerdekat(){
     return;
   }
   var pos = agent.p.group.position, lp = lawan.p.group.position;
-  if (kontrol.dudukJenis !== "bangku")
+  if (!kontrol.dudukBangku) /* duduk di kursi: badan tetap menghadap arah kursi */
     agent.desiredYaw = Math.atan2(lp.x-pos.x, lp.z-pos.z);
   agent.lookAgent = lawan; agent.lookT = 2.6;
   villagerSpeak(agent, sapaanUntuk(lawan), 3.2);
@@ -7282,15 +7831,71 @@ function sapaTerdekat(){
   }, 900);
 }
 /* Pantauan/probe: keadaan kendali yang benar-benar tampil. */
+function detailDuduk(agent){
+  if (!agent) return null;
+  var p = agent.p;
+  return {
+    nama: agent.name,
+    jenis: agent.sitKind,
+    gayaTanah: agent.sitKind === "tanah" ? agent.sitGayaTanah : null,
+    tempat: agent.sitSeat ? agent.sitSeat.nama : null,
+    di: agent.kunjungan ? agent.kunjungan.id
+      : (kontrol.agent === agent ? (kontrol.dalam || "luar") : "luar"),
+    sitAmt: Math.round(agent.sitAmt*100)/100,
+    pinggulY: Math.round(p.hips.position.y*100)/100,
+    dudukanY: agent.sitSeatY,
+    pahaX: Math.round(p.legL.hip.rotation.x*100)/100,
+    betisX: Math.round((p.legL.hip.rotation.x +
+      p.legL.knee.rotation.x)*100)/100,
+    lututX: Math.round(p.legL.knee.rotation.x*100)/100
+  };
+}
+window.kampungTempatDuduk = function(){
+  return {
+    luar: TEMPAT_DUDUK_LUAR.map(function(s){
+      return { nama:s.nama, jenis:s.jenis, seatY:s.seatY,
+               x:Math.round(s.x*10)/10, z:Math.round(s.z*10)/10 };
+    }),
+    bangunan: BANGUNAN_MASUK.map(function(b){
+      var ctx = buatInterior(b);
+      return { id:b.id, jumlahKursiSofa:ctx.tempatDuduk.length,
+        tempat:ctx.tempatDuduk.map(function(s){
+          return { nama:s.nama, seatY:s.seatY, lantai:s.lantai };
+        }) };
+    })
+  };
+};
 window.kampungKeadaanKendali = function(){
   return {
     agent: kontrol.agent ? kontrol.agent.name : null,
     duduk: !!kontrol.duduk, dudukJenis: kontrol.dudukJenis,
+    dudukDetail: detailDuduk(kontrol.agent),
+    modeKamera: kontrol.modeKamera,
+    lihatYaw: Math.round(kontrol.lihatYaw*100)/100,
+    lihatPitch: Math.round(kontrol.lihatPitch*100)/100,
     joyX: Math.round(kontrol.joyX*100)/100,
     joyY: Math.round(kontrol.joyY*100)/100,
     wargaDuduk: villagers.filter(function(a){ return a.sitAmt > 0.5; })
       .map(function(a){ return a.name; }),
+    wargaDudukDetail: villagers.filter(function(a){ return a.sitAmt > 0.5; })
+      .map(detailDuduk),
     dalamBangunan: kontrol.dalam,
+    kamera: {
+      posisi: [Math.round(camera.position.x*10)/10,
+               Math.round(camera.position.y*10)/10,
+               Math.round(camera.position.z*10)/10],
+      target: [Math.round(controls.target.x*10)/10,
+               Math.round(controls.target.y*10)/10,
+               Math.round(controls.target.z*10)/10],
+      jarakKeKarakter: kontrol.agent ? Math.round(camera.position.distanceTo(
+        kontrol.agent.p.group.position)*10)/10 : null,
+      dindingPudar: (function(){
+        var b = bangunanById(kontrol.dalam);
+        if (!b || !b._dalam) return 0;
+        return b._dalam.dinding.filter(function(d){
+          return d.m.material.opacity < 0.5; }).length;
+      })()
+    },
     tombolBangunan: (function(){
       var k = keadaanBangunan();
       return k ? { aksi:k.aksi, label:k.label } : null;
@@ -7435,11 +8040,19 @@ function mulaiKendali(key){
   kontrol.dudukBangku = null; kontrol.dudukGeser = null;
   kontrol.sitTunggu = false;
   agent.sitTarget = false;
+  agent.sitGeser = null; agent.sitAsal = null; agent.sitKembali = false;
+  agent.sitSeat = null; agent.sitSeatY = null;
   if (kontrol.resetAnalog) kontrol.resetAnalog();
   perbaruiTombolDuduk();
   kontrol.mancing = false; kontrol.mancingAmt = 0; kontrol.ikanFase = null;
+  kontrol.modeKamera = "ikut";
   kontrol.follow = true;
-  document.getElementById("btn-follow").setAttribute("aria-pressed", "true");
+  controls.enabled = true;
+  controls.enablePan = true;
+  controls.minDistance = 6;
+  controls.maxDistance = 260;
+  aturBadanOrangPertama(agent, false);
+  perbaruiTombolKamera();
   agent.state = "kontrol";
   agent.act = "kontrol";
   agent.greetT = 0;
@@ -7488,6 +8101,12 @@ function selesaiKendali(diam){
   berhentiMancing(true);
   if (kontrol.duduk) berdiriDariDuduk(true);
   agent.sitTarget = false;
+  aturBadanOrangPertama(agent, false);
+  kontrol.modeKamera = "ikut";
+  kontrol.follow = true;
+  controls.enabled = true;
+  if (typeof resize === "function") resize();
+  perbaruiTombolKamera();
   if (kontrol.resetAnalog) kontrol.resetAnalog();
   simpanPosisi();
   lepasJoran(agent);
@@ -7605,14 +8224,24 @@ animated.push(function(t, dt){
   if (mag > 0.08 && !kontrol.mancing)
     agent.desiredYaw = Math.atan2(rightX*ix + fwdX*iy, rightZ*ix + fwdZ*iy);
 
-  /* Kamera mengikuti */
-  if (kontrol.follow){
+  /* Kamera mengikuti (orang pertama diatur terpisah dari mata
+     karakter tiap frame di frame()) */
+  if (kontrol.follow && kontrol.modeKamera !== "orangPertama"){
     var geserCam = 1 - Math.exp(-4.4 * dt);
     var tx = pos.x + kontrol.velX*0.32; /* sedikit melihat ke depan */
     var tz = pos.z + kontrol.velZ*0.32;
+    if (kontrol.dalam){
+      /* Target di depan karakter biar interior mengisi frame,
+         karakter di bawah-tengah, bukan tepat di tengah. */
+      tx = pos.x + Math.sin(agent.yaw)*0.55;
+      tz = pos.z + Math.cos(agent.yaw)*0.55;
+    }
     var sx = (tx - controls.target.x) * geserCam;
     var sz = (tz - controls.target.z) * geserCam;
-    var sy = ((pos.y+2.2) - controls.target.y) * geserCam;
+    /* Di dalam bangunan target di badan karakter (ruangan terbaca),
+       di desa sedikit lebih tinggi seperti semula. */
+    var sy = ((pos.y + (kontrol.dalam ? 1.05 : 2.2)) -
+              controls.target.y) * geserCam;
     camera.position.x += sx; camera.position.y += sy; camera.position.z += sz;
     controls.target.x += sx; controls.target.y += sy; controls.target.z += sz;
   }
@@ -7796,11 +8425,92 @@ function bukaPanel(nama){
   loginWrap.classList.add("open");
 }
 function tutupPanel(){ loginWrap.classList.remove("open"); }
+function perbaruiTombolSesi(){
+  var wrap = document.getElementById("login-sesi-wrap");
+  var tombol = document.getElementById("login-sesi");
+  var sesi = sesiTersimpan();
+  if (!wrap || !tombol) return;
+  if (sesi && sesi.token){
+    tombol.textContent = "Masuk sebagai " + sesi.nama +
+      " (sesi tersimpan di perangkat ini)";
+    wrap.hidden = false;
+  } else {
+    wrap.hidden = true;
+  }
+}
 document.getElementById("btn-gerakkan").addEventListener("click", function(){
   document.getElementById("login-error").classList.remove("show");
+  perbaruiTombolSesi();
   bukaPanel("login");
   setTimeout(function(){ document.getElementById("login-user").focus(); }, 60);
 });
+document.getElementById("login-sesi").addEventListener("click", function(){
+  var sesi = sesiTersimpan();
+  var err = document.getElementById("login-error");
+  if (!sesi) return;
+  var tombol = document.getElementById("login-sesi");
+  tombol.disabled = true;
+  tombol.textContent = "Memeriksa sesi ke server…";
+  function selesaiTombol(){
+    tombol.disabled = false;
+    perbaruiTombolSesi();
+  }
+  if (!sesi.token){
+    selesaiTombol();
+    masukOffline(sesi.key);
+    return;
+  }
+  panggilServerLogin("/cek-sesi", { token:sesi.token }).then(function(hasil){
+    selesaiTombol();
+    if (hasil.terjangkau && hasil.data.ok){
+      var key = kunciWargaDariNama(hasil.data.nama) || sesi.key;
+      simpanSesiLogin(key, hasil.data.nama || sesi.nama,
+                      sesi.token, hasil.data.kedaluwarsa);
+      kontrol.sesiMode = "server";
+      err.classList.remove("show");
+      tutupPanel();
+      mulaiKendali(key);
+      toastKendali("Masuk memakai sesi tersimpan " +
+        WARGA_LOGIN[key].nama + " — sesi dicek server login.", 4200);
+    } else if (hasil.terjangkau){
+      /* Sesi ditolak server (kedaluwarsa/diganti): hapus, login ulang */
+      try { localStorage.removeItem(SESI_KUNCI); } catch(e){}
+      perbaruiTombolSesi();
+      err.textContent = (hasil.data.pesan || "Sesi tidak valid.") +
+        " Masuk lagi pakai nama user dan passwordmu ya.";
+      err.classList.add("show");
+    } else {
+      masukOffline(sesi.key);
+    }
+  });
+});
+function masukOffline(key){
+  var err = document.getElementById("login-error");
+  /* Fallback offline butuh token sesi dari server (tersimpan sesudah
+     login server berhasil) yang belum kedaluwarsa + penanda lokal
+     perangkat ini — bukan penanda saja. */
+  var sesi = sesiTersimpan();
+  var sesiBerlaku = sesi && sesi.key === key && sesi.token &&
+    (!sesi.kedaluwarsa || sesi.kedaluwarsa > Date.now());
+  if (!key || !penandaOffline(key) || !sesiBerlaku){
+    err.textContent = "Server login tidak terjangkau, dan perangkat ini " +
+      "belum pernah login server berhasil buat warga itu. Coba lagi " +
+      "saat online ya — sesudah sekali login berhasil, perangkat ini " +
+      "bisa masuk mode offline.";
+    err.classList.add("show");
+    return false;
+  }
+  kontrol.sesiMode = "offline";
+  err.classList.remove("show");
+  document.getElementById("login-pass").value = "";
+  tutupPanel();
+  mulaiKendali(key);
+  toastKendali("Server login tidak terjangkau — kamu masuk mode OFFLINE " +
+    "memakai sesi tersimpan di perangkat ini sebagai " +
+    WARGA_LOGIN[key].nama + ". Password tidak diperiksa ulang; " +
+    "ganti password menunggu server bisa dihubungi lagi.", 6500);
+  return true;
+}
 document.getElementById("login-cancel").addEventListener("click", tutupPanel);
 loginWrap.addEventListener("pointerdown", function(e){
   if (e.target === loginWrap) tutupPanel();
@@ -7810,50 +8520,51 @@ document.addEventListener("keydown", function(e){
 });
 document.getElementById("login-form").addEventListener("submit", function(e){
   e.preventDefault();
-  var user = normalNamaUser(document.getElementById("login-user").value);
+  var userMentah = document.getElementById("login-user").value.trim();
+  var user = normalNamaUser(userMentah);
   var pass = document.getElementById("login-pass").value.trim();
   var key = ALIAS_LOGIN[user] || null;
   var err = document.getElementById("login-error");
   var tombol = document.getElementById("login-submit");
+  if (!user || !pass){
+    err.textContent = "Isi nama user dan password dulu ya.";
+    err.classList.add("show");
+    return;
+  }
   tombol.disabled = true;
-  tombol.textContent = "Memeriksa…";
-  /* Nama tidak dikenal pun tetap dihitung hash-nya, dan pesan
-     galatnya satu untuk semua: tidak membocorkan kolom mana yang
-     salah atau apakah usernya ada. */
-  var acuan = key ? WARGA_LOGIN[key]
-                  : { nama:"warga", garam:"0000000000000000",
-                      garamKdf:"00000000000000000000000000000000",
-                      iterasi:600000, hash:"" };
-  var tersimpan = key ? bacaLokal("kampungNetijzenPassword:" + key) : null;
-  var pakaiTersimpan = !!(tersimpan && tersimpan.garam && tersimpan.hash);
-  var garam = pakaiTersimpan ? tersimpan.garam : acuan.garam;
-  var garamKdf = pakaiTersimpan ? tersimpan.garamKdf : acuan.garamKdf;
-  var iterasi = (pakaiTersimpan ? tersimpan.iterasi : acuan.iterasi) || 600000;
-  var hashAcuan = pakaiTersimpan ? tersimpan.hash : acuan.hash;
-  var hashDalam = "";
-  sha256Hex(garam + ":" + acuan.nama + ":" + pass).then(function(inner){
-    hashDalam = inner;
-    /* Password ganti format lama di perangkat ini belum punya garamKdf:
-       diverifikasi cara lama sekali ini, lalu dimigrasikan di bawah. */
-    return garamKdf ? pbkdf2Hex(inner, garamKdf, iterasi) : inner;
-  }).then(function(hash){
+  tombol.textContent = "Memeriksa ke server…";
+  err.classList.remove("show");
+  /* Login dicek server dulu. Nama kanonis warga dikirim kalau
+     aliasnya dikenal; nama asing tetap dikirim apa adanya dan
+     server yang memutuskan. */
+  var namaKirim = key ? WARGA_LOGIN[key].nama : userMentah;
+  panggilServerLogin("/login", { nama:namaKirim, password:pass })
+  .then(function(hasil){
     tombol.disabled = false;
     tombol.textContent = "Masuk & Gerakkan";
-    if (key && samaKonstan(hash, hashAcuan)){
-      if (pakaiTersimpan && !tersimpan.garamKdf){
-        var garamKdfBaru = garamAcakHex(16);
-        pbkdf2Hex(hashDalam, garamKdfBaru, 600000).then(function(hashBaru){
-          simpanLokal("kampungNetijzenPassword:" + key,
-                      { garam:garam, garamKdf:garamKdfBaru,
-                        iterasi:600000, hash:hashBaru });
-        }).catch(function(){});
+    if (hasil.terjangkau && hasil.data.ok){
+      var keyServer = kunciWargaDariNama(hasil.data.nama) || key;
+      if (!keyServer || !WARGA_LOGIN[keyServer]){
+        err.textContent = "Login diterima server, tapi karakter " +
+          (hasil.data.nama || userMentah) + " belum ada di desa ini. " +
+          "Hubungi Pak Kades lewat DM ya.";
+        err.classList.add("show");
+        return;
       }
+      simpanSesiLogin(keyServer, hasil.data.nama || WARGA_LOGIN[keyServer].nama,
+                      hasil.data.token, hasil.data.kedaluwarsa);
+      kontrol.sesiMode = "server";
       document.getElementById("login-pass").value = "";
       err.classList.remove("show");
       tutupPanel();
-      mulaiKendali(key);
-    } else {
-      err.textContent = "Nama user atau password salah. Coba periksa lagi ya.";
+      mulaiKendali(keyServer);
+      toastKendali("Login diterima server login. Sesi tersimpan di " +
+        "perangkat ini; password yang sama berlaku di semua perangkat.", 4600);
+    } else if (hasil.terjangkau){
+      /* Server menjawab dan menolak: tampilkan pesan server apa
+         adanya, TANPA fallback offline. */
+      err.textContent = hasil.data.pesan ||
+        "Nama user atau password salah. Coba periksa lagi ya.";
       err.classList.add("show");
       var card = document.getElementById("login-card");
       card.classList.remove("shake");
@@ -7861,31 +8572,37 @@ document.getElementById("login-form").addEventListener("submit", function(e){
       card.classList.add("shake");
       document.getElementById("login-pass").value = "";
       document.getElementById("login-pass").focus();
+    } else {
+      /* Server tidak terjangkau: jangan kunci warga keluar —
+         fallback penanda sesi lokal perangkat ini. */
+      masukOffline(key);
     }
-  }).catch(function(){
-    tombol.disabled = false;
-    tombol.textContent = "Masuk & Gerakkan";
-    err.textContent = "Browser ini tidak bisa memeriksa password dengan aman. Coba buka lewat alamat https desa ya.";
-    err.classList.add("show");
   });
 });
 document.getElementById("btn-ganti-password").addEventListener("click", function(){
   document.getElementById("ganti-error").classList.remove("show");
   document.getElementById("ganti-ok").classList.remove("show");
+  document.getElementById("ganti-lama").value = "";
   document.getElementById("ganti-baru").value = "";
   document.getElementById("ganti-ulang").value = "";
   bukaPanel("ganti");
-  setTimeout(function(){ document.getElementById("ganti-baru").focus(); }, 60);
+  setTimeout(function(){ document.getElementById("ganti-lama").focus(); }, 60);
 });
 document.getElementById("ganti-cancel").addEventListener("click", tutupPanel);
 document.getElementById("ganti-form").addEventListener("submit", function(e){
   e.preventDefault();
   if (!kontrol.key) return;
+  var lama = document.getElementById("ganti-lama").value;
   var baru = document.getElementById("ganti-baru").value;
   var ulang = document.getElementById("ganti-ulang").value;
   var err = document.getElementById("ganti-error");
   var ok = document.getElementById("ganti-ok");
+  var tombol = document.getElementById("ganti-submit");
   err.classList.remove("show"); ok.classList.remove("show");
+  if (!lama){
+    err.textContent = "Isi password lamamu dulu ya.";
+    err.classList.add("show"); return;
+  }
   if (baru.length < 6){
     err.textContent = "Password baru minimal 6 karakter ya.";
     err.classList.add("show"); return;
@@ -7894,23 +8611,46 @@ document.getElementById("ganti-form").addEventListener("submit", function(e){
     err.textContent = "Password baru dan ulangannya belum sama.";
     err.classList.add("show"); return;
   }
-  var garam = garamAcakHex(8), garamKdf = garamAcakHex(16);
-  sha256Hex(garam + ":" + WARGA_LOGIN[kontrol.key].nama + ":" + baru)
-  .then(function(inner){ return pbkdf2Hex(inner, garamKdf, 600000); })
-  .then(function(hash){
-    if (simpanLokal("kampungNetijzenPassword:" + kontrol.key,
-                    { garam:garam, garamKdf:garamKdf,
-                      iterasi:600000, hash:hash })){
-      ok.textContent = "Password baru tersimpan. Mulai sekarang password ini yang berlaku di perangkat ini.";
+  var sesi = sesiTersimpan();
+  if (!sesi || !sesi.token || sesi.key !== kontrol.key){
+    err.textContent = "Ganti password lewat server butuh sesi login " +
+      "server. Keluar dulu (Selesai), lalu masuk lagi pakai nama user " +
+      "dan password saat server bisa dihubungi, baru ganti password.";
+    err.classList.add("show"); return;
+  }
+  tombol.disabled = true;
+  tombol.textContent = "Mengirim ke server…";
+  panggilServerLogin("/ganti-password", {
+    token:sesi.token,
+    passwordLama:lama, passwordBaru:baru,
+    lama:lama, baru:baru,
+    password_lama:lama, password_baru:baru
+  }).then(function(hasil){
+    tombol.disabled = false;
+    tombol.textContent = "Simpan Password";
+    if (hasil.terjangkau && hasil.data.ok){
+      simpanSesiLogin(kontrol.key,
+        hasil.data.nama || WARGA_LOGIN[kontrol.key].nama,
+        hasil.data.token || sesi.token,
+        hasil.data.kedaluwarsa || sesi.kedaluwarsa);
+      kontrol.sesiMode = "server";
+      document.getElementById("ganti-lama").value = "";
+      document.getElementById("ganti-baru").value = "";
+      document.getElementById("ganti-ulang").value = "";
+      ok.textContent = hasil.data.pesan ||
+        "Password baru tersimpan di server. Mulai sekarang password " +
+        "ini yang berlaku di semua perangkat.";
       ok.classList.add("show");
-      setTimeout(tutupPanel, 1400);
+      setTimeout(tutupPanel, 1800);
+    } else if (hasil.terjangkau){
+      err.textContent = hasil.data.pesan ||
+        "Password belum bisa diganti. Periksa password lamamu ya.";
+      err.classList.add("show");
     } else {
-      err.textContent = "Perangkat ini tidak bisa menyimpan password baru. Kode awal dari Pak Kades tetap berlaku.";
+      err.textContent = "Server login tidak terjangkau — password " +
+        "BELUM berubah. Coba lagi saat online ya.";
       err.classList.add("show");
     }
-  }).catch(function(){
-    err.textContent = "Browser ini tidak bisa menyimpan password dengan aman. Kode awal dari Pak Kades tetap berlaku.";
-    err.classList.add("show");
   });
 });
 
@@ -7929,10 +8669,14 @@ document.getElementById("btn-selesai").addEventListener("click", function(){
   selesaiKendali(false);
 });
 document.getElementById("btn-follow").addEventListener("click", function(){
-  kontrol.follow = !kontrol.follow;
-  this.setAttribute("aria-pressed", String(kontrol.follow));
-  toastKendali(kontrol.follow ? "Kamera mengikuti karaktermu."
-                              : "Kamera bebas — seret buat melihat-lihat.");
+  /* Ganti kamera bergiliran: Ikut -> Orang Pertama -> Bebas -> Ikut.
+     Di dalam bangunan tidak ada Kamera Bebas (karakter bisa jalan
+     keluar frame), jadi bergiliran Ikut <-> Orang Pertama saja. */
+  var urutan = kontrol.dalam
+    ? ["ikut", "orangPertama"]
+    : ["ikut", "orangPertama", "bebas"];
+  var idx = urutan.indexOf(kontrol.modeKamera);
+  gantiModeKamera(urutan[(idx + 1) % urutan.length]);
 });
 
 /* ---------- Jual ikan ke KopDes (maks 5 ekor per warga per hari) ---------- */
@@ -8034,6 +8778,13 @@ window.kampungKendali = function(){
     nama: agent ? agent.name : null,
     posisi: pos ? [Math.round(pos.x*10)/10, Math.round(pos.z*10)/10] : null,
     mancing: kontrol.mancing,
+    modeKamera: kontrol.modeKamera,
+    sesiMode: kontrol.sesiMode,
+    sesiTersimpan: (function(){
+      var sesi = sesiTersimpan();
+      return sesi ? { nama:sesi.nama, adaToken:!!sesi.token,
+                      kedaluwarsa:sesi.kedaluwarsa } : null;
+    })(),
     dalamBangunan: kontrol.dalam,
     bangunan: window.kampungBangunan(),
     bisaMancing: pos ? dekatAir(pos.x, pos.z).ok : false,
@@ -8061,6 +8812,18 @@ window.kampungKendali = function(){
 /* Kendali kamera */
 var rotateBtn=document.getElementById("btn-rotate");
 rotateBtn.addEventListener("click", function(){
+  if (kontrol.modeKamera === "orangPertama"){
+    controls.autoRotate=false;
+    rotateBtn.setAttribute("aria-pressed","false");
+    toastKendali("Kamera Orang Pertama: seret di luar area analog buat menoleh.");
+    return;
+  }
+  if (kontrol.dalam){
+    controls.autoRotate=false;
+    rotateBtn.setAttribute("aria-pressed","false");
+    toastKendali("Di dalam bangunan kamera mengikuti karaktermu — seret buat memutar melihat ruangan.");
+    return;
+  }
   controls.autoRotate=!controls.autoRotate;
   rotateBtn.setAttribute("aria-pressed", String(controls.autoRotate));
 });
@@ -8132,11 +8895,27 @@ function zoomTransform(anchor, f){
   if (pos.y < 1.1){ var lift = 1.1-pos.y; pos.y += lift; tgt.y += lift; }
   return { pos:pos, tgt:tgt };
 }
+function zoomDalam(f){
+  var dx = camera.position.x - controls.target.x;
+  var dy = camera.position.y - controls.target.y;
+  var dz = camera.position.z - controls.target.z;
+  var dist = Math.hypot(dx, dy, dz) || 1;
+  var baru = clampN(dist * f, CAM_DALAM_MIN, CAM_DALAM_MAX);
+  var k = baru / dist;
+  camera.position.set(controls.target.x + dx*k,
+                      controls.target.y + dy*k,
+                      controls.target.z + dz*k);
+  batasiKameraDalam();
+}
 function zoomAt(clientX, clientY, f){
+  if (kontrol.modeKamera === "orangPertama") return; /* dari mata karakter, tidak ada zoom */
+  if (kontrol.dalam){ zoomDalam(f); return; }
   var z = zoomTransform(anchorAt(clientX, clientY), f);
   if (z){ camera.position.copy(z.pos); controls.target.copy(z.tgt); }
 }
 function zoomAtTween(clientX, clientY, f, dur){
+  if (kontrol.modeKamera === "orangPertama") return;
+  if (kontrol.dalam){ zoomDalam(f); return; }
   var z = zoomTransform(anchorAt(clientX, clientY), f);
   if (z) tweenCam(z.pos, z.tgt, dur);
 }
@@ -8150,9 +8929,46 @@ document.getElementById("btn-zoom-in").addEventListener("click", function(){ zoo
 document.getElementById("btn-zoom-out").addEventListener("click", function(){ zoomBy(1.5); });
 document.getElementById("btn-reset").addEventListener("click", function(){
   controls.autoRotate=false; rotateBtn.setAttribute("aria-pressed","false");
+  if (kontrol.modeKamera === "orangPertama" && kontrol.agent){
+    kontrol.lihatYaw = kontrol.agent.yaw; /* pandangan lurus ke depan lagi */
+    kontrol.lihatPitch = -0.42;
+    return;
+  }
+  if (kontrol.dalam){
+    var bDalam = bangunanById(kontrol.dalam);
+    if (bDalam) aturKameraDalam(bDalam);
+    return;
+  }
   tweenCam(HOME_POS.clone(), HOME_TGT.clone(), 950);
 });
 renderer.domElement.addEventListener("pointerdown", function(){ camTween=null; });
+
+/* Kamera Orang Pertama: seret di luar area analog buat menoleh
+   (OrbitControls dimatikan selama mode ini). Seret kanan = menoleh
+   kanan, seret atas = melihat ke atas. */
+(function(){
+  var el = renderer.domElement;
+  var seretId = null, seretX = 0, seretY = 0;
+  el.addEventListener("pointerdown", function(e){
+    if (kontrol.modeKamera !== "orangPertama" || !kontrol.agent) return;
+    if (seretId !== null) return;
+    seretId = e.pointerId; seretX = e.clientX; seretY = e.clientY;
+  });
+  el.addEventListener("pointermove", function(e){
+    if (e.pointerId !== seretId) return;
+    if (kontrol.modeKamera !== "orangPertama"){ seretId = null; return; }
+    var dx = e.clientX - seretX, dy = e.clientY - seretY;
+    seretX = e.clientX; seretY = e.clientY;
+    kontrol.lihatYaw -= dx * 0.005;
+    kontrol.lihatPitch = Math.max(-0.95, Math.min(0.7,
+      kontrol.lihatPitch - dy * 0.004));
+  });
+  function lepasSeret(e){
+    if (e.pointerId === seretId) seretId = null;
+  }
+  el.addEventListener("pointerup", lepasSeret);
+  el.addEventListener("pointercancel", lepasSeret);
+})();
 
 /* Gulir mouse / cubit trackpad: zoom ke posisi kursor */
 renderer.domElement.addEventListener("wheel", function(e){
@@ -8238,6 +9054,14 @@ var FOCUS = {
 terbangKe = function(key){
     var f = FOCUS[key];
     if (!f) return;
+    if (kontrol.modeKamera === "orangPertama"){
+      toastKendali("Kamu lagi Kamera Orang Pertama — ganti ke Kamera Ikut dulu buat terbang melihat desa.");
+      return;
+    }
+    if (kontrol.dalam){
+      toastKendali("Kamu lagi di dalam bangunan — keluar dulu lewat pintu depan buat melihat desa lagi.");
+      return;
+    }
     controls.autoRotate=false; rotateBtn.setAttribute("aria-pressed","false");
     hint.classList.add("gone");
     var pos = new THREE.Vector3(f.pos[0],f.pos[1],f.pos[2]);
@@ -8245,6 +9069,14 @@ terbangKe = function(key){
     /* Warga sekarang jalan-jalan keliling desa, jadi tombol karakternya
        mengantar kamera ke posisi dia saat ini, bukan cuma ke petaknya */
     var agent = villagerByKey[key];
+    if (agent && agent.kunjungan){
+      /* Dia lagi di dalam bangunan: kamera desa tidak ikut masuk,
+         biar tidak terlontar ke interior yang jauh dari desa. */
+      var bKunj = bangunanById(agent.kunjungan.id);
+      toastKendali(agent.name + " lagi di dalam " +
+        (bKunj ? bKunj.nama : "bangunan") + ".");
+      return;
+    }
     if (agent){
       var ap = agent.p.group.position;
       var offset = pos.clone().sub(tgt);
@@ -8396,7 +9228,11 @@ function resize(){
   if (!w||!h) return;
   renderer.setSize(w,h);
   camera.aspect=w/h;
-  camera.fov = camera.aspect<0.75 ? 50 : 42;
+  camera.fov = kontrol.modeKamera === "orangPertama"
+    ? (camera.aspect<0.75 ? 68 : 60)
+    : kontrol.dalam
+      ? (camera.aspect<0.75 ? 66 : 54)  /* interior: lebar, seluruh ruangan+perabot kelihatan */
+      : (camera.aspect<0.75 ? 50 : 42);
   camera.updateProjectionMatrix();
   /* Jarak framing awal mengikuti lebar layar (persis pantauan);
      kamera hanya ditaruh di sana pada resize pertama, sesudahnya
@@ -8423,6 +9259,18 @@ function frame(now){
   var sdt = reduced ? dt*0.35 : dt;
   elapsed += sdt;
   for (var i=0;i<animated.length;i++) animated[i](elapsed, sdt);
+  /* Di dalam bangunan tween kamera desa TIDAK boleh jalan: interior
+     jauh di x=430, tween ke target desa akan menyeret kamera keluar
+     ruangan. Kamera mengikuti karakter (callback follow di atas),
+     lalu dikurung kotak ruangan di bawah. */
+  if (kontrol.dalam){
+    camTween = null;
+    if (kontrol.modeKamera === "bebas"){
+      kontrol.modeKamera = "ikut";
+      kontrol.follow = true;
+      perbaruiTombolKamera();
+    }
+  }
   if (camTween){
     var k=Math.min(1,(performance.now()-camTween.start)/camTween.dur);
     var e=1-Math.pow(1-k,3);
@@ -8430,11 +9278,28 @@ function frame(now){
     controls.target.lerpVectors(camTween.t0, camTween.t1, e);
     if (k>=1) camTween=null;
   }
-  /* Batas geser seluas lahannya, biar pan bisa sampai petak paling pinggir */
-  controls.target.x=Math.max(-190,Math.min(190,controls.target.x));
-  controls.target.z=Math.max(-190,Math.min(235,controls.target.z));
-  controls.target.y=Math.max(0.5,Math.min(30,controls.target.y));
+  var orangPertama = kontrol.agent &&
+    kontrol.modeKamera === "orangPertama";
+  if (kontrol.dalam && !orangPertama){
+    /* Di dalam bangunan target dikurung kotak ruangan, BUKAN batas
+       desa — interior jauh di x=430, mengurungnya ke batas desa yang
+       dulu melontarkan kamera entah ke mana. */
+    batasiKameraDalam();
+  } else if (!orangPertama) {
+    /* Batas geser seluas lahannya, biar pan bisa sampai petak paling pinggir */
+    controls.target.x=Math.max(-190,Math.min(190,controls.target.x));
+    controls.target.z=Math.max(-190,Math.min(235,controls.target.z));
+    controls.target.y=Math.max(0.5,Math.min(30,controls.target.y));
+  }
   controls.update();
+  if (orangPertama){
+    /* Pandangan dari mata karakter menimpa OrbitControls tiap frame,
+       di luar maupun di dalam bangunan */
+    terapkanKameraOrangPertama();
+  } else if (kontrol.dalam){
+    batasiKameraDalam();      /* putaran tidak tembus keluar jauh */
+  }
+  if (kontrol.dalam) perbaruiPudarDinding(false);
   renderer.render(scene,camera);
   frameCount++;
   if (frameCount === 20 && performance.now() - frameStart > 2600){
@@ -8444,6 +9309,7 @@ function frame(now){
     resize();
   }
 }
+
 frame();
 }
 </script>
