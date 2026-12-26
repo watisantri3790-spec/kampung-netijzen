@@ -422,6 +422,15 @@
   .btn-gold{background:var(--gold); color:#4a3200}
   .btn-gold:hover{background:#f2b93c}
   @media (max-width:480px){ .tani-grid{grid-template-columns:1fr} }
+  /* Ubah Karakterku: pilihan warna besar buat jempol di HP */
+  .karakter-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .karakter-grid .login-field{margin-top:14px}
+  .login-field input[type="color"]{height:54px; padding:5px; cursor:pointer}
+  .login-field input[type="range"]{height:54px; padding:0 4px; accent-color:var(--green)}
+  .karakter-preset{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .karakter-preset button{flex:1; min-height:44px; border:2px solid #c4dfc0; border-radius:14px;
+    background:#f6fbf1; font:inherit; font-size:14px; font-weight:800; color:var(--green-deep); cursor:pointer}
+  @media (max-width:480px){ .karakter-grid{grid-template-columns:1fr 1fr} }
 
   /* ===== Full screen + menu (identik kedua web) ===== */
   html,body{height:100%}
@@ -626,6 +635,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="4.5" r="2.3"/><path d="M8.5 7.5V14h6l1.8 5.5"/><path d="M8.5 10.5H5v9"/><path d="M5 19.5h14"/></svg>
         <span id="duduk-label">Duduk Santai</span>
       </button>
+      <button type="button" class="play-btn" id="btn-karakter" title="Ubah warna baju, kulit, rambut, hijab/peci/topi, dan tinggi karaktermu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        Ubah Karakter
+      </button>
       <button type="button" class="play-btn small" id="btn-ganti-password">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3"/></svg>
         Ganti Password
@@ -760,6 +773,42 @@
           <button type="button" class="btn btn-ghost" id="tani-klaim-selesai" style="flex:1">Sudah Kukirim — Catat Terjual</button>
         </div>
       </div>
+      <div id="karakter-panel" hidden>
+        <h2>Ubah Karakterku</h2>
+        <p class="sub">Atur tampilan karaktermu sendiri sesukamu — perubahannya langsung kelihatan di desa. Ketuk <strong>Simpan</strong> biar tersimpan di perangkat ini dan di akunmu.</p>
+        <div class="karakter-grid">
+          <div class="login-field"><label for="kar-baju">Warna baju</label><input id="kar-baju" type="color"></div>
+          <div class="login-field"><label for="kar-celana">Warna celana / rok</label><input id="kar-celana" type="color"></div>
+          <div class="login-field"><label for="kar-kulit">Warna kulit</label><input id="kar-kulit" type="color"></div>
+          <div class="login-field"><label for="kar-rambut">Warna rambut</label><input id="kar-rambut" type="color"></div>
+          <div class="login-field"><label for="kar-tutup-warna">Warna hijab / peci / topi</label><input id="kar-tutup-warna" type="color"></div>
+          <div class="login-field"><label for="kar-tinggi">Tinggi karakter <span id="kar-tinggi-label">100%</span></label><input id="kar-tinggi" type="range" min="85" max="118" step="1"></div>
+          <div class="login-field"><label for="kar-tutup">Penutup kepala</label>
+            <select id="kar-tutup">
+              <option value="tanpa">Tanpa penutup</option>
+              <option value="hijab">Hijab</option>
+              <option value="peci">Peci</option>
+              <option value="topi">Topi</option>
+            </select></div>
+          <div class="login-field"><label for="kar-gaya">Gaya rambut</label>
+            <select id="kar-gaya">
+              <option value="pendek">Pendek</option>
+              <option value="panjang">Panjang</option>
+              <option value="sanggul">Sanggul</option>
+              <option value="botak">Botak</option>
+            </select></div>
+        </div>
+        <div class="karakter-preset">
+          <button type="button" id="kar-acak">🎲 Acak</button>
+          <button type="button" id="kar-reset">↺ Kembali Awal</button>
+        </div>
+        <p class="login-ok" id="karakter-ok" aria-live="polite"></p>
+        <div class="login-actions">
+          <button type="button" class="btn btn-ghost" id="karakter-batal">Batal</button>
+          <button type="button" class="btn btn-look" id="karakter-simpan">Simpan</button>
+        </div>
+        <p class="login-note" style="text-align:left">Tersimpan per warga login. Kalau server akun terjangkau, tampilanmu ikut akunmu di perangkat lain dan kelihatan juga oleh pengunjung desa lain.</p>
+      </div>
     </div>
   </div>
   <div class="stage-fade"></div>
@@ -779,6 +828,10 @@
   <button type="button" class="menu-item" data-menu="gerakkan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 5A3 3 0 0 0 7.4 18l1.8-2h5.6l1.8 2a3 3 0 0 0 4.4-2.4l.9-5A4.7 4.7 0 0 0 17.3 5z"/></svg>
     <span class="menu-text"><b>Gerakkan Karakterku</b><small>Login nama user + kode rahasia, jalan-jalan, mancing, tani</small></span>
+  </button>
+  <button type="button" class="menu-item" data-menu="karakter">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+    <span class="menu-text"><b>Ubah Karakterku</b><small>Warna baju/kulit/rambut, hijab/peci/topi, tinggi — sesuai kemauanmu</small></span>
   </button>
   <button type="button" class="menu-item" data-menu="cari">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -3065,6 +3118,15 @@ function makePerson(o){
   var g = new THREE.Group();
   var skin = o.skin||0xc98a5e, shirt=o.shirt||0x2f7fc4, pants=o.pants||0x3c4654;
   var shirtMat = o.batik ? new THREE.MeshStandardMaterial({ map:batikTex, roughness:0.9 }) : mat(shirt,0.92);
+  /* Material dicatat per peran biar pemiliknya bisa mengubah warna
+     baju/celana/kulit/rambut/penutup kepala dari menu Ubah Karakterku
+     (kampung-fix-20261226-ubah-karakter). */
+  var peranMat = { baju:[shirtMat], celana:[], kulit:[], rambut:[], tutup:[] };
+  function tandai(m, peran){
+    if (m && m.material && peranMat[peran].indexOf(m.material) < 0)
+      peranMat[peran].push(m.material);
+    return m;
+  }
   var hips = new THREE.Group(); hips.position.y = 0.92; g.add(hips);
   var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.27,0.66,16), shirtMat);
   torso.position.y=0.33; torso.castShadow=true; hips.add(torso);
@@ -3076,76 +3138,90 @@ function makePerson(o){
   var badan = [torso, shoulders], rok = null;
   if (o.skirt){
     rok = new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.44,0.95,16), mat(o.skirt,0.95));
-    rok.position.y=-0.42; rok.castShadow=true; hips.add(rok); badan.push(rok);
+    rok.position.y=-0.42; rok.castShadow=true; hips.add(rok); badan.push(rok); tandai(rok,"celana");
   }
   if (o.belt){ var belt=cyl(0.285,0.285,0.1,0x3a2a18,16); belt.position.y=0.05; hips.add(belt);
     var buckle=box(0.14,0.09,0.04,0xe9a820,0.3); buckle.position.set(0,0.05,0.28); hips.add(buckle);
     badan.push(belt, buckle); }
 
   var head = new THREE.Group(); head.position.y=0.78; hips.add(head);
-  var skull = ball(0.21, skin, 0.65); skull.scale.set(0.94,1.05,0.98); skull.position.y=0.14; head.add(skull);
+  var skull = tandai(ball(0.21, skin, 0.65),"kulit"); skull.scale.set(0.94,1.05,0.98); skull.position.y=0.14; head.add(skull);
   [-0.075,0.075].forEach(function(x){ var eye=ball(0.026,0x241a12,0.4); eye.position.set(x,0.17,0.19); head.add(eye); });
-  var nose=ball(0.035,skin,0.65); nose.position.set(0,0.11,0.21); head.add(nose);
+  var nose=tandai(ball(0.035,skin,0.65),"kulit"); nose.position.set(0,0.11,0.21); head.add(nose);
   var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.055,0.014,8,14,Math.PI), mat(0x7c4030,0.7));
   mouth.position.set(0,0.05,0.19); mouth.rotation.z=Math.PI; mouth.rotation.x=-0.15; head.add(mouth);
   [-0.13,0.13].forEach(function(x){
     var cheek=ball(0.045,0xe89a7a,0.9); cheek.scale.set(1,0.7,0.4); cheek.position.set(x,0.08,0.16); head.add(cheek);
   });
-  if (o.mustache){ var mu=box(0.17,0.045,0.05,o.hair||0x2b2018); mu.position.set(0,0.075,0.2); head.add(mu); }
+  if (o.mustache){ var mu=tandai(box(0.17,0.045,0.05,o.hair||0x2b2018),"rambut"); mu.material.userData.kumis=true; mu.position.set(0,0.075,0.2); head.add(mu); }
 
   var hairC = o.hair||0x2b2018;
+  var grupRambut = new THREE.Group(); head.add(grupRambut);
+  var grupTutup = new THREE.Group(); head.add(grupTutup);
   if (o.hijab){
-    var hj = ball(0.245, o.hijab, 0.95); hj.scale.set(1,1.12,1.02); hj.position.set(0,0.16,-0.035); head.add(hj);
-    var drape = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.34,0.55,16), mat(o.hijab,0.95));
-    drape.position.set(0,-0.22,-0.02); drape.castShadow=true; head.add(drape);
-    var face = ball(0.195, skin, 0.65); face.scale.set(0.9,1.02,0.9); face.position.set(0,0.13,0.045); head.add(face);
-    [-0.07,0.07].forEach(function(x){ var eye=ball(0.025,0x241a12,0.4); eye.position.set(x,0.17,0.21); head.add(eye); });
+    var hj = tandai(ball(0.245, o.hijab, 0.95),"tutup"); hj.scale.set(1,1.12,1.02); hj.position.set(0,0.16,-0.035); grupTutup.add(hj);
+    var drape = tandai(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.34,0.55,16), mat(o.hijab,0.95)),"tutup");
+    drape.position.set(0,-0.22,-0.02); drape.castShadow=true; grupTutup.add(drape);
+    var face = tandai(ball(0.195, skin, 0.65),"kulit"); face.scale.set(0.9,1.02,0.9); face.position.set(0,0.13,0.045); grupTutup.add(face);
+    [-0.07,0.07].forEach(function(x){ var eye=ball(0.025,0x241a12,0.4); eye.position.set(x,0.17,0.21); grupTutup.add(eye); });
     var m2 = new THREE.Mesh(new THREE.TorusGeometry(0.05,0.013,8,14,Math.PI), mat(0x7c4030,0.7));
-    m2.position.set(0,0.05,0.21); m2.rotation.z=Math.PI; head.add(m2);
+    m2.position.set(0,0.05,0.21); m2.rotation.z=Math.PI; grupTutup.add(m2);
   } else if (o.longHair){
-    var lh = ball(0.23, hairC, 0.9); lh.scale.set(1,1.05,1); lh.position.set(0,0.19,-0.045); head.add(lh);
-    var back = box(0.36,0.72,0.14,hairC,0.9); back.position.set(0,-0.18,-0.17); head.add(back);
-    var fringe = ball(0.2, hairC, 0.9); fringe.scale.set(1,0.55,1); fringe.position.set(0,0.3,0.03); head.add(fringe);
+    var lh = tandai(ball(0.23, hairC, 0.9),"rambut"); lh.scale.set(1,1.05,1); lh.position.set(0,0.19,-0.045); grupRambut.add(lh);
+    var back = tandai(box(0.36,0.72,0.14,hairC,0.9),"rambut"); back.position.set(0,-0.18,-0.17); grupRambut.add(back);
+    var fringe = tandai(ball(0.2, hairC, 0.9),"rambut"); fringe.scale.set(1,0.55,1); fringe.position.set(0,0.3,0.03); grupRambut.add(fringe);
   } else if (!o.bald){
-    var hair = ball(0.225, hairC, 0.9); hair.scale.set(0.98,0.92,1); hair.position.set(0,0.22,-0.03); head.add(hair);
+    var hair = tandai(ball(0.225, hairC, 0.9),"rambut"); hair.scale.set(0.98,0.92,1); hair.position.set(0,0.22,-0.03); grupRambut.add(hair);
   }
   if (o.peci){
-    var peci = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.215,0.2,18),
-      new THREE.MeshStandardMaterial({ color:o.peci, roughness:0.45, metalness:o.peci===0xe9a820?0.35:0 }));
-    peci.position.set(0,0.4,-0.01); peci.rotation.x=-0.06; peci.castShadow=true; head.add(peci);
-    var band = cyl(0.22,0.22,0.045,0x14532f,18); band.position.set(0,0.315,0); head.add(band);
+    var peci = tandai(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.215,0.2,18),
+      new THREE.MeshStandardMaterial({ color:o.peci, roughness:0.45, metalness:o.peci===0xe9a820?0.35:0 })),"tutup");
+    peci.position.set(0,0.4,-0.01); peci.rotation.x=-0.06; peci.castShadow=true; grupTutup.add(peci);
+    var band = tandai(cyl(0.22,0.22,0.045,0x14532f,18),"tutup"); band.position.set(0,0.315,0); grupTutup.add(band);
   }
   if (o.cap){
-    var capTop = ball(0.225, o.cap, 0.9); capTop.scale.set(1,0.62,1); capTop.position.y=0.3; head.add(capTop);
-    var brim = cyl(0.2,0.2,0.03,o.cap,16); brim.scale.set(0.9,1,1.15); brim.position.set(0,0.27,0.18); head.add(brim);
+    var capTop = tandai(ball(0.225, o.cap, 0.9),"tutup"); capTop.scale.set(1,0.62,1); capTop.position.y=0.3; grupTutup.add(capTop);
+    var brim = tandai(cyl(0.2,0.2,0.03,o.cap,16),"tutup"); brim.scale.set(0.9,1,1.15); brim.position.set(0,0.27,0.18); grupTutup.add(brim);
   }
   if (o.hat){
-    var brim2 = cyl(0.42,0.46,0.04,0xd9b77e,20); brim2.position.y=0.3; head.add(brim2);
-    var crown = cyl(0.19,0.23,0.2,0xcda96c,16); crown.position.y=0.4; head.add(crown);
+    var brim2 = tandai(cyl(0.42,0.46,0.04,0xd9b77e,20),"tutup"); brim2.position.y=0.3; grupTutup.add(brim2);
+    var crown = tandai(cyl(0.19,0.23,0.2,0xcda96c,16),"tutup"); crown.position.y=0.4; grupTutup.add(crown);
   }
-  if (o.bun){ var bun=ball(0.1,hairC,0.9); bun.position.set(0,0.34,-0.18); head.add(bun); }
+  if (o.bun){ var bun=tandai(ball(0.1,hairC,0.9),"rambut"); bun.position.set(0,0.34,-0.18); grupRambut.add(bun); }
 
   function arm(side){
     var sh = new THREE.Group(); sh.position.set(side*0.29, 0.62, 0); hips.add(sh);
     var upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.065,0.36,12), shirtMat);
     upper.position.y=-0.17; upper.castShadow=true; sh.add(upper);
     var elbow = new THREE.Group(); elbow.position.y=-0.35; sh.add(elbow);
-    var fore = cyl(0.058,0.05,0.32, o.longSleeve?shirt:skin, 12);
+    var fore = tandai(cyl(0.058,0.05,0.32, o.longSleeve?shirt:skin, 12), o.longSleeve?"baju":"kulit");
     if (o.batik && o.longSleeve) fore.material = shirtMat;
     fore.position.y=-0.15; elbow.add(fore);
-    var hand = ball(0.075, skin, 0.65); hand.scale.set(0.85,1.15,0.5); hand.position.y=-0.36; elbow.add(hand);
+    var hand = tandai(ball(0.075, skin, 0.65),"kulit"); hand.scale.set(0.85,1.15,0.5); hand.position.y=-0.36; elbow.add(hand);
     sh.rotation.z = side*0.14;
     return { sh:sh, elbow:elbow };
   }
   function leg(side){
     var hip = new THREE.Group(); hip.position.set(side*0.13, 0.02, 0); hips.add(hip);
-    var thigh = cyl(0.095,0.075,0.46, pants, 12); thigh.position.y=-0.22; hip.add(thigh);
+    var thigh = tandai(cyl(0.095,0.075,0.46, pants, 12),"celana"); thigh.position.y=-0.22; hip.add(thigh);
     var knee = new THREE.Group(); knee.position.y=-0.45; hip.add(knee);
-    var shin = cyl(0.07,0.055,0.42, o.skirt?skin:pants, 12); shin.position.y=-0.2; knee.add(shin);
+    var shin = tandai(cyl(0.07,0.055,0.42, o.skirt?skin:pants, 12), o.skirt?"kulit":"celana"); shin.position.y=-0.2; knee.add(shin);
     var shoe = box(0.13,0.08,0.27, o.shoe||0x4a3520); shoe.position.set(0,-0.44,0.06); knee.add(shoe);
     return { hip:hip, knee:knee };
   }
+  function hexAwal(v, cadangan){
+    var n = (typeof v === "number") ? v : cadangan;
+    return "#" + ("000000" + n.toString(16)).slice(-6);
+  }
   var parts = { group:g, hips:hips, head:head, badan:badan, rok:rok,
+                grupRambut:grupRambut, grupTutup:grupTutup, peranMat:peranMat,
+                opsiAwal:{
+                  baju:hexAwal(o.shirt,0x2f7fc4), celana:hexAwal(o.skirt||o.pants,0x3c4654),
+                  kulit:hexAwal(o.skin,0xc98a5e), rambut:hexAwal(o.hair,0x2b2018),
+                  tutupWarna:hexAwal(o.hijab||o.peci||o.cap||o.hat,0x2b9a5b),
+                  tutup:o.hijab?"hijab":o.peci?"peci":(o.cap||o.hat)?"topi":"tanpa",
+                  gaya:o.longHair?"panjang":o.bald?"botak":o.bun?"sanggul":"pendek",
+                  tinggi:o.scale||1 },
                 armL:arm(-1), armR:arm(1), legL:leg(-1), legR:leg(1) };
   if (o.cane){
     var cane = cyl(0.025,0.025,1.0,0x7a4f28,8);
@@ -5726,6 +5802,170 @@ function bacaLokal(kunci){
     var v = localStorage.getItem(kunci);
     return v ? JSON.parse(v) : null;
   } catch(e){ return null; }
+}
+
+/* ---------- Ubah Karakterku (kampung-fix-20261226-ubah-karakter) ----------
+   Pemilik mengubah tampilan karakternya sendiri: warna baju, celana/rok,
+   kulit, rambut, warna + jenis penutup kepala (hijab/peci/topi/tanpa),
+   gaya rambut, dan tinggi. Pratinjau langsung di desa; Simpan menulis ke
+   localStorage per warga login DAN ke akun lewat server login
+   (POST /simpan-karakter {token,karakter}) bila server menerimanya.
+   Saat desa dibuka, tampilan semua warga diambil dari akun
+   (GET /karakter-semua) supaya kelihatan pengunjung lain; kalau server
+   belum bisa dihubungi, tampilan tersimpan di perangkat ini yang dipakai. */
+function warnaValid(v, cadangan){
+  return (typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v))
+    ? v.toLowerCase() : cadangan;
+}
+function normalKarakter(data, awal){
+  data = data || {}; awal = awal || {};
+  var tinggi = parseFloat(data.tinggi);
+  if (!isFinite(tinggi)) tinggi = awal.tinggi || 1;
+  tinggi = Math.max(0.85, Math.min(1.18, tinggi));
+  return {
+    baju:warnaValid(data.baju, awal.baju || "#2f7fc4"),
+    celana:warnaValid(data.celana, awal.celana || "#3c4654"),
+    kulit:warnaValid(data.kulit, awal.kulit || "#c98a5e"),
+    rambut:warnaValid(data.rambut, awal.rambut || "#2b2018"),
+    tutupWarna:warnaValid(data.tutupWarna, awal.tutupWarna || "#2b9a5b"),
+    tutup:["tanpa","hijab","peci","topi"].indexOf(data.tutup) >= 0
+      ? data.tutup : (awal.tutup || "tanpa"),
+    gaya:["pendek","panjang","sanggul","botak"].indexOf(data.gaya) >= 0
+      ? data.gaya : (awal.gaya || "pendek"),
+    tinggi:Math.round(tinggi*100)/100
+  };
+}
+function kosongkanGrup(grup){
+  while (grup.children.length){
+    var anak = grup.children[0];
+    grup.remove(anak);
+    if (anak.geometry) anak.geometry.dispose();
+    if (anak.material) anak.material.dispose();
+  }
+}
+function bangunRambut(p, kar){
+  kosongkanGrup(p.grupRambut);
+  p.peranMat.rambut = p.peranMat.rambut.filter(function(m){
+    return m.userData && m.userData.kumis; });
+  var c = parseInt(kar.rambut.slice(1), 16);
+  function tambah(m){
+    p.peranMat.rambut.push(m.material); p.grupRambut.add(m); return m;
+  }
+  if (kar.gaya === "botak") return;
+  if (kar.gaya === "panjang"){
+    var lh = tambah(ball(0.23,c,0.9)); lh.scale.set(1,1.05,1); lh.position.set(0,0.19,-0.045);
+    var back = tambah(box(0.36,0.72,0.14,c,0.9)); back.position.set(0,-0.18,-0.17);
+    var fringe = tambah(ball(0.2,c,0.9)); fringe.scale.set(1,0.55,1); fringe.position.set(0,0.3,0.03);
+  } else {
+    var hair = tambah(ball(0.225,c,0.9)); hair.scale.set(0.98,0.92,1); hair.position.set(0,0.22,-0.03);
+    if (kar.gaya === "sanggul"){
+      var bun = tambah(ball(0.1,c,0.9)); bun.position.set(0,0.34,-0.18);
+    }
+  }
+}
+function bangunTutup(p, kar){
+  kosongkanGrup(p.grupTutup);
+  p.peranMat.tutup = [];
+  var c = parseInt(kar.tutupWarna.slice(1), 16);
+  var kulit = parseInt(kar.kulit.slice(1), 16);
+  function tambah(m){
+    p.peranMat.tutup.push(m.material); p.grupTutup.add(m); return m;
+  }
+  if (kar.tutup === "hijab"){
+    var hj = tambah(ball(0.245,c,0.95)); hj.scale.set(1,1.12,1.02); hj.position.set(0,0.16,-0.035);
+    var drape = tambah(new THREE.Mesh(
+      new THREE.CylinderGeometry(0.2,0.34,0.55,16), mat(c,0.95)));
+    drape.position.set(0,-0.22,-0.02); drape.castShadow = true;
+    var face = ball(0.195,kulit,0.65);
+    face.scale.set(0.9,1.02,0.9); face.position.set(0,0.13,0.045);
+    face.material.userData.wajahHijab = true;
+    p.peranMat.kulit.push(face.material); p.grupTutup.add(face);
+    [-0.07,0.07].forEach(function(x){
+      var eye = ball(0.025,0x241a12,0.4); eye.position.set(x,0.17,0.21);
+      p.grupTutup.add(eye);
+    });
+    var mulut = new THREE.Mesh(
+      new THREE.TorusGeometry(0.05,0.013,8,14,Math.PI), mat(0x7c4030,0.7));
+    mulut.position.set(0,0.05,0.21); mulut.rotation.z = Math.PI;
+    p.grupTutup.add(mulut);
+  } else if (kar.tutup === "peci"){
+    var peci = tambah(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.215,0.2,18),
+      new THREE.MeshStandardMaterial({ color:c, roughness:0.45 })));
+    peci.position.set(0,0.4,-0.01); peci.rotation.x = -0.06; peci.castShadow = true;
+    var band = tambah(cyl(0.22,0.22,0.045,c,18)); band.position.set(0,0.315,0);
+  } else if (kar.tutup === "topi"){
+    var capTop = tambah(ball(0.225,c,0.9)); capTop.scale.set(1,0.62,1); capTop.position.y = 0.3;
+    var brim = tambah(cyl(0.2,0.2,0.03,c,16));
+    brim.scale.set(0.9,1,1.15); brim.position.set(0,0.27,0.18);
+  }
+}
+function terapkanKarakter(key, data){
+  var agent = villagerByKey[key];
+  if (!agent || !agent.p.peranMat) return null;
+  var p = agent.p;
+  var kar = normalKarakter(data, p.opsiAwal);
+  /* Wajah hijab lama ikut terbuang saat penutup dibangun ulang:
+     bersihkan dulu catatan kulit yang materialnya sudah tidak dipakai
+     (skull/hidung/tangan/kaki tetap, wajah hijab ditambah lagi). */
+  p.peranMat.kulit = p.peranMat.kulit.filter(function(m){
+    return !(m.userData && m.userData.wajahHijab); });
+  bangunRambut(p, kar);
+  bangunTutup(p, kar);
+  p.grupRambut.visible = kar.tutup !== "hijab";
+  [["baju",kar.baju],["celana",kar.celana],["kulit",kar.kulit],
+   ["rambut",kar.rambut],["tutup",kar.tutupWarna]].forEach(function(pasang){
+    (p.peranMat[pasang[0]] || []).forEach(function(m){
+      if (m.map) m.map = null; /* batik diganti warna pilihan pemilik */
+      if (m.color) m.color.set(pasang[1]);
+      m.needsUpdate = true;
+    });
+  });
+  p.group.scale.setScalar(kar.tinggi);
+  agent.karakter = kar;
+  return kar;
+}
+function karakterTersimpanLokal(key){
+  return bacaLokal("kampungNetijzenKarakter:" + key);
+}
+function simpanKarakterLokal(key, kar){
+  return simpanLokal("kampungNetijzenKarakter:" + key, kar);
+}
+/* Tampilan awal: yang tersimpan di perangkat ini langsung dipakai. */
+Object.keys(WARGA_LOGIN).forEach(function(key){
+  var lokal = karakterTersimpanLokal(key);
+  if (lokal) terapkanKarakter(key, lokal);
+});
+/* Lalu tampilan dari akun (semua warga) menimpa bila server menjawab,
+   supaya perubahan dari perangkat lain + tampilan warga lain kelihatan. */
+(function muatKarakterAkun(){
+  if (!window.fetch) return;
+  var pengendali = window.AbortController ? new AbortController() : null;
+  var batas = pengendali
+    ? setTimeout(function(){ pengendali.abort(); }, 9000) : null;
+  fetch(SERVER_LOGIN + "/karakter-semua", {
+    method:"GET",
+    signal: pengendali ? pengendali.signal : undefined
+  }).then(function(res){
+    if (batas) clearTimeout(batas);
+    return res.ok ? res.json().catch(function(){ return null; }) : null;
+  }).then(function(data){
+    if (!data || !data.ok || !data.karakter) return;
+    Object.keys(data.karakter).forEach(function(nama){
+      var key = kunciWargaDariNama(nama);
+      if (!key) return;
+      var kar = terapkanKarakter(key, data.karakter[nama]);
+      if (kar) simpanKarakterLokal(key, kar);
+    });
+  }).catch(function(){ if (batas) clearTimeout(batas); });
+})();
+function simpanKarakterAkun(kar){
+  var sesi = sesiTersimpan();
+  if (!sesi || !sesi.token || sesi.key !== kontrol.key)
+    return Promise.resolve(false);
+  return panggilServerLogin("/simpan-karakter",
+    { token:sesi.token, karakter:kar }).then(function(hasil){
+      return !!(hasil.terjangkau && hasil.data && hasil.data.ok);
+    });
 }
 
 /* ---------- Tabrakan: yang tidak boleh ditembus ---------- */
@@ -8612,9 +8852,19 @@ function bukaPanel(nama){
   document.getElementById("ganti-form").hidden = nama !== "ganti";
   document.getElementById("jual-panel").hidden = nama !== "jual";
   document.getElementById("tani-panel").hidden = nama !== "tani";
+  document.getElementById("karakter-panel").hidden = nama !== "karakter";
   loginWrap.classList.add("open");
 }
-function tutupPanel(){ loginWrap.classList.remove("open"); }
+function tutupPanel(){
+  /* Panel karakter ditutup tanpa Simpan (ketuk luar / Escape):
+     pratinjau dibatalkan, tampilan kembali seperti sebelum dibuka. */
+  var panelKar = document.getElementById("karakter-panel");
+  if (panelKar && !panelKar.hidden && window.karakterKotor &&
+      kontrol.key && window.karakterSnapshot)
+    terapkanKarakter(kontrol.key, window.karakterSnapshot);
+  window.karakterKotor = false;
+  loginWrap.classList.remove("open");
+}
 function perbaruiTombolSesi(){
   var wrap = document.getElementById("login-sesi-wrap");
   var tombol = document.getElementById("login-sesi");
@@ -8931,6 +9181,109 @@ function gambarPanelJual(){
     ok.classList.remove("show");
   }
 }
+
+/* ---------- Panel Ubah Karakterku ---------- */
+var karakterSnapshot = null;
+window.karakterSnapshot = null;
+window.karakterKotor = false;
+function karakterDariPanel(){
+  return {
+    baju:document.getElementById("kar-baju").value,
+    celana:document.getElementById("kar-celana").value,
+    kulit:document.getElementById("kar-kulit").value,
+    rambut:document.getElementById("kar-rambut").value,
+    tutupWarna:document.getElementById("kar-tutup-warna").value,
+    tutup:document.getElementById("kar-tutup").value,
+    gaya:document.getElementById("kar-gaya").value,
+    tinggi:parseInt(document.getElementById("kar-tinggi").value,10)/100
+  };
+}
+function isiPanelKarakter(kar){
+  document.getElementById("kar-baju").value = kar.baju;
+  document.getElementById("kar-celana").value = kar.celana;
+  document.getElementById("kar-kulit").value = kar.kulit;
+  document.getElementById("kar-rambut").value = kar.rambut;
+  document.getElementById("kar-tutup-warna").value = kar.tutupWarna;
+  document.getElementById("kar-tutup").value = kar.tutup;
+  document.getElementById("kar-gaya").value = kar.gaya;
+  document.getElementById("kar-tinggi").value = Math.round(kar.tinggi*100);
+  document.getElementById("kar-tinggi-label").textContent =
+    Math.round(kar.tinggi*100) + "%";
+}
+function pratinjauKarakter(){
+  if (!kontrol.key) return;
+  window.karakterKotor = true;
+  var kar = terapkanKarakter(kontrol.key, karakterDariPanel());
+  if (kar) document.getElementById("kar-tinggi-label").textContent =
+    Math.round(kar.tinggi*100) + "%";
+}
+function bukaPanelKarakter(){
+  if (!kontrol.key || !kontrol.agent) return;
+  var agent = kontrol.agent;
+  var sekarang = normalKarakter(agent.karakter, agent.p.opsiAwal);
+  karakterSnapshot = sekarang;
+  window.karakterSnapshot = sekarang;
+  window.karakterKotor = false;
+  isiPanelKarakter(sekarang);
+  document.getElementById("karakter-ok").classList.remove("show");
+  bukaPanel("karakter");
+}
+["kar-baju","kar-celana","kar-kulit","kar-rambut","kar-tutup-warna",
+ "kar-tutup","kar-gaya","kar-tinggi"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", pratinjauKarakter);
+  document.getElementById(id).addEventListener("change", pratinjauKarakter);
+});
+document.getElementById("btn-karakter").addEventListener("click", bukaPanelKarakter);
+document.getElementById("karakter-batal").addEventListener("click", function(){
+  if (kontrol.key && karakterSnapshot)
+    terapkanKarakter(kontrol.key, karakterSnapshot);
+  window.karakterKotor = false;
+  tutupPanel();
+});
+document.getElementById("kar-reset").addEventListener("click", function(){
+  if (!kontrol.agent) return;
+  var awal = normalKarakter(kontrol.agent.p.opsiAwal, kontrol.agent.p.opsiAwal);
+  isiPanelKarakter(awal);
+  pratinjauKarakter();
+});
+document.getElementById("kar-acak").addEventListener("click", function(){
+  function acakWarna(){
+    return "#" + ("000000" + Math.floor(Math.random()*0xffffff).toString(16)).slice(-6);
+  }
+  var kulitPilihan = ["#f1c27d","#e0ac7e","#d29a6b","#c98a5e","#b97a4e","#8d5524"];
+  var kar = karakterDariPanel();
+  kar.baju = acakWarna(); kar.celana = acakWarna();
+  kar.tutupWarna = acakWarna();
+  kar.kulit = kulitPilihan[Math.floor(Math.random()*kulitPilihan.length)];
+  kar.rambut = acakWarna();
+  isiPanelKarakter(kar);
+  pratinjauKarakter();
+});
+document.getElementById("karakter-simpan").addEventListener("click", function(){
+  if (!kontrol.key) return;
+  var kar = terapkanKarakter(kontrol.key, karakterDariPanel());
+  if (!kar) return;
+  karakterSnapshot = kar;
+  window.karakterSnapshot = kar;
+  window.karakterKotor = false;
+  var lokalOk = simpanKarakterLokal(kontrol.key, kar);
+  var ok = document.getElementById("karakter-ok");
+  var tombol = document.getElementById("karakter-simpan");
+  tombol.disabled = true;
+  ok.textContent = "Menyimpan ke akunmu…";
+  ok.classList.add("show");
+  simpanKarakterAkun(kar).then(function(akunOk){
+    tombol.disabled = false;
+    ok.textContent = akunOk
+      ? "Tersimpan di akunmu! Tampilan ini berlaku di semua perangkat dan kelihatan pengunjung desa lain. 🎉"
+      : (lokalOk
+        ? "Tersimpan di perangkat ini. Server akun belum menerima simpanannya (offline / belum live), jadi di perangkat lain tampilan lamamu yang tampil — coba Simpan lagi nanti."
+        : "Gagal menyimpan di perangkat ini — penyimpanan browser penuh/diblokir.");
+    ok.classList.add("show");
+    if (akunOk) setTimeout(tutupPanel, 1600);
+  });
+});
+
 document.getElementById("btn-jual-ikan").addEventListener("click", function(){
   gambarPanelJual();
   bukaPanel("jual");
@@ -9397,6 +9750,10 @@ document.querySelectorAll("[data-focus]").forEach(function(b){
     if (tujuan === "gerakkan"){
       tutupSemua();
       document.getElementById("btn-gerakkan").click();
+    } else if (tujuan === "karakter"){
+      tutupSemua();
+      if (kontrol.key) bukaPanelKarakter();
+      else document.getElementById("btn-gerakkan").click();
     } else if (tujuan === "cari"){
       bukaIsi("Cari Warga", "h-warga");
     } else if (tujuan === "kopdes"){
