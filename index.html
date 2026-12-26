@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- kampung-fix-20261226-jembatan-sawah: sawah datar, waduk rapi, jembatan bisa dilewati di atas dek+rampa, gerbang KAWASAN SAWAH tinggi rapi tidak tembus -->
+<!-- kampung-fix-20261226-sawah-rata-tanah: sawah rata tanah tanpa kotak tinggi, pematang rendah tipis bisa dilangkahi/dimasuki, papan petak kecil rendah, papan KAWASAN SAWAH jauh di atas kepala, jembatan bisa dilewati -->
 <!-- Kampung Netijzen publik · watermark diperbarui 25 Desember 2026 · Episode 3 tayang 25 Desember 2026 11.29 FB / 11.30 IG WIB: joglo susun 5 lantai usul Skyscraper Ordinary sudah berdiri di lahan kosong bekas danau lama di barat daya alun-alun dengan papan kecil “Joglo Susun 5 Lantai”, kata kunci JOGLO · sapaan antar karakter menyebut nama lawan bicara (ke Pak Kades “Halo, Pak Kades!”, ke warga lain “Halo, nama warga!”), tanpa halo warga · daftar warga jadi menu pencarian saja · kualitas grafik disamakan persis web pantauan · warga tercatat 6 dan bergerak hidup keliling desa · warga baru cooyy_01 petak 15 · Ijjad petak 51 · petak 36 dan 42 kosong · cca dinyatakan meninggal dunia · aturan baru 25 Desember 2026: usul bangunan hanya dibangun bila dukungan mencapai ambang minimal max(5, 10% jumlah warga dibulatkan ke atas) — 6 warga jadi minimal 5 dukungan; bila banyak usul, yang dibangun usul dukungan terbanyak dan tetap harus capai ambang · mode Gerakkan Karakterku: warga login nama user + kode rahasia dicek server login (token sesi tersimpan di perangkat, ganti password lewat server berlaku semua perangkat, fallback offline memakai penanda sesi lokal sesudah login server berhasil — tanpa verifier hash kode warga di sumber publik), joystick/WASD, kamera Ikut/Orang Pertama (dari mata karakter, hanya tangan+kaki terlihat di bawah layar saat jalan/duduk/mancing, seret buat menoleh, berlaku di luar dan interior)/Bebas, sapa, mancing di waduk/sungai dengan peluang tangkapan kecil 60%/sedang 30%/besar 10%, hasil pancingan dijual ke KopDes kecil 0,5/sedang 1/besar 2 koin lewat klaim komentar maksimal 5 ikan terjual per warga per hari (sudah terjual hari ini dihitung dari localStorage bertanggal per warga login, Jual Ikan hanya menjual sampai sisa kuota hari ini dan kelebihannya tetap di inventaris buat besok, sisa kuota tampil di panel), alat pancing di katalog KopDes 3 koin (alat_pancing) · tani + lumbung desa: Lumbung Desa berpapan nama di tanah terbuka utara sawah teratas (pusat x=30, z=-167,5, menghadap selatan ke sawah) dekat sawah datar timur waduk, bebas tumpang tindih sawah/waduk/sungai/jalan/petak, grafis sama kedua web · aturan tani: warga pemilik sawah beli benih KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), tanam, panen 3 hari, hasil panen dijual ke KopDes 2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti · panel Tani & Lumbung di mode login: pilih benih yang dimiliki/sudah dibeli lewat komentar + petak sawah, tanggal tanam localStorage per warga, status tumbuh/siap panen setelah 3 hari, tombol Panen lalu pilihan Jual ke KopDes (teks klaim komentar siap salin format: Jual panen ke KopDes: [tanaman] X, total T koin) atau Simpan di Lumbung (inventaris lumbung localStorage per warga, bisa dijual nanti dari panel), visual tanaman tumbuh di sawah tahap kecil→hijau→siap panen · Tabungan Desa: 39 koin (like bersih 21 + komentar 2 + share 3 + pembelian KopDes 13 = 39; Muhammad Khayat Tello petak 2 resmi memiliki alat pancing dibeli dari KopDes 3 koin, tampil di chip pencarian dan Kartu Petaknya; like +0,5, 5 komentar +1, share +3, dan pembelian KopDes masuk dana desa sama besar, kata kunci tidak masuk dana, KopDes membeli ikan/panen warga dibayar dari dana desa, saldo warga tidak diubah) terpaku di papan pengumuman sebagai Total Dana Desa: 39 koin · layout full screen 100dvh + menu hamburger: judul kecil melayang, panel menu berisi Gerakkan Karakterku/login, Cari Warga, KopDes + Tabungan Desa 39 koin, Papan Pengumuman, Aturan Desa, Unduh APK Android, musik on/off, isi lama di drawer buka-tutup yang scroll sendiri, joystick/tombol game tetap melayang saat login, identik kedua web · duduk santai: tombol Duduk Santai/Berdiri, pose menyesuaikan tempatnya — di kursi/bangku/sofa (alun-alun, gazebo, saung, dan interior Balai/joglo/rumah) pantat di dudukan, paha horizontal ke depan, betis vertikal, kaki menapak tanah/lantai; di tanah/lantai duduk lesehan bersila atau selonjor dengan pantat di tanah/lantai — berlaku karakter login dan warga otomatis di luar dan interior (warga kumpul sesekali duduk di bangku alun-alun, warga yang masuk bangunan sesekali duduk di kursi/sofa atau lesehan di lantai), berdiri lagi lewat tombol Berdiri atau dorongan analog, warga otomatis tidak duduk di tanah saat hujan · tombol Sapa menyapa warga/Pak Kades terdekat dalam radius wajar dengan namanya sambil melambai dan dibalas lambaian menyebut nama penyapa, kalau belum ada yang dekat gelembung Halo! plus arahan mendekat, tidak ada sapaan menyebut nama sendiri · analog floating halus hanya di area 1/3 kiri bawah layar (lebar 1/3 × tinggi 1/3), muncul di titik sentuh jempol di dalam area itu mengikuti geseran jempol dan kembali saat dilepas, sentuh di luar area itu memutar kamera bukan analog, deadzone kecil, kecepatan sebanding dorongan (pelan jalan, penuh lari), akselerasi/deselerasi mulus, belok mulus, kamera follow halus · masuk-keluar bangunan: Balai Warga/KopDes/joglo/lumbung desa bangunan umum siapa saja boleh masuk, rumah Muhammad menengah ke bawah (10 koin) pemilik bebas dan warga lain wajib minta izin di gerbang (pemilik dekat/di rumah menyilakan menyebut nama tamu, pemilik jauh menolak sopan), interior bersekat pintu antarruang sesuai tingkatan rumah KopDes sederhana 5/menengah ke bawah 10/menengah 20/tingkat 25/menengah ke atas 40/mewah 75/sultan 150 dengan nama tingkatan tampil saat masuk, analog jalan antarruang, collision dinding/sekat/perabot, warga otomatis sesekali masuk Balai/rumah sendiri · framing kamera interior joglo/Balai/KopDes/lumbung/rumah semua tingkatan: Kamera Ikut BERADA DI DALAM ruangan dekat belakang-atas karakter (dikurung inset kotak ruangan, tidak mundur keluar dinding), target di depan karakter + FOV interior 66° portrait, dinding depan + plafon + sekat sisi kamera disembunyikan PENUH (visible=false bukan pudarkan), plafon interior menutup langit/desa luar, seluruh interior + perabot + karakter mengisi layar, label nama di dalam ruangan jauh lebih kecil (0,20) dan lebih rendah, kamera orang pertama dari mata dengan tangan/kaki di bawah layar + pose duduk kursi vs lesehan + login server tetap -->
 <html lang="id">
 <head>
@@ -4730,7 +4730,7 @@ var SAWAH = [];
 (function(){
   var rows = [-105, -118, -131, -144, -157];
   for (var r=0;r<5;r++) for (var c=0;c<3;c++)
-    SAWAH.push({ no:"S"+(r*3+c+1), x:17+c*13, z:rows[r], y:0.12, owner:null }); /* DATAR: semua baris sama tinggi sejajar tanah, tidak berteras naik */
+    SAWAH.push({ no:"S"+(r*3+c+1), x:17+c*13, z:rows[r], y:0, owner:null }); /* RATA TANAH: semua petak sejajar tanah y=0, tanpa alas kotak/teras */
   var PW=11.6, PD=11.6;
   var waterTex = canvasTex(256,256,function(g,w,h){
     g.fillStyle="#6fc3d4"; g.fillRect(0,0,w,h);
@@ -4753,19 +4753,19 @@ var SAWAH = [];
      antara tepian waduk dan kolom petak pertama, nggak menyentuh
      keduanya. */
   var chan = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 54), waterMat);
-  chan.rotation.x = -Math.PI/2; chan.position.set(9.6, 0.14, -131);
+  chan.rotation.x = -Math.PI/2; chan.position.set(9.6, 0.04, -131);
   chan.receiveShadow = true; scene.add(chan);
   [-0.85, 0.85].forEach(function(o){
-    var bank = box(0.4, 0.3, 54.5, 0x8a6a42, 1);
-    bank.position.set(9.6+o, 0.15, -131); scene.add(bank);
-    var top = box(0.45, 0.1, 54.5, 0x5da84e, 1);
-    top.position.set(9.6+o, 0.34, -131); scene.add(top);
+    var bank = box(0.28, 0.1, 54.5, 0x8a6a42, 1); /* tepi saluran rendah tipis */
+    bank.position.set(9.6+o, 0.05, -131); scene.add(bank);
+    var top = box(0.3, 0.04, 54.5, 0x5da84e, 1);
+    top.position.set(9.6+o, 0.12, -131); scene.add(top);
   });
   /* Jembatan papan di atas cabang saluran di pintu masuknya, dan
      jalan setapak dari gerbang naik di sisi barat saluran */
   for (var b=0;b<5;b++){
     var plank = box(2.2, 0.12, 0.6, 0x8a5c30, 0.95);
-    plank.position.set(7.9, 0.58, -104.2+b*0.65); scene.add(plank);
+    plank.position.set(7.9, 0.16, -104.2+b*0.65); scene.add(plank);
   }
   var sidePath = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 28),
     new THREE.MeshStandardMaterial({ color:0xd9b77e, roughness:1 }));
@@ -4773,27 +4773,27 @@ var SAWAH = [];
   sidePath.receiveShadow = true; scene.add(sidePath);
 
   var tufts = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.19,0.045,0.6,7), mat(0xffffff,1), SAWAH.length*49);
+    new THREE.CylinderGeometry(0.16,0.04,0.36,7), mat(0xffffff,1), SAWAH.length*49);
   tufts.castShadow=false;
   var dummy=new THREE.Object3D(), tint=new THREE.Color(), ti=0;
   SAWAH.forEach(function(s){
-    /* Alas petak datar tipis sejajar tanah, bukan badan teras tinggi */
-    var terrace=box(PW+0.4, 0.22, PD+0.4, 0x8a6a42, 1);
-    terrace.position.set(s.x, 0.02, s.z); scene.add(terrace);
+    /* RATA TANAH: tanpa alas kotak sama sekali — lumpur & air bidang
+       datar menempel tanah, tidak menutup pandangan/jalan masuk */
     var mud=new THREE.Mesh(new THREE.PlaneGeometry(PW,PD), mat(0x7a5c3a,1));
-    mud.rotation.x=-Math.PI/2; mud.position.set(s.x,s.y+0.09,s.z); mud.receiveShadow=true; scene.add(mud);
-    var water=new THREE.Mesh(new THREE.PlaneGeometry(PW-0.8,PD-0.8), waterMat);
-    water.rotation.x=-Math.PI/2; water.position.set(s.x,s.y+0.2,s.z); water.receiveShadow=true; scene.add(water);
-    /* Pematang tanah berumput keliling petak */
-    [[0,-PD/2,PW+0.5,0.6],[0,PD/2,PW+0.5,0.6],[-PW/2,0,0.6,PD],[PW/2,0,0.6,PD]].forEach(function(e){
-      var bund=box(e[2],0.26,e[3],0x8a6a42,1);
-      bund.position.set(s.x+e[0],s.y+0.13,s.z+e[1]); scene.add(bund);
-      var top=box(e[2]===0.6?0.65:e[2],0.1,e[3]===0.6?0.65:e[3],0x63b053,1);
-      top.position.set(s.x+e[0],s.y+0.3,s.z+e[1]); scene.add(top);
+    mud.rotation.x=-Math.PI/2; mud.position.set(s.x,0.03,s.z); mud.receiveShadow=true; scene.add(mud);
+    var water=new THREE.Mesh(new THREE.PlaneGeometry(PW-0.5,PD-0.5), waterMat);
+    water.rotation.x=-Math.PI/2; water.position.set(s.x,0.055,s.z); water.receiveShadow=true; scene.add(water);
+    /* Pematang RENDAH TIPIS keliling petak: tinggi total ~0,14,
+       lebar 0,28 — gampang dilangkahi, bisa masuk ke petak */
+    [[0,-PD/2,PW+0.28,0.28],[0,PD/2,PW+0.28,0.28],[-PW/2,0,0.28,PD],[PW/2,0,0.28,PD]].forEach(function(e){
+      var bund=box(e[2],0.1,e[3],0x8a6a42,1);
+      bund.position.set(s.x+e[0],0.05,s.z+e[1]); scene.add(bund);
+      var top=box(e[2]===0.28?0.3:e[2],0.04,e[3]===0.28?0.3:e[3],0x63b053,1);
+      top.position.set(s.x+e[0],0.12,s.z+e[1]); scene.add(top);
     });
     /* Bibit padi muda berbaris di airnya */
     for (var r=0;r<7;r++) for (var c=0;c<7;c++){
-      dummy.position.set(s.x-4.5+c*1.5+(rnd()-.5)*0.3, s.y+0.48, s.z-4.5+r*1.5+(rnd()-.5)*0.3);
+      dummy.position.set(s.x-4.5+c*1.5+(rnd()-.5)*0.3, s.y+0.24, s.z-4.5+r*1.5+(rnd()-.5)*0.3);
       dummy.rotation.set((rnd()-.5)*0.16, rnd()*6.28, (rnd()-.5)*0.16);
       var sc=0.8+rnd()*0.55; dummy.scale.set(sc,sc,sc);
       dummy.updateMatrix(); tufts.setMatrixAt(ti,dummy.matrix);
@@ -4802,8 +4802,8 @@ var SAWAH = [];
     }
     /* Papan nomor + status di sudut tenggara petak, menghadap desa */
     var g=new THREE.Group();
-    [-0.8,0.8].forEach(function(o){
-      var post=cyl(0.05,0.065,1.35,0x7a4f28,8); post.position.set(o,0.67,0); g.add(post);
+    [-0.5,0.5].forEach(function(o){
+      var post=cyl(0.04,0.05,0.75,0x7a4f28,8); post.position.set(o,0.37,0); g.add(post);
     });
     var face=new THREE.MeshStandardMaterial({ roughness:0.8, map:canvasTex(512,224,function(cv,w,h){
       cv.fillStyle = s.owner ? "#b97d0a" : "#14532f"; cv.fillRect(0,0,w,h);
@@ -4819,10 +4819,10 @@ var SAWAH = [];
       while (cv.measureText(status).width > w-56 && ss>20){ ss-=4; cv.font="800 "+ss+"px 'Plus Jakarta Sans', sans-serif"; }
       cv.fillText(status, w/2, 166);
     })});
-    var board=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.14,0.1),
+    var board=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.7,0.08),
       [mat(0x5d3b1e),mat(0x5d3b1e),mat(0x5d3b1e),mat(0x5d3b1e), face, face]);
-    board.position.y=1.62; board.castShadow=true; g.add(board);
-    g.position.set(s.x+4.0, s.y, s.z+5.5);
+    board.position.y=0.92; board.castShadow=true; g.add(board);
+    g.position.set(s.x+4.9, 0, s.z+6.15); /* papan kecil rendah di tepi pematang, tidak menutup petak/jalan */
     g.rotation.y=0.15;
     scene.add(g);
   });
@@ -4830,22 +4830,23 @@ var SAWAH = [];
 
   /* Gerbang kawasan di tepi utara aliran pelimpah, melengkung di atas
      jalan setapak dari jembatan — tiangnya bebas dari air dan jalan */
-  /* Gerbang tinggi: tiang di x=3,55 dan 11,05 (di luar dek+pagar
-     jembatan x 5,25..9,25), papan bawahnya di y=4,30 — di atas kepala
-     DAN label nama karakter yang lewat di dek jembatan (y dek 0,67),
-     jadi tulisan tidak ditembus dan jalur tengah bebas. */
+  /* Gerbang JAUH lebih tinggi: tiang di x=3,55 dan 11,05 (di luar
+     dek+pagar jembatan x 5,25..9,25), papan bawahnya di y=7,20.
+     Dek jembatan y=0,74, jadi ruang bebas di bawah papan 6,46 —
+     jauh di atas kepala DAN label nama karakter yang menyeberang,
+     tulisan tidak ditembus dan jalur tengah jembatan bebas. */
   var gate2=new THREE.Group();
   [-3.75,3.75].forEach(function(o){
-    var post=cyl(0.13,0.16,5.6,0x7a4f28,10); post.position.set(o,2.8,0); gate2.add(post);
+    var post=cyl(0.18,0.22,8.9,0x7a4f28,10); post.position.set(o,4.45,0); gate2.add(post);
     var foot=cyl(0.34,0.42,0.4,0x9a958c,10); foot.position.set(o,0.2,0); gate2.add(foot);
-    var cap=ball(0.2,0xe9a820,0.35); cap.position.set(o,5.78,0); gate2.add(cap);
+    var cap=ball(0.24,0xe9a820,0.35); cap.position.set(o,9.08,0); gate2.add(cap);
   });
   var gFace=new THREE.MeshStandardMaterial({ roughness:0.8,
     map:signTexture(["KAWASAN SAWAH","10 KOIN PER PETAK"], "#14532f", "#ffffff", "#e9a820") });
   var gBoard=new THREE.Mesh(new THREE.BoxGeometry(7.9,1.7,0.16),
     [mat(0x5d3b1e),mat(0x5d3b1e),mat(0x5d3b1e),mat(0x5d3b1e), gFace, gFace]);
-  gBoard.position.y=5.15; gBoard.castShadow=true; gate2.add(gBoard);
-  [6.07,4.23].forEach(function(fy){
+  gBoard.position.y=8.05; gBoard.castShadow=true; gate2.add(gBoard);
+  [8.97,7.13].forEach(function(fy){
     var frame=box(8.15,0.2,0.3,0x5d3b1e,0.95); frame.position.y=fy; gate2.add(frame);
   });
   gate2.position.set(7.3,0,-99.7);
@@ -5774,7 +5775,8 @@ function bolehJalan(x, z, keySendiri){ /* keySendiri: petak sendiri boleh dimasu
   if (x < -168 || x > 168 || z < -184 || z > 248) return false;
   if (diPagarJembatan(x, z)) return false; /* pagar dek tidak tembus */
   var diDek = diJembatan(x, z) ||
-    (Math.abs(x-7.25) < 1.15 && z > -105 && z < -100.8); /* + batu loncatan gerbang sawah */
+    (Math.abs(x-7.25) < 1.15 && z > -105 && z < -100.8) || /* batu loncatan gerbang sawah */
+    (x > 6.7 && x < 11.5 && z > -105.2 && z < -101.3); /* jembatan papan menyeberangi saluran irigasi ke sawah */
   /* Bangunan: Balai Warga, KopDes, rumah Muhammad, kandang KopDes */
   if (Math.abs(x) < 11 && z > -31.4 && z < -16.6) return false;
   if (x > 18.4 && x < 29.6 && z > -23.4 && z < -13.8) return false;
@@ -5833,9 +5835,14 @@ function bolehJalan(x, z, keySendiri){ /* keySendiri: petak sendiri boleh dimasu
   var eWaduk = Math.hypot((x-W.x)/W.rx, (z-W.z)/W.rz);
   if (z > W.z+3 && eWaduk < 1.14) return false; /* bendungan selatan */
   if (x > 24.1 && x < 35.9 && z > -171.4 && z < -164.1) return false; /* Lumbung Desa + halaman + peti/karungnya */
-  /* Sawah datar + saluran irigasi */
-  if (!diDek && x > 10.8 && x < 49.8 && z > -163.6 && z < -98.5) return false;
-  if (!diDek && Math.abs(x-9.6) < 1.15 && z > -159 && z < -102.6) return false;
+  /* Sawah rata tanah BISA DIMASUKI: pematang rendah tipis boleh
+     dilangkahi, petak boleh dimasuki. Yang terhalang hanya tiang
+     papan petak kecil di tepi tenggara tiap petak + orang-orangan. */
+  for (var swI=0; swI<SAWAH.length; swI++){
+    if (Math.hypot(x-(SAWAH[swI].x+4.9), z-(SAWAH[swI].z+6.15)) < 0.55) return false;
+  }
+  if (Math.hypot(x-(SAWAH[7].x+1.8), z-(SAWAH[7].z+1.2)) < 0.5) return false; /* orang-orangan */
+  if (!diDek && Math.abs(x-9.6) < 0.75 && z > -159 && z < -102.6) return false; /* air saluran irigasi saja, tepinya boleh */
   /* Sungai (jembatan boleh) dan aliran/pelimpah (jembatannya boleh) */
   if (!diDek && pathDist(GEO.river, x, z) < 2.05) return false;
   for (i=0;i<GEO.streams.length;i++){
@@ -5852,7 +5859,7 @@ function bolehJalan(x, z, keySendiri){ /* keySendiri: petak sendiri boleh dimasu
   }
   return true;
 }
-window.kampungFix20261226 = "jembatan-sawah";
+window.kampungFix20261226 = "sawah-rata-tanah";
 window.kampungTinggiJembatan = tinggiTanahJembatan;
 window.kampungBolehJalan = bolehJalan;
 window.kampungSawahY = function(){ return SAWAH.map(function(s){ return s.y; }); };
@@ -6117,7 +6124,7 @@ function buatTanamanVisual(t, plot){
   var tahap = tahapTanaman(t);
   var skala = [0.42, 0.82, 1.18][tahap];
   var grup = new THREE.Group();
-  grup.position.set(plot.x, plot.y + 0.2, plot.z);
+  grup.position.set(plot.x, plot.y + 0.06, plot.z); /* rata tanah */
   var benihAcak = 7;
   String(t.id).split("").forEach(function(ch){
     benihAcak = (benihAcak * 31 + ch.charCodeAt(0)) % 2147483647;
