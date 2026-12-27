@@ -30,6 +30,10 @@
   .sky-fresh{background:radial-gradient(ellipse 52% 38% at 86% 6%, rgba(255,214,140,.98) 0%, rgba(255,214,140,.4) 42%, rgba(255,214,140,0) 72%), linear-gradient(180deg,#2b8fd9 0%,#54b2e8 32%,#9fd8f2 66%,#d3f0dd 100%)}
   .sky-grey{background:radial-gradient(ellipse 60% 42% at 84% 4%, rgba(226,232,236,.55) 0%, rgba(226,232,236,0) 65%), linear-gradient(180deg,#7e8b96 0%,#9aa7b1 38%,#bcc7ce 72%,#cfd8d2 100%)}
   .sky-rain{background:linear-gradient(180deg,#5d6b78 0%,#75848f 36%,#98a8b2 72%,#b3bfc2 100%)}
+  .sky-dusk{background:radial-gradient(ellipse 55% 40% at 12% 62%, rgba(255,150,70,.95) 0%, rgba(255,120,80,.45) 45%, rgba(255,120,80,0) 75%), linear-gradient(180deg,#2e3a6e 0%,#7a4a7e 34%,#e06a4e 62%,#ffb36b 82%,#ffd9a0 100%)}
+  .sky-night{background:radial-gradient(ellipse 40% 30% at 82% 12%, rgba(210,225,255,.5) 0%, rgba(210,225,255,0) 70%), linear-gradient(180deg,#060d24 0%,#0d1a3a 42%,#1a2c52 74%,#2a3d63 100%)}
+  .vignette{position:absolute; inset:0; pointer-events:none; opacity:.16;
+    background:radial-gradient(ellipse 88% 82% at 50% 46%, rgba(0,0,0,0) 62%, rgba(8,18,12,.55) 100%)}
   #scene{position:absolute; inset:0; touch-action:none}
   #scene canvas{display:block}
   .stage-fade{position:absolute; left:0; right:0; bottom:0; height:56px; background:linear-gradient(transparent, var(--paper)); pointer-events:none; z-index:3}
@@ -537,6 +541,9 @@
   <div class="sky-layer sky-fresh" id="sky-fresh" aria-hidden="true"></div>
   <div class="sky-layer sky-grey" id="sky-grey" aria-hidden="true"></div>
   <div class="sky-layer sky-rain" id="sky-rain" aria-hidden="true"></div>
+  <div class="sky-layer sky-dusk" id="sky-dusk" aria-hidden="true"></div>
+  <div class="sky-layer sky-night" id="sky-night" aria-hidden="true"></div>
+  <div class="vignette" id="vignette" aria-hidden="true"></div>
   <div id="scene" aria-label="Desa 3D Kampung Netijzen: Balai Warga di petak 1, rumah menengah ke bawah Muhammad Khayat Tello sudah berdiri di petak 2 menghadap alun-alun dengan teras berpilar dan atap genteng, keenam warga dan Pak Kades bergerak hidup: jalan-jalan keliling desa lewat jalan, menyapa warga lain yang berpapasan dengan lambaian dan gelembung kata yang menyebut nama lawan bicaranya — ke Pak Kades ‘Halo, Pak Kades!’, ke warga lain ‘Halo, nama warga!’ — berkumpul berkala di alun-alun, lalu pulang ke petak masing-masing — Muhammad Khayat Tello petak 2, Telo petak 3, Skyscraper Ordinary petak 13, cooyy_01 petak 15, Serdadu Erf petak 33, Ijjad petak 51, petak 36 dan 42 kosong, label nama kecil transparan jelas mengikuti di atas kepala masing-masing, alun-alun, papan pengumuman, danau waduk yang diperluas agak jauh di belakang Balai Warga yang dialiri aliran berkelok dari celah pegunungan, sungai besar yang mengalir menyusuri sisi timur desa di koridornya sendiri dan menyeberangi jalan lewat jembatan, deret pegunungan di utara yang terpisah rapi dari danau, sungai, dan sawah, kawasan sawah datar 15 petak bernomor di sisi timur danau yang semuanya masih kosong, lumbung desa berpapan nama Lumbung Desa berdiri di tanah terbuka di utara sawah baris utara dekat sawah itu — tidak menimpa sawah, waduk, sungai, jalan, maupun petak — buat menyimpan hasil panen warga, joglo susun 5 lantai tradisional bertingkat lima usul Skyscraper Ordinary yang berdiri di lahan kosong bekas danau lama di barat daya alun-alun, diputar menghadap alun-alun, lengkap dengan papan kecil bertuliskan Joglo Susun 5 Lantai di samping pintu masuknya, tidak menghalangi tangga dan jalur masuk — tidak menimpa jalan, petak warga, petak kosong bernomor, waduk, sungai, sawah, maupun bangunan lain — dan lahan luas berpetak kosong. Cuaca desa berganti sendiri: cerah, mendung, hujan, lalu reda dengan pelangi. Seret untuk memutar; cubit, gulir, atau ketuk dua kali di titik mana pun untuk zoom ke titik itu."></div>
   <div class="hero-copy">
     <span class="badge">DESA VIRTUAL DARI KOMENTAR NETIZEN</span>
@@ -577,6 +584,10 @@
     <button class="ctl" id="btn-hujan" aria-pressed="false" title="Turunkan hujan sekarang">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5a4.5 4.5 0 0 0-1.2-8.8A7 7 0 0 0 5.2 8 4.8 4.8 0 0 0 6 15.5z"/><path d="M8 18.5l-.7 2M12.5 18.5l-.7 2M17 18.5l-.7 2"/></svg>
       Hujan
+    </button>
+    <button class="ctl" id="btn-waktu" aria-pressed="false" title="Lompat ke malam / kembali ke siang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <span id="btn-waktu-label">Malam</span>
     </button>
     <button class="ctl play-btn" id="btn-gerakkan" aria-haspopup="dialog" title="Gerakkan karaktermu sendiri pakai kode rahasia">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 5A3 3 0 0 0 7.4 18l1.8-2h5.6l1.8 2a3 3 0 0 0 4.4-2.4l.9-5A4.7 4.7 0 0 0 17.3 5z"/></svg>
@@ -872,6 +883,11 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5a4.5 4.5 0 0 0-1.2-8.8A7 7 0 0 0 5.2 8 4.8 4.8 0 0 0 6 15.5z"/><path d="M8 18.5l-.7 2M12.5 18.5l-.7 2M17 18.5l-.7 2"/></svg>
     <span class="menu-text"><b>Hujan</b><small>Turunkan hujan sekarang</small></span>
     <span class="menu-status" id="menu-hujan-status">Mati</span>
+  </button>
+  <button type="button" class="menu-item" data-menu="waktu" id="menu-waktu" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+    <span class="menu-text"><b>Siang–Malam</b><small>Lompat ke malam / kembali ke pagi, siklus 9 menit</small></span>
+    <span class="menu-status" id="menu-waktu-status">--.--</span>
   </button>
 </nav>
 
@@ -1914,7 +1930,7 @@ try { renderer = new THREE.WebGLRenderer({ antialias: !lowPower, alpha: true, st
 catch(e){ fail("WebGL tidak tersedia"); return; }
 renderer.setPixelRatio(lowPower ? 0.6 : Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.shadowMap.enabled = !lowPower;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 if (hpSentuh) renderer.shadowMap.autoUpdate = false;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1971,10 +1987,11 @@ var sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
 sun.position.set(70, 95, 45);
 sun.castShadow = !lowPower;
 sun.shadow.mapSize.set(hpSentuh ? 1024 : 2048, hpSentuh ? 1024 : 2048);
-sun.shadow.camera.left = -85; sun.shadow.camera.right = 85;
-sun.shadow.camera.top = 85; sun.shadow.camera.bottom = -85;
-sun.shadow.camera.near = 10; sun.shadow.camera.far = 280;
+sun.shadow.camera.left = -118; sun.shadow.camera.right = 118;
+sun.shadow.camera.top = 118; sun.shadow.camera.bottom = -118;
+sun.shadow.camera.near = 10; sun.shadow.camera.far = 420;
 sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.03;
 scene.add(sun);
 var fill = new THREE.DirectionalLight(0xbfe0ff, 0.5);
 fill.position.set(-60, 40, -50);
@@ -3113,101 +3130,383 @@ var batikTex = canvasTex(256,256,function(c,w,h){
     [[0,-24],[0,24],[-24,0],[24,0]].forEach(function(o){ c.beginPath(); c.arc(cx+o[0],cy+o[1],3,0,7); c.fill(); });
   }
 });
+/* ============ Karakter lebih manusiawi (2026-12-27) ============
+   Kerangka sendi, posisi pinggul/kepala, dan peran material PERSIS
+   seperti sebelumnya supaya pose jalan/duduk kursi/lesehan/mancing/
+   melambai dan menu Ubah Karakterku tetap bekerja. Yang berubah
+   bentuknya: proporsi lebih wajar, wajah hidup (mata putih+iris+
+   kilau, alis, hidung, bibir, telinga, rahang), leher, dada
+   berlekuk, lengan/kaki meruncing bersendi, tangan berjari,
+   sepatu membulat, dan tekstur kain prosedural (anyaman kain,
+   kotak sarung, serat rambut) lewat bumpMap — bumpMap tidak ikut
+   terhapus saat warna diganti dari menu Ubah Karakterku, jadi
+   teksturnya tetap ada di warna pilihan pemilik. Tetap karakter
+   3D stylized, bukan manusia fotorealistik. */
+var kainTex = canvasTex(128,128,function(g,w,h){
+  g.fillStyle="#808080"; g.fillRect(0,0,w,h);
+  for (var y=0;y<h;y+=4) for (var x=0;x<w;x+=4){
+    g.fillStyle = ((x+y)/4)%2 ? "#8c8c8c" : "#747474";
+    g.fillRect(x,y,4,2); g.fillRect(x+2,y+2,2,2);
+  }
+});
+kainTex.wrapS = kainTex.wrapT = THREE.RepeatWrapping; kainTex.repeat.set(3,3);
+var sarungTex = canvasTex(128,128,function(g,w,h){
+  g.fillStyle="#7a7a7a"; g.fillRect(0,0,w,h);
+  for (var i=0;i<w;i+=16){ g.fillStyle="#969696"; g.fillRect(i,0,5,h); g.fillRect(0,i,w,5); }
+  for (var j=8;j<w;j+=16){ g.fillStyle="#666"; g.fillRect(j,0,2,h); g.fillRect(0,j,w,2); }
+});
+sarungTex.wrapS = sarungTex.wrapT = THREE.RepeatWrapping; sarungTex.repeat.set(2,2);
+var rambutTex = canvasTex(128,128,function(g,w,h){
+  g.fillStyle="#7d7d7d"; g.fillRect(0,0,w,h);
+  for (var x=0;x<w;x+=3){
+    g.strokeStyle = x%6 ? "rgba(60,60,60,.55)" : "rgba(170,170,170,.5)";
+    g.lineWidth = 1.4; g.beginPath();
+    g.moveTo(x,0); g.bezierCurveTo(x+4,h*0.35,x-4,h*0.65,x+2,h); g.stroke();
+  }
+});
+rambutTex.wrapS = rambutTex.wrapT = THREE.RepeatWrapping; rambutTex.repeat.set(2,1);
+var kulitTex = canvasTex(128,128,function(g,w,h){
+  g.fillStyle="#828282"; g.fillRect(0,0,w,h);
+  for (var i=0;i<2600;i++){
+    g.fillStyle = i%2 ? "rgba(150,150,150,.35)" : "rgba(105,105,105,.35)";
+    g.fillRect(Math.random()*w, Math.random()*h, 1.6, 1.6);
+  }
+});
+kulitTex.wrapS = kulitTex.wrapT = THREE.RepeatWrapping;
+function matKulit(c){ return new THREE.MeshStandardMaterial({
+  color:c, roughness:0.58, metalness:0, bumpMap:kulitTex, bumpScale:0.35,
+  envMapIntensity:0.45 }); }
+function matKain(c, sarung){ return new THREE.MeshStandardMaterial({
+  color:c, roughness:0.94, metalness:0,
+  bumpMap: sarung ? sarungTex : kainTex, bumpScale: sarung ? 0.8 : 0.55,
+  envMapIntensity:0.25 }); }
+function matRambut(c){ return new THREE.MeshStandardMaterial({
+  color:c, roughness:0.82, metalness:0, bumpMap:rambutTex, bumpScale:0.7,
+  envMapIntensity:0.35 }); }
+var geoMataPutih = new THREE.SphereGeometry(0.032,14,10);
+var geoIris = new THREE.SphereGeometry(0.0165,12,9);
+var geoKilau = new THREE.SphereGeometry(0.006,8,6);
+var matMataPutih = new THREE.MeshStandardMaterial({ color:0xfdfaf2, roughness:0.25 });
+var matIris = new THREE.MeshStandardMaterial({ color:0x2a1a10, roughness:0.2 });
+var matKilau = new THREE.MeshBasicMaterial({ color:0xffffff });
+var matBibir = new THREE.MeshStandardMaterial({ color:0xa85a48, roughness:0.55 });
+var semuaOrang = [];
+/* Wajah hidup: mata berkedip (grup mata diskala di modul siang-malam),
+   alis, hidung berbatang, bibir senyum, pipi samar. z = muka depan. */
+/* Gabung beberapa geometri sematerial jadi satu mesh: hemat draw call
+   di HP. parts: [{geo, x,y,z, rx,ry,rz, sx,sy,sz}] */
+function gabungMesh(parts, material){
+  var geos = parts.map(function(pt){
+    var geo = pt.geo;
+    var m = new THREE.Matrix4().compose(
+      new THREE.Vector3(pt.x||0, pt.y||0, pt.z||0),
+      new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(pt.rx||0, pt.ry||0, pt.rz||0)),
+      new THREE.Vector3(pt.sx==null?1:pt.sx, pt.sy==null?1:pt.sy,
+        pt.sz==null?1:pt.sz));
+    geo.applyMatrix4(m);
+    return geo;
+  });
+  var mesh = new THREE.Mesh(
+    THREE.BufferGeometryUtils.mergeGeometries(geos), material);
+  return mesh;
+}
+function buatWajah(head, skin, z, mataList, sederhana){
+  [-0.072,0.072].forEach(function(x){
+    var mata = new THREE.Group(); mata.position.set(x,0.175,z);
+    var putih = new THREE.Mesh(geoMataPutih, matMataPutih);
+    putih.scale.set(1,1.18,0.55); mata.add(putih);
+    var iris = new THREE.Mesh(geoIris, matIris);
+    iris.position.z = 0.016; iris.scale.set(1,1.15,0.6); mata.add(iris);
+    if (!sederhana){
+      var kilau = new THREE.Mesh(geoKilau, matKilau);
+      kilau.position.set(0.007,0.009,0.026); mata.add(kilau);
+    }
+    head.add(mata); if (mataList) mataList.push(mata);
+    var alis = new THREE.Mesh(new THREE.CapsuleGeometry(0.011,0.055,3,8),
+      matRambut(0x2b2018));
+    alis.position.set(x,0.235,z+0.004);
+    alis.rotation.z = Math.PI/2 + (x<0?0.14:-0.14); alis.rotation.y = x<0?-0.25:0.25;
+    head.add(alis);
+  });
+  var batang = new THREE.Mesh(new THREE.CapsuleGeometry(0.016,0.055,3,8), matKulit(skin));
+  batang.position.set(0,0.135,z+0.012); batang.rotation.x = 0.22; head.add(batang);
+  var ujung = new THREE.Mesh(new THREE.SphereGeometry(0.027,12,9), matKulit(skin));
+  ujung.scale.set(1.15,0.8,0.9); ujung.position.set(0,0.095,z+0.026); head.add(ujung);
+  var senyum = new THREE.Mesh(new THREE.TorusGeometry(0.052,0.013,8,16,Math.PI), matBibir);
+  senyum.position.set(0,0.055,z+0.012); senyum.rotation.z = Math.PI;
+  senyum.rotation.x = -0.12; head.add(senyum);
+  var bibirBawah = new THREE.Mesh(new THREE.SphereGeometry(0.03,12,8), matBibir);
+  bibirBawah.scale.set(1.25,0.42,0.5); bibirBawah.position.set(0,0.012,z+0.008);
+  head.add(bibirBawah);
+  if (!sederhana) [-0.125,0.125].forEach(function(x){
+    var pipi = new THREE.Mesh(new THREE.SphereGeometry(0.042,12,9),
+      new THREE.MeshStandardMaterial({ color:0xe89a7a, roughness:0.9,
+        transparent:true, opacity:0.55 }));
+    pipi.scale.set(1,0.68,0.38); pipi.position.set(x,0.075,z-0.028); head.add(pipi);
+  });
+  return mataList;
+}
+function buatRambutPendek(grup, c, tambah){
+  var parts = [
+    { geo:new THREE.SphereGeometry(0.222,20,15), y:0.235, z:-0.038,
+      sx:0.97, sy:0.94, sz:1 }];
+  [-0.11,0,0.11].forEach(function(x,i){
+    parts.push({ geo:new THREE.SphereGeometry(0.085,14,10),
+      x:x, y:0.315-(i===1?0.018:0), z:0.135, rx:0.5,
+      sx:1.15, sy:0.62, sz:0.8 });
+  });
+  [-0.185,0.185].forEach(function(x){
+    parts.push({ geo:new THREE.CapsuleGeometry(0.032,0.09,3,8),
+      x:x, y:0.13, z:0.045 });
+  });
+  var rambut = tambah(gabungMesh(parts, matRambut(c)));
+  rambut.castShadow = true; grup.add(rambut);
+}
+function buatRambutPanjang(grup, c, tambah){
+  var parts = [
+    { geo:new THREE.SphereGeometry(0.228,20,15), y:0.21, z:-0.045,
+      sx:0.99, sy:1.02, sz:1 },
+    { geo:new THREE.CapsuleGeometry(0.185,0.5,6,14), y:-0.22, z:-0.155,
+      sx:1.05, sz:0.52 },
+    { geo:new THREE.SphereGeometry(0.19,16,11), y:0.325, z:0.09, rx:0.45,
+      sy:0.5, sz:0.85 }];
+  [-0.16,0.16].forEach(function(x){
+    parts.push({ geo:new THREE.CapsuleGeometry(0.055,0.34,4,10),
+      x:x, y:-0.08, z:0.055, rz:x<0?0.1:-0.1 });
+  });
+  var rambut = tambah(gabungMesh(parts, matRambut(c)));
+  rambut.castShadow = true; grup.add(rambut);
+}
+function buatHijab(grup, c, kulit, tambah, mataList){
+  var drapePts = [];
+  [[0.205,0.02],[0.24,-0.16],[0.30,-0.34],[0.37,-0.52],[0.40,-0.62]].forEach(function(pt){
+    drapePts.push(new THREE.Vector2(pt[0],pt[1])); });
+  var hj = tambah(gabungMesh([
+    { geo:new THREE.SphereGeometry(0.242,22,16), y:0.165, z:-0.04,
+      sy:1.1, sz:1.02 },
+    { geo:new THREE.LatheGeometry(drapePts,22), y:0.02, z:-0.02, sz:0.88 }
+  ], matKain(c)));
+  hj.castShadow = true; grup.add(hj);
+  var wajah = new THREE.Mesh(new THREE.SphereGeometry(0.192,22,16), matKulit(kulit));
+  wajah.scale.set(0.88,1.04,0.92); wajah.position.set(0,0.125,0.05);
+  wajah.material.userData.wajahHijab = true; grup.add(wajah);
+  buatWajah(grup, kulit, 0.205, mataList);
+  return wajah;
+}
+function buatPeci(grup, c, tambah){
+  var peci = tambah(gabungMesh([
+    { geo:new THREE.CylinderGeometry(0.195,0.212,0.21,22),
+      y:0.405, z:-0.01, rx:-0.06 },
+    { geo:new THREE.SphereGeometry(0.195,22,10), y:0.505, z:-0.022,
+      rx:-0.06, sy:0.28 },
+    { geo:new THREE.CylinderGeometry(0.216,0.216,0.045,22),
+      y:0.315, z:-0.004 }
+  ], new THREE.MeshStandardMaterial({ color:c, roughness:0.62,
+      bumpMap:kainTex, bumpScale:0.4, envMapIntensity:0.4 })));
+  peci.castShadow = true; grup.add(peci);
+}
+function buatTopi(grup, c, tambah){
+  var topi = tambah(gabungMesh([
+    { geo:new THREE.SphereGeometry(0.225,20,13), y:0.305, z:-0.01,
+      sx:0.98, sy:0.66, sz:1.02 },
+    { geo:new THREE.SphereGeometry(0.19,18,10), y:0.272, z:0.21, rx:0.1,
+      sx:0.92, sy:0.16, sz:1.25 },
+    { geo:new THREE.SphereGeometry(0.032,10,8), y:0.45, z:-0.01 }
+  ], matKain(c)));
+  topi.castShadow = true; grup.add(topi);
+}
 function makePerson(o){
   o = o||{};
   var g = new THREE.Group();
   var skin = o.skin||0xc98a5e, shirt=o.shirt||0x2f7fc4, pants=o.pants||0x3c4654;
-  var shirtMat = o.batik ? new THREE.MeshStandardMaterial({ map:batikTex, roughness:0.9 }) : mat(shirt,0.92);
-  /* Material dicatat per peran biar pemiliknya bisa mengubah warna
-     baju/celana/kulit/rambut/penutup kepala dari menu Ubah Karakterku
-     (kampung-fix-20261226-ubah-karakter). */
+  var shirtMat = o.batik
+    ? new THREE.MeshStandardMaterial({ map:batikTex, roughness:0.92,
+        bumpMap:kainTex, bumpScale:0.45, envMapIntensity:0.25 })
+    : matKain(shirt);
   var peranMat = { baju:[shirtMat], celana:[], kulit:[], rambut:[], tutup:[] };
   function tandai(m, peran){
     if (m && m.material && peranMat[peran].indexOf(m.material) < 0)
       peranMat[peran].push(m.material);
     return m;
   }
+  function tandaiMat(m, peran){
+    if (m && peranMat[peran].indexOf(m) < 0) peranMat[peran].push(m);
+    return m;
+  }
+  var mata = [];
   var hips = new THREE.Group(); hips.position.y = 0.92; g.add(hips);
-  var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.27,0.66,16), shirtMat);
-  torso.position.y=0.33; torso.castShadow=true; hips.add(torso);
-  var shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.23,16,12), shirtMat);
-  shoulders.scale.set(1.25,0.62,0.9); shoulders.position.y=0.64; shoulders.castShadow=true; hips.add(shoulders);
-  /* Badan (torso/bahu/rok/ikat pinggang) dicatat terpisah dari
-     tangan+kaki: kamera orang pertama menyembunyikan badan+kepala,
-     menyisakan tangan dan kaki di bawah layar. */
+  /* Dada berlekuk: pinggang ramping, dada bidang, bahu menurun —
+     profil lathe diskala elips, bukan silinder kotak. */
+  var torsoPts = [];
+  [[0.235,0.0],[0.255,0.1],[0.222,0.3],[0.238,0.5],[0.215,0.62],[0.13,0.7],[0.07,0.72]]
+    .forEach(function(pt){ torsoPts.push(new THREE.Vector2(pt[0],pt[1])); });
+  var torso = gabungMesh([
+    { geo:new THREE.LatheGeometry(torsoPts,22), sx:1.08, sz:0.8 },
+    { geo:new THREE.TorusGeometry(0.105,0.032,10,22), y:0.705, z:0.01,
+      rx:Math.PI/2 - 0.18 },
+    { geo:new THREE.BoxGeometry(0.07,0.5,0.03), y:0.42, z:0.185, rx:-0.06 }
+  ], shirtMat);
+  torso.castShadow = true; hips.add(torso);
+  var shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.235,20,13), shirtMat);
+  shoulders.scale.set(1.28,0.58,0.86); shoulders.position.y = 0.645;
+  shoulders.castShadow = true; hips.add(shoulders);
+  if (!o.sederhana){
+    var kancing = gabungMesh([0.58,0.44,0.3].map(function(y){
+      return { geo:new THREE.SphereGeometry(0.02,10,8), y:y, z:0.205 };
+    }), new THREE.MeshStandardMaterial({ color:0xf6ead2, roughness:0.4 }));
+    hips.add(kancing);
+  }
+  var leher = tandai(new THREE.Mesh(
+    new THREE.CylinderGeometry(0.068,0.082,0.2,14), matKulit(skin)),"kulit");
+  leher.position.y = 0.74; hips.add(leher);
   var badan = [torso, shoulders], rok = null;
   if (o.skirt){
-    rok = new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.44,0.95,16), mat(o.skirt,0.95));
-    rok.position.y=-0.42; rok.castShadow=true; hips.add(rok); badan.push(rok); tandai(rok,"celana");
+    var rokPts = [];
+    /* Titik lathe relatif origin rok di y=-0,42 (pose duduk
+       mengoverride position.y rok), kelim bawah nyaris menyentuh tanah */
+    [[0.255,0.44],[0.285,0.12],[0.33,-0.2],[0.375,-0.48]].forEach(function(pt){
+      rokPts.push(new THREE.Vector2(pt[0],pt[1])); });
+    rok = new THREE.Mesh(new THREE.LatheGeometry(rokPts,24), matKain(o.skirt,true));
+    rok.scale.set(1,1,0.9); rok.position.y = -0.42; rok.castShadow = true;
+    hips.add(rok); badan.push(rok); tandai(rok,"celana");
+    var kelim = new THREE.Mesh(new THREE.TorusGeometry(0.37,0.022,8,28), rok.material);
+    kelim.rotation.x = Math.PI/2; kelim.position.y = -0.46;
+    rok.add(kelim); badan.push(kelim);
+    rok.userData.kelim = kelim;
   }
-  if (o.belt){ var belt=cyl(0.285,0.285,0.1,0x3a2a18,16); belt.position.y=0.05; hips.add(belt);
-    var buckle=box(0.14,0.09,0.04,0xe9a820,0.3); buckle.position.set(0,0.05,0.28); hips.add(buckle);
-    badan.push(belt, buckle); }
+  if (o.belt){
+    var belt = new THREE.Mesh(new THREE.CylinderGeometry(0.262,0.272,0.1,22),
+      new THREE.MeshStandardMaterial({ color:0x3a2a18, roughness:0.6,
+        bumpMap:kainTex, bumpScale:0.3 }));
+    belt.scale.set(1.06,1,0.82); belt.position.y = 0.06; hips.add(belt);
+    var buckle = box(0.14,0.09,0.04,0xe9a820,0.3); buckle.position.set(0,0.06,0.225);
+    hips.add(buckle); badan.push(belt, buckle);
+  }
 
-  var head = new THREE.Group(); head.position.y=0.78; hips.add(head);
-  var skull = tandai(ball(0.21, skin, 0.65),"kulit"); skull.scale.set(0.94,1.05,0.98); skull.position.y=0.14; head.add(skull);
-  [-0.075,0.075].forEach(function(x){ var eye=ball(0.026,0x241a12,0.4); eye.position.set(x,0.17,0.19); head.add(eye); });
-  var nose=tandai(ball(0.035,skin,0.65),"kulit"); nose.position.set(0,0.11,0.21); head.add(nose);
-  var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.055,0.014,8,14,Math.PI), mat(0x7c4030,0.7));
-  mouth.position.set(0,0.05,0.19); mouth.rotation.z=Math.PI; mouth.rotation.x=-0.15; head.add(mouth);
-  [-0.13,0.13].forEach(function(x){
-    var cheek=ball(0.045,0xe89a7a,0.9); cheek.scale.set(1,0.7,0.4); cheek.position.set(x,0.08,0.16); head.add(cheek);
+  var head = new THREE.Group(); head.position.y = 0.78; hips.add(head);
+  var skull = tandai(gabungMesh([
+    { geo:new THREE.SphereGeometry(0.205,24,18), y:0.15,
+      sx:0.92, sy:1.08, sz:0.97 },
+    { geo:new THREE.SphereGeometry(0.15,18,13), y:0.015, z:0.035,
+      sx:0.88, sy:0.82, sz:0.9 },
+    { geo:new THREE.SphereGeometry(0.045,12,9), x:-0.19, y:0.14,
+      sx:0.45, sz:0.72 },
+    { geo:new THREE.SphereGeometry(0.045,12,9), x:0.19, y:0.14,
+      sx:0.45, sz:0.72 }
+  ], matKulit(skin)),"kulit");
+  skull.castShadow = true; head.add(skull);
+  buatWajah(head, skin, 0.185, mata, o.sederhana);
+  head.traverse(function(m){
+    if (m.isMesh && m.material && m.material.bumpMap === kulitTex)
+      tandaiMat(m.material,"kulit");
   });
-  if (o.mustache){ var mu=tandai(box(0.17,0.045,0.05,o.hair||0x2b2018),"rambut"); mu.material.userData.kumis=true; mu.position.set(0,0.075,0.2); head.add(mu); }
+  if (o.mustache){
+    var mu = tandai(new THREE.Mesh(new THREE.CapsuleGeometry(0.028,0.13,4,10),
+      matRambut(o.hair||0x2b2018)),"rambut");
+    mu.material.userData.kumis = true;
+    mu.rotation.z = Math.PI/2; mu.scale.set(1,1,0.55);
+    mu.position.set(0,0.082,0.2); head.add(mu);
+  }
 
   var hairC = o.hair||0x2b2018;
   var grupRambut = new THREE.Group(); head.add(grupRambut);
   var grupTutup = new THREE.Group(); head.add(grupTutup);
+  function tambahRambut(m){ tandai(m,"rambut"); return m; }
+  function tambahTutup(m){ tandai(m,"tutup"); return m; }
   if (o.hijab){
-    var hj = tandai(ball(0.245, o.hijab, 0.95),"tutup"); hj.scale.set(1,1.12,1.02); hj.position.set(0,0.16,-0.035); grupTutup.add(hj);
-    var drape = tandai(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.34,0.55,16), mat(o.hijab,0.95)),"tutup");
-    drape.position.set(0,-0.22,-0.02); drape.castShadow=true; grupTutup.add(drape);
-    var face = tandai(ball(0.195, skin, 0.65),"kulit"); face.scale.set(0.9,1.02,0.9); face.position.set(0,0.13,0.045); grupTutup.add(face);
-    [-0.07,0.07].forEach(function(x){ var eye=ball(0.025,0x241a12,0.4); eye.position.set(x,0.17,0.21); grupTutup.add(eye); });
-    var m2 = new THREE.Mesh(new THREE.TorusGeometry(0.05,0.013,8,14,Math.PI), mat(0x7c4030,0.7));
-    m2.position.set(0,0.05,0.21); m2.rotation.z=Math.PI; grupTutup.add(m2);
+    var wajahHijab = buatHijab(grupTutup, o.hijab, skin, tambahTutup, mata);
+    tandai(wajahHijab,"kulit");
+    grupTutup.traverse(function(m){
+      if (m.isMesh && m.material && m.material.bumpMap === kulitTex)
+        tandaiMat(m.material,"kulit");
+    });
   } else if (o.longHair){
-    var lh = tandai(ball(0.23, hairC, 0.9),"rambut"); lh.scale.set(1,1.05,1); lh.position.set(0,0.19,-0.045); grupRambut.add(lh);
-    var back = tandai(box(0.36,0.72,0.14,hairC,0.9),"rambut"); back.position.set(0,-0.18,-0.17); grupRambut.add(back);
-    var fringe = tandai(ball(0.2, hairC, 0.9),"rambut"); fringe.scale.set(1,0.55,1); fringe.position.set(0,0.3,0.03); grupRambut.add(fringe);
+    buatRambutPanjang(grupRambut, hairC, tambahRambut);
   } else if (!o.bald){
-    var hair = tandai(ball(0.225, hairC, 0.9),"rambut"); hair.scale.set(0.98,0.92,1); hair.position.set(0,0.22,-0.03); grupRambut.add(hair);
+    buatRambutPendek(grupRambut, hairC, tambahRambut);
   }
-  if (o.peci){
-    var peci = tandai(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.215,0.2,18),
-      new THREE.MeshStandardMaterial({ color:o.peci, roughness:0.45, metalness:o.peci===0xe9a820?0.35:0 })),"tutup");
-    peci.position.set(0,0.4,-0.01); peci.rotation.x=-0.06; peci.castShadow=true; grupTutup.add(peci);
-    var band = tandai(cyl(0.22,0.22,0.045,0x14532f,18),"tutup"); band.position.set(0,0.315,0); grupTutup.add(band);
-  }
-  if (o.cap){
-    var capTop = tandai(ball(0.225, o.cap, 0.9),"tutup"); capTop.scale.set(1,0.62,1); capTop.position.y=0.3; grupTutup.add(capTop);
-    var brim = tandai(cyl(0.2,0.2,0.03,o.cap,16),"tutup"); brim.scale.set(0.9,1,1.15); brim.position.set(0,0.27,0.18); grupTutup.add(brim);
-  }
+  if (o.peci) buatPeci(grupTutup, o.peci, tambahTutup);
+  if (o.cap) buatTopi(grupTutup, o.cap, tambahTutup);
   if (o.hat){
-    var brim2 = tandai(cyl(0.42,0.46,0.04,0xd9b77e,20),"tutup"); brim2.position.y=0.3; grupTutup.add(brim2);
-    var crown = tandai(cyl(0.19,0.23,0.2,0xcda96c,16),"tutup"); crown.position.y=0.4; grupTutup.add(crown);
+    var caping = tambahTutup(new THREE.Mesh(
+      new THREE.ConeGeometry(0.46,0.24,24,1,true),
+      new THREE.MeshStandardMaterial({ color:0xd9b77e, roughness:0.95,
+        bumpMap:sarungTex, bumpScale:0.6, side:THREE.DoubleSide })));
+    caping.position.y = 0.38; caping.castShadow = true; grupTutup.add(caping);
+    var tali = tambahTutup(new THREE.Mesh(
+      new THREE.TorusGeometry(0.2,0.014,8,22), matKain(0x8a6a42)));
+    tali.rotation.x = Math.PI/2; tali.position.y = 0.27; grupTutup.add(tali);
   }
-  if (o.bun){ var bun=tandai(ball(0.1,hairC,0.9),"rambut"); bun.position.set(0,0.34,-0.18); grupRambut.add(bun); }
+  if (o.bun){
+    var bun = tambahRambut(new THREE.Mesh(new THREE.SphereGeometry(0.105,16,12),
+      matRambut(hairC)));
+    bun.position.set(0,0.36,-0.17); grupRambut.add(bun);
+    var ikat = tambahRambut(new THREE.Mesh(new THREE.TorusGeometry(0.07,0.02,8,16),
+      matKain(0xe2574c)));
+    ikat.position.set(0,0.315,-0.15); ikat.rotation.x = 0.7; grupRambut.add(ikat);
+  }
 
   function arm(side){
     var sh = new THREE.Group(); sh.position.set(side*0.29, 0.62, 0); hips.add(sh);
-    var upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.065,0.36,12), shirtMat);
-    upper.position.y=-0.17; upper.castShadow=true; sh.add(upper);
-    var elbow = new THREE.Group(); elbow.position.y=-0.35; sh.add(elbow);
-    var fore = tandai(cyl(0.058,0.05,0.32, o.longSleeve?shirt:skin, 12), o.longSleeve?"baju":"kulit");
-    if (o.batik && o.longSleeve) fore.material = shirtMat;
-    fore.position.y=-0.15; elbow.add(fore);
-    var hand = tandai(ball(0.075, skin, 0.65),"kulit"); hand.scale.set(0.85,1.15,0.5); hand.position.y=-0.36; elbow.add(hand);
+    var upper = gabungMesh([
+      { geo:new THREE.SphereGeometry(0.105,16,12), y:-0.03,
+        sx:0.9, sy:1.15, sz:0.95 },
+      { geo:new THREE.CapsuleGeometry(0.072,0.22,5,14), y:-0.17 }
+    ], shirtMat);
+    upper.castShadow = true; sh.add(upper);
+    var elbow = new THREE.Group(); elbow.position.y = -0.35; sh.add(elbow);
+    var handParts = [
+      { geo:new THREE.SphereGeometry(0.068,14,11), y:-0.36,
+        sx:0.82, sy:1.18, sz:0.46 }];
+    if (!o.sederhana){
+      handParts.push({ geo:new THREE.CapsuleGeometry(0.045,0.055,4,10),
+        y:-0.445, sx:1.05, sz:0.5 });
+      handParts.push({ geo:new THREE.CapsuleGeometry(0.02,0.045,3,8),
+        x:-side*0.055, y:-0.39, z:0.025, rz:side*0.7 });
+    }
+    if (o.longSleeve){
+      var fore = tandai(gabungMesh([
+        { geo:new THREE.SphereGeometry(0.058,14,10) },
+        { geo:new THREE.CapsuleGeometry(0.054,0.2,5,14), y:-0.15 },
+        { geo:new THREE.CylinderGeometry(0.062,0.066,0.07,14), y:-0.27 }
+      ], o.batik ? shirtMat : matKain(shirt)),"baju");
+      fore.castShadow = true; elbow.add(fore);
+      var hand = tandai(gabungMesh(handParts, matKulit(skin)),"kulit");
+      elbow.add(hand);
+    } else {
+      var foreHand = tandai(gabungMesh([
+        { geo:new THREE.SphereGeometry(0.058,14,10) },
+        { geo:new THREE.CapsuleGeometry(0.054,0.2,5,14), y:-0.15 }
+      ].concat(handParts), matKulit(skin)),"kulit");
+      foreHand.castShadow = true; elbow.add(foreHand);
+      var hand = foreHand;
+    }
     sh.rotation.z = side*0.14;
-    return { sh:sh, elbow:elbow };
+    return { sh:sh, elbow:elbow, hand:hand };
   }
   function leg(side){
     var hip = new THREE.Group(); hip.position.set(side*0.13, 0.02, 0); hips.add(hip);
-    var thigh = tandai(cyl(0.095,0.075,0.46, pants, 12),"celana"); thigh.position.y=-0.22; hip.add(thigh);
-    var knee = new THREE.Group(); knee.position.y=-0.45; hip.add(knee);
-    var shin = tandai(cyl(0.07,0.055,0.42, o.skirt?skin:pants, 12), o.skirt?"kulit":"celana"); shin.position.y=-0.2; knee.add(shin);
-    var shoe = box(0.13,0.08,0.27, o.shoe||0x4a3520); shoe.position.set(0,-0.44,0.06); knee.add(shoe);
-    return { hip:hip, knee:knee };
+    var thigh = tandai(new THREE.Mesh(new THREE.CapsuleGeometry(0.092,0.3,5,14),
+      matKain(pants,true)),"celana");
+    thigh.position.y = -0.22; thigh.castShadow = true; hip.add(thigh);
+    var knee = new THREE.Group(); knee.position.y = -0.45; hip.add(knee);
+    var shin = tandai(gabungMesh([
+      { geo:new THREE.SphereGeometry(0.068,14,10) },
+      { geo:new THREE.CapsuleGeometry(0.06,0.28,5,14), y:-0.2 }
+    ], o.skirt ? matKulit(skin) : matKain(pants,true)),
+      o.skirt ? "kulit" : "celana");
+    shin.castShadow = true; knee.add(shin);
+    var shoe = new THREE.Group(); shoe.position.set(0,-0.455,0.045); knee.add(shoe);
+    var sol = new THREE.Mesh(new THREE.BoxGeometry(0.135,0.045,0.29),
+      matKain(0xf2ead8));
+    sol.position.set(0,-0.012,0.02); shoe.add(sol);
+    var atasSepatu = new THREE.Mesh(new THREE.SphereGeometry(0.105,16,11),
+      new THREE.MeshStandardMaterial({ color:o.shoe||0x4a3520, roughness:0.55,
+        bumpMap:kainTex, bumpScale:0.3, envMapIntensity:0.5 }));
+    atasSepatu.scale.set(0.68,0.52,1.42); atasSepatu.position.set(0,0.028,0.025);
+    atasSepatu.castShadow = true; shoe.add(atasSepatu);
+    return { hip:hip, knee:knee, shoe:shoe };
   }
   function hexAwal(v, cadangan){
     var n = (typeof v === "number") ? v : cadangan;
@@ -3215,6 +3514,7 @@ function makePerson(o){
   }
   var parts = { group:g, hips:hips, head:head, badan:badan, rok:rok,
                 grupRambut:grupRambut, grupTutup:grupTutup, peranMat:peranMat,
+                mata:mata, dada:torso, bahu:shoulders, fase:rnd()*6.28,
                 opsiAwal:{
                   baju:hexAwal(o.shirt,0x2f7fc4), celana:hexAwal(o.skirt||o.pants,0x3c4654),
                   kulit:hexAwal(o.skin,0xc98a5e), rambut:hexAwal(o.hair,0x2b2018),
@@ -3225,12 +3525,14 @@ function makePerson(o){
                 armL:arm(-1), armR:arm(1), legL:leg(-1), legR:leg(1) };
   if (o.cane){
     var cane = cyl(0.025,0.025,1.0,0x7a4f28,8);
-    cane.position.set(0.42,0.5,0.12); cane.rotation.z=0.1; g.add(cane);
-    var hook = new THREE.Mesh(new THREE.TorusGeometry(0.09,0.025,8,12,Math.PI), mat(0x7a4f28));
+    cane.position.set(0.42,0.5,0.12); cane.rotation.z = 0.1; g.add(cane);
+    var hook = new THREE.Mesh(new THREE.TorusGeometry(0.09,0.025,8,12,Math.PI),
+      mat(0x7a4f28));
     hook.position.set(0.37,1.0,0.12); g.add(hook);
   }
   if (o.scale) g.scale.setScalar(o.scale);
   if (o.stoop){ hips.rotation.x = o.stoop; head.rotation.x = -o.stoop*0.6; }
+  semuaOrang.push(parts);
   return parts;
 }
 function walkPose(p, t, speed, amp){
@@ -3984,6 +4286,7 @@ var walkers = [
   { o:{ cap:0x2f7fc4, shirt:0xf2b93c, pants:0x3c4654, skin:0xc98a5e, scale:0.78 }, path:"cross", z:24.6, sp:0.06, ph:0.8, run:true }
 ];
 walkers.forEach(function(w){
+  w.o.sederhana = true;
   var p = makePerson(w.o);
   scene.add(p.group);
   umbrellaFolks.push(p);
@@ -4014,7 +4317,7 @@ walkers.forEach(function(w){
     if (w.o.cane){ p.armR.sh.rotation.x = -0.25; p.armR.elbow.rotation.x = -0.2; }
   });
 });
-var greeter = makePerson({ peci:0x2b2b2b, shirt:0x2f7fc4, pants:0x3c4654, skin:0xb97a4e });
+var greeter = makePerson({ sederhana:true, peci:0x2b2b2b, shirt:0x2f7fc4, pants:0x3c4654, skin:0xb97a4e });
 greeter.group.position.set(9.2, 0, 13.5); greeter.group.rotation.y = 0.5;
 umbrellaFolks.push(greeter);
 scene.add(greeter.group);
@@ -4525,7 +4828,7 @@ ownedPlot({
   g.position.set(24,0,-19);
   scene.add(g);
   /* Penjaga KopDes menyambut di depan etalase */
-  var keeper = makePerson({ hijab:0x2b9a5b, shirt:0xf2b93c, longSleeve:true, skirt:0x14532f, skin:0xd29a6b });
+  var keeper = makePerson({ sederhana:true, hijab:0x2b9a5b, shirt:0xf2b93c, longSleeve:true, skirt:0x14532f, skin:0xd29a6b });
   keeper.group.position.set(20.2,0,-11.2);
   keeper.group.rotation.y=0.45;
   scene.add(keeper.group);
@@ -5683,6 +5986,625 @@ animated.push(function(t){
   cipratan.instanceMatrix.needsUpdate = true;
 });
 
+
+/* ============ Siang–senja–malam + visual hidup (2026-12-27) ============
+   Teknik dari 3 Reel yang dipelajari bro, diterapkan sejauh HP tetap
+   playable: Sky rayleigh scattering asli (matahari bergerak, langit
+   berubah warna), bintang + bulan, lampu desa & jendela emissive
+   menyala senja/malam dengan glow sprite + kolam cahaya + 3 point
+   light terbatas, UnrealBloomPass hanya saat gelap (siang mati,
+   hemat GPU), kabut pagi di waduk/sawah, pantulan kilau matahari/
+   bulan di waduk + tint air mengikuti langit + environment PMREM
+   dari langit (image-based lighting, diperbarui berkala), particle
+   system asap dapur + kunang-kunang malam + daun jatuh, kelapa
+   fractal berpelepah alpha masking, contact AO di bawah bangunan,
+   bump tekstur prosedural genteng/kayu/tanah/jalan, gunung membiru
+   senja (rayleigh), bayangan lembut PCFSoft mengikuti matahari/
+   bulan. Siklus penuh 9 menit (siang lebih panjang dari malam),
+   mulai dari jam lokal perangkat; tombol Malam/Siang melompat.
+   Cuaca lama (cerah–mendung–hujan–pelangi) tetap jalan di atasnya. */
+var waktuDesa = (function(){
+  var SIKLUS = 540; /* detik per putaran siang-malam penuh */
+  var jam = (function(){
+    var d = new Date();
+    return d.getHours() + d.getMinutes()/60;
+  })();
+  function faseDariJam(j){
+    j = ((j % 24) + 24) % 24;
+    if (j >= 6 && j < 18) return (j - 6) / 12 * 0.62;
+    var n = j >= 18 ? j - 18 : j + 6;
+    return 0.62 + n / 12 * 0.38;
+  }
+  function jamDariFase(f){
+    f = ((f % 1) + 1) % 1;
+    if (f < 0.62) return 6 + f / 0.62 * 12;
+    return (18 + (f - 0.62) / 0.38 * 12) % 24;
+  }
+  var fase = faseDariJam(jam);
+  var state = { jam:jam, gelap:0, senja:0, siang:1, pagi:0 };
+  var skyDusk = document.getElementById("sky-dusk");
+  var skyNight = document.getElementById("sky-night");
+  var vignette = document.getElementById("vignette");
+  /* Hook uji: kamera dekat ke karakter / titik desa */
+  window.kampungLihatKarakter = function(i){
+    var p = semuaOrang[i||0];
+    if (!p || !p.group) return null;
+    var v = new THREE.Vector3();
+    p.group.getWorldPosition(v);
+    var q = new THREE.Quaternion();
+    p.group.getWorldQuaternion(q);
+    var arah = new THREE.Vector3(0,0,1).applyQuaternion(q);
+    camera.position.set(v.x + arah.x*3.4 + arah.z*1.2, v.y + 1.75,
+                        v.z + arah.z*3.4 - arah.x*1.2);
+    controls.target.set(v.x, v.y + 1.05, v.z);
+    controls.update();
+    return [Math.round(v.x*10)/10, Math.round(v.z*10)/10];
+  };
+  window.kampungLihatTitik = function(x, z, jarak, tinggi){
+    camera.position.set(x + (jarak||26)*0.62, tinggi||15,
+                        z + (jarak||26)*0.78);
+    controls.target.set(x, 1.2, z);
+    controls.update();
+    return true;
+  };
+  var btnWaktu = document.getElementById("btn-waktu");
+  var btnWaktuLabel = document.getElementById("btn-waktu-label");
+
+  function jepit(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function halus(a,b,v){
+    var k = jepit((v-a)/(b-a), 0, 1); return k*k*(3-2*k);
+  }
+  function campurWarna(target, a, b, k){ target.copy(a).lerp(b, k); }
+
+  /* --- Langit fisik rayleigh + bintang + bulan --- */
+  var langit = null, langitEnv = null, envScene = null, pmrem = null, envRT = null;
+  if (THREE.Sky){
+    langit = new THREE.Sky();
+    langit.scale.setScalar(1150);
+    langit.frustumCulled = false;
+    scene.add(langit);
+    envScene = new THREE.Scene();
+    langitEnv = new THREE.Sky();
+    langitEnv.scale.setScalar(60);
+    envScene.add(langitEnv);
+    try { pmrem = new THREE.PMREMGenerator(renderer); } catch(e){ pmrem = null; }
+  }
+  function aturLangit(sky, sunDir){
+    if (!sky) return;
+    var u = sky.material.uniforms;
+    u.sunPosition.value.copy(sunDir);
+    u.turbidity.value = 1.7 + state.senja*4 + cuaca.awan*5;
+    u.rayleigh.value = 3.1 + state.senja*1.4;
+    u.mieCoefficient.value = 0.004 + state.senja*0.014;
+    u.mieDirectionalG.value = 0.82;
+  }
+  var bintangMat = null;
+  (function(){
+    var N = lowPower ? 420 : 950, pos = new Float32Array(N*3);
+    for (var i=0;i<N;i++){
+      var a = Math.random()*Math.PI*2, e = Math.asin(Math.random()*0.96+0.04);
+      var r = 1020;
+      pos[i*3] = Math.cos(a)*Math.cos(e)*r;
+      pos[i*3+1] = Math.sin(e)*r;
+      pos[i*3+2] = Math.sin(a)*Math.cos(e)*r;
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+    bintangMat = new THREE.PointsMaterial({ color:0xeaf2ff, size:1.7,
+      sizeAttenuation:false, transparent:true, opacity:0, fog:false,
+      depthWrite:false });
+    var bintang = new THREE.Points(geo, bintangMat);
+    bintang.frustumCulled = false;
+    scene.add(bintang);
+  })();
+  var glowTex = canvasTex(128,128,function(g,w,h){
+    var gr = g.createRadialGradient(64,64,2,64,64,64);
+    gr.addColorStop(0,"rgba(255,240,200,1)");
+    gr.addColorStop(0.35,"rgba(255,205,110,.55)");
+    gr.addColorStop(1,"rgba(255,190,90,0)");
+    g.fillStyle = gr; g.fillRect(0,0,w,h);
+  });
+  var bulanGrup = new THREE.Group();
+  var bulanMat = new THREE.MeshBasicMaterial({ color:0xf4f7ff, fog:false,
+    transparent:true, opacity:0 });
+  var bulan = new THREE.Mesh(new THREE.CircleGeometry(34,36), bulanMat);
+  bulanGrup.add(bulan);
+  var bulanGlowMat = new THREE.SpriteMaterial({ map:glowTex, color:0xbdd2ff,
+    transparent:true, opacity:0, fog:false, depthWrite:false,
+    blending:THREE.AdditiveBlending });
+  var bulanGlow = new THREE.Sprite(bulanGlowMat);
+  bulanGlow.scale.setScalar(230);
+  bulanGrup.add(bulanGlow);
+  scene.add(bulanGrup);
+
+  /* --- Kumpulkan material yang menyala malam: lampu taman + jendela --- */
+  scene.updateMatrixWorld(true);
+  var lampuMats = [], jendelaMats = [], airMats = [], gunungMats = [];
+  var titikLampu = [];
+  scene.traverse(function(o){
+    if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
+    var m = o.material;
+    if (m.emissive && m.emissive.getHex() === 0xffc95e){
+      if (lampuMats.indexOf(m) < 0) lampuMats.push(m);
+      var wp = new THREE.Vector3();
+      o.getWorldPosition(wp);
+      titikLampu.push(wp);
+    }
+    if (m.color && m.color.getHex() === 0x2d5a6e && m.roughness <= 0.35){
+      m.emissive = new THREE.Color(0xffb84d);
+      m.emissiveIntensity = 0;
+      if (jendelaMats.indexOf(m) < 0) jendelaMats.push(m);
+    }
+    if (m.map && m.roughness <= 0.2 && o.position.y < 1){
+      m.envMapIntensity = 1.25;
+      if (airMats.indexOf(m) < 0) airMats.push(m);
+    }
+    if (m.flatShading && o.geometry && o.geometry.parameters &&
+        o.geometry.parameters.radius > 18){
+      if (!m.userData.warnaAsli) m.userData.warnaAsli = m.color.clone();
+      if (gunungMats.indexOf(m) < 0) gunungMats.push(m);
+    }
+    /* Bump prosedural: genteng, kayu, tanah/jalan/plaza bertekstur */
+    if (m.color && !m.bumpMap){
+      var hex = m.color.getHex();
+      if (hex === 0xb84a2e || hex === 0x9c3a22){
+        m.bumpMap = sarungTex; m.bumpScale = 0.9;
+      } else if (hex === 0x8a5c30 || hex === 0x7a4f28 || hex === 0x5d3b1e){
+        m.bumpMap = rambutTex; m.bumpScale = 0.5;
+      } else if (m.map && m.roughness >= 0.95){
+        m.bumpMap = m.map; m.bumpScale = 0.45;
+      }
+    }
+  });
+  /* Glow + kolam cahaya tiap lampu taman, 3 point light saja */
+  var glowLampuMat = new THREE.SpriteMaterial({ map:glowTex, color:0xffc95e,
+    transparent:true, opacity:0, depthWrite:false,
+    blending:THREE.AdditiveBlending });
+  var kolamMat = new THREE.MeshBasicMaterial({ map:glowTex, color:0xffb84d,
+    transparent:true, opacity:0, depthWrite:false,
+    blending:THREE.AdditiveBlending });
+  titikLampu.forEach(function(wp){
+    var spr = new THREE.Sprite(glowLampuMat);
+    spr.position.copy(wp); spr.scale.setScalar(3.4);
+    scene.add(spr);
+    var kolam = new THREE.Mesh(new THREE.CircleGeometry(3.6,24), kolamMat);
+    kolam.rotation.x = -Math.PI/2;
+    kolam.position.set(wp.x, 0.22, wp.z);
+    scene.add(kolam);
+  });
+  var lampuTitik = [];
+  [[0,4.2,2],[24,4.5,-16],[-2,5,-20]].forEach(function(pt){
+    var pl = new THREE.PointLight(0xffb84d, 0, 42, 1.8);
+    pl.position.set(pt[0],pt[1],pt[2]);
+    scene.add(pl); lampuTitik.push(pl);
+  });
+
+  /* --- Contact AO: bayangan kontak lembut di bawah bangunan/pohon --- */
+  (function(){
+    var aoTex = canvasTex(128,128,function(g){
+      var gr = g.createRadialGradient(64,64,6,64,64,64);
+      gr.addColorStop(0,"rgba(20,35,18,.62)");
+      gr.addColorStop(0.65,"rgba(20,35,18,.28)");
+      gr.addColorStop(1,"rgba(20,35,18,0)");
+      g.fillStyle = gr; g.fillRect(0,0,128,128);
+    });
+    var titik = [[0,-24,15,9],[24,-17,13,10],[36,10,12,13],[-36,10,12,13],
+      [-26,43,13,13],[30,-167,12,9],[0,2,8,8],[-8,43,11,13],[21,-72,11,13],
+      [-36,-39,11,13],[65,76,11,13]];
+    titikLampu.forEach(function(wp){ titik.push([wp.x,wp.z,2.2,2.2]); });
+    var ao = new THREE.InstancedMesh(new THREE.CircleGeometry(1,26),
+      new THREE.MeshBasicMaterial({ map:aoTex, transparent:true,
+        depthWrite:false }), titik.length);
+    var dummy = new THREE.Object3D();
+    titik.forEach(function(t,i){
+      dummy.position.set(t[0],0.16,t[1]);
+      dummy.rotation.set(-Math.PI/2,0,0);
+      dummy.scale.set(t[2],t[3],1);
+      dummy.updateMatrix(); ao.setMatrixAt(i,dummy.matrix);
+    });
+    ao.renderOrder = 1;
+    scene.add(ao);
+  })();
+
+  /* --- Kilau pantulan matahari/bulan di waduk (planar glitter) --- */
+  var kilauTex = canvasTex(256,256,function(g,w,h){
+    g.clearRect(0,0,w,h);
+    for (var i=0;i<420;i++){
+      var x = Math.random()*w, y = Math.random()*h, l = 6+Math.random()*26;
+      g.strokeStyle = "rgba(255,255,255," + (0.25+Math.random()*0.6) + ")";
+      g.lineWidth = 1+Math.random()*2;
+      g.beginPath(); g.moveTo(x,y); g.lineTo(x+l,y+(Math.random()-.5)*3); g.stroke();
+    }
+  });
+  kilauTex.wrapS = kilauTex.wrapT = THREE.RepeatWrapping;
+  kilauTex.repeat.set(3,2);
+  var kilauMat = new THREE.MeshBasicMaterial({ map:kilauTex, color:0xffd9a0,
+    transparent:true, opacity:0, depthWrite:false,
+    blending:THREE.AdditiveBlending });
+  var kilau = new THREE.Mesh(new THREE.CircleGeometry(1,40), kilauMat);
+  kilau.rotation.x = -Math.PI/2;
+  kilau.scale.set(GEO.waduk.rx*0.92, GEO.waduk.rz*0.92, 1);
+  kilau.position.set(GEO.waduk.x, 0.2, GEO.waduk.z);
+  scene.add(kilau);
+
+  /* --- Kabut pagi melayang di atas waduk & sawah --- */
+  var kabutPagiMat = new THREE.MeshBasicMaterial({ color:0xffffff,
+    transparent:true, opacity:0, depthWrite:false });
+  var kabutPagi = [];
+  [[-40,-130,86,30],[30,-140,64,36],[-10,-110,70,22],[57,-60,26,90]].forEach(function(k,i){
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(k[2],k[3]), kabutPagiMat);
+    m.rotation.x = -Math.PI/2;
+    m.position.set(k[0], 2.2+i*0.7, k[1]);
+    m.renderOrder = 3;
+    scene.add(m); kabutPagi.push(m);
+  });
+
+  /* --- Kelapa fractal, pelepah alpha masking, bergoyang --- */
+  var mahkotaKelapa = [];
+  (function(){
+    var daunTex = canvasTex(256,128,function(g,w,h){
+      g.clearRect(0,0,w,h);
+      g.strokeStyle = "#2e7d3a"; g.lineWidth = 5;
+      g.beginPath(); g.moveTo(0,h/2); g.lineTo(w,h/2); g.stroke();
+      for (var x=8;x<w;x+=7){
+        var l = 52*(1-x/w*0.55);
+        g.strokeStyle = x%14 ? "#358a44" : "#2a7038";
+        g.lineWidth = 3.4;
+        g.beginPath(); g.moveTo(x,h/2); g.lineTo(x+16,h/2-l); g.stroke();
+        g.beginPath(); g.moveTo(x,h/2); g.lineTo(x+16,h/2+l); g.stroke();
+      }
+    });
+    var daunMat = new THREE.MeshStandardMaterial({ map:daunTex, alphaTest:0.42,
+      side:THREE.DoubleSide, roughness:0.95 });
+    var batangMat = new THREE.MeshStandardMaterial({ color:0x8a6a4a,
+      roughness:1, bumpMap:sarungTex, bumpScale:0.8 });
+    var buahMat = mat(0x6a8a3a,0.9);
+    var calon = [];
+    for (var i=0;i<240 && calon.length<18;i++){
+      var a = rnd()*6.28, x, z;
+      if (i < 140){
+        var k = 1.14 + rnd()*0.16;
+        x = GEO.waduk.x + Math.cos(a)*GEO.waduk.rx*k;
+        z = GEO.waduk.z + Math.sin(a)*GEO.waduk.rz*k;
+      } else if (i < 190){
+        x = 8 + rnd()*46; z = -162 + rnd()*58;
+      } else {
+        x = 50 + rnd()*14; z = -80 + rnd()*180;
+      }
+      if (!clearSpot(x,z,2.6)) continue;
+      var bentrok = false;
+      for (var j=0;j<calon.length;j++)
+        if (Math.hypot(x-calon[j][0],z-calon[j][1]) < 9) bentrok = true;
+      if (!bentrok) calon.push([x,z]);
+    }
+    calon.forEach(function(pt,idx){
+      var g = new THREE.Group();
+      var tinggi = 6.4 + rnd()*2.2, miring = (rnd()-.5)*0.22;
+      var kurva = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0,0,0),
+        new THREE.Vector3(miring*tinggi*0.3,tinggi*0.4,0),
+        new THREE.Vector3(miring*tinggi*0.75,tinggi*0.75,0),
+        new THREE.Vector3(miring*tinggi,tinggi,0)]);
+      var batang = new THREE.Mesh(
+        new THREE.TubeGeometry(kurva,10,0.17,8), batangMat);
+      batang.castShadow = true; g.add(batang);
+      var mahkota = new THREE.Group();
+      mahkota.position.set(miring*tinggi,tinggi,0);
+      var pelepah = [];
+      for (var f=0;f<9;f++){
+        var geo = new THREE.PlaneGeometry(3.1,1.05,6,1);
+        var posA = geo.attributes.position;
+        for (var v=0;v<posA.count;v++){
+          var px = posA.getX(v);
+          posA.setY(v, posA.getY(v) - Math.pow(Math.max(0,px+0.4),2)*0.16);
+        }
+        geo.translate(1.45,0,0);
+        var m4 = new THREE.Matrix4()
+          .makeRotationY(f/9*Math.PI*2 + rnd()*0.3)
+          .multiply(new THREE.Matrix4().makeRotationZ(0.32+rnd()*0.25));
+        geo.applyMatrix4(m4);
+        pelepah.push(geo);
+      }
+      var daun = new THREE.Mesh(
+        THREE.BufferGeometryUtils.mergeGeometries(pelepah), daunMat);
+      daun.castShadow = true; mahkota.add(daun);
+      for (var b=0;b<2;b++){
+        var buah = new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8), buahMat);
+        buah.position.set(Math.cos(b*1.7)*0.3,-0.28,Math.sin(b*1.7)*0.3);
+        mahkota.add(buah);
+      }
+      g.add(mahkota);
+      g.position.set(pt[0],0,pt[1]);
+      g.rotation.y = rnd()*6.28;
+      scene.add(g);
+      mahkotaKelapa.push({ m:mahkota, ph:idx*1.37 });
+    });
+  })();
+
+  /* --- Particle system: asap dapur, kunang-kunang, daun jatuh --- */
+  function buatPartikel(N, ukuran, warna, aditif){
+    var pos = new Float32Array(N*3);
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+    var material = new THREE.PointsMaterial({ color:warna, size:ukuran,
+      map:glowTex, transparent:true, opacity:0, depthWrite:false,
+      blending: aditif ? THREE.AdditiveBlending : THREE.NormalBlending });
+    var pts = new THREE.Points(geo, material);
+    pts.frustumCulled = false;
+    scene.add(pts);
+    return { pts:pts, pos:pos, mat:material, N:N };
+  }
+  var asap = buatPartikel(lowPower?36:66, 2.6, 0xd8dde2, false);
+  var asapSumber = [[24,7.6,-17],[36,6.4,10],[-3,8.6,-24]];
+  var asapData = [];
+  for (var ai=0;ai<asap.N;ai++)
+    asapData.push({ s:ai%3, u:Math.random(), ph:Math.random()*6.28 });
+  var kunang = buatPartikel(lowPower?70:150, 0.42, 0xffe98a, true);
+  var kunangData = [];
+  for (var ki=0;ki<kunang.N;ki++){
+    var ka = Math.random()*6.28, kr = 6+Math.random()*46;
+    kunangData.push({ x:Math.cos(ka)*kr, z:2+Math.sin(ka)*kr*0.9,
+      y:0.7+Math.random()*2.2, ph:Math.random()*6.28, sp:0.5+Math.random()*0.9 });
+  }
+  var daunJatuh = buatPartikel(lowPower?50:110, 0.34, 0xa8c95a, false);
+  var daunData = [];
+  for (var di=0;di<daunJatuh.N;di++)
+    daunData.push({ x:(Math.random()-.5)*56, z:2+(Math.random()-.5)*56,
+      y:Math.random()*9, ph:Math.random()*6.28, v:0.5+Math.random()*0.7 });
+
+  /* --- Bloom hanya saat gelap --- */
+  var composerDesa = null, bloomPass = null, pakaiComposer = false;
+  if (!lowPower && THREE.EffectComposer && THREE.UnrealBloomPass && THREE.OutputPass){
+    try {
+      composerDesa = new THREE.EffectComposer(renderer);
+      composerDesa.addPass(new THREE.RenderPass(scene,camera));
+      bloomPass = new THREE.UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth/2, window.innerHeight/2),
+        0, 0.55, 0.78);
+      composerDesa.addPass(bloomPass);
+      composerDesa.addPass(new THREE.OutputPass());
+    } catch(e){ composerDesa = null; }
+  }
+
+  var WARNA = {
+    fogSiang:new THREE.Color(0xa9d6ea), fogSenja:new THREE.Color(0xf0b285),
+    fogMalam:new THREE.Color(0x141f38), fogMendung:new THREE.Color(0x8fa3ae),
+    sunSiang:new THREE.Color(0xfff1d6), sunSenja:new THREE.Color(0xff9448),
+    bulan:new THREE.Color(0xa9c2e8),
+    hemiLangitSiang:new THREE.Color(0xcfe6ff), hemiLangitMalam:new THREE.Color(0x2a3d63),
+    hemiTanahSiang:new THREE.Color(0x6f9a52), hemiTanahMalam:new THREE.Color(0x1e2c22),
+    awanSiang:new THREE.Color(0xffffff), awanSenja:new THREE.Color(0xffc4a3),
+    awanMalam:new THREE.Color(0x3d4c6e), awanGelap:new THREE.Color(0x7e8b94),
+    gunungSenja:new THREE.Color(0x6a5a8c), gunungMalam:new THREE.Color(0x22304a),
+    airSiang:new THREE.Color(0xffffff), airSenja:new THREE.Color(0xffc9a0),
+    airMalam:new THREE.Color(0x5a7396)
+  };
+  var tmpWarna = new THREE.Color(), tmpWarna2 = new THREE.Color();
+  var sunDir = new THREE.Vector3(), moonDir = new THREE.Vector3();
+  var faseTerakhir = "", envTerakhir = -99, labelTerakhir = -99;
+
+  function lompatKe(jamBaru){
+    fase = faseDariJam(jamBaru);
+    envTerakhir = -99;
+  }
+  if (btnWaktu) btnWaktu.addEventListener("click", function(){
+    lompatKe(state.gelap > 0.5 ? 8.2 : 19.6);
+    kabari(state.gelap > 0.5 ? "Pagi menyapa Kampung Netijzen"
+                              : "Malam turun, lampu desa menyala");
+  });
+  window.kampungWaktu = function(j){
+    if (typeof j === "number") lompatKe(j);
+    return { jam:Math.round(state.jam*100)/100, gelap:state.gelap,
+             senja:state.senja, siang:state.siang,
+             bloom:pakaiComposer, lampu:lampuMats.length,
+             jendela:jendelaMats.length, kelapa:mahkotaKelapa.length };
+  };
+
+  animated.push(function(t, dt){
+    fase = (fase + dt/SIKLUS) % 1;
+    var j = jamDariFase(fase);
+    state.jam = j;
+    var arcSiang = Math.PI * (j - 6) / 12;
+    var elev = Math.sin(arcSiang);
+    var arcMalam = Math.PI * ((j >= 18 ? j - 18 : j + 6)) / 12;
+    var elevBulan = Math.sin(arcMalam);
+    var siang = halus(-0.12, 0.2, elev);
+    var gelap = 1 - halus(-0.24, 0.0, elev);
+    var senja = Math.exp(-Math.pow(elev/0.17,2)) * (j > 12 ? 1 : 0.75);
+    var pagi = Math.exp(-Math.pow((j-6.7)/1.1,2));
+    state.siang = siang; state.gelap = gelap;
+    state.senja = senja; state.pagi = pagi;
+    var aw = cuaca.awan, hj = cuaca.hujan, kilat = cuaca.kilat || 0;
+
+    sunDir.set(Math.cos(arcSiang), Math.max(elev,-0.25), 0.42).normalize();
+    moonDir.set(Math.cos(arcMalam), Math.max(elevBulan,0.08), -0.55).normalize();
+    aturLangit(langit, sunDir);
+    aturLangit(langitEnv, sunDir);
+    if (pmrem && t - envTerakhir > (lowPower ? 30 : 14)){
+      envTerakhir = t;
+      try {
+        var rt = pmrem.fromScene(envScene, 0.04);
+        if (envRT) envRT.dispose();
+        envRT = rt;
+        scene.environment = rt.texture;
+      } catch(e){ pmrem = null; }
+    }
+    if ("environmentIntensity" in scene)
+      scene.environmentIntensity = 0.07*siang + 0.04*gelap;
+
+    /* Matahari bergerak; malam ganti cahaya bulan, bayangan tetap hidup */
+    if (elev > -0.04){
+      sun.position.copy(sunDir).multiplyScalar(165);
+      campurWarna(sun.color, WARNA.sunSiang, WARNA.sunSenja, senja);
+      sun.intensity = (0.4 + 1.8*halus(-0.05,0.28,elev)) * (1-0.72*aw) + kilat*2.2;
+    } else {
+      sun.position.copy(moonDir).multiplyScalar(165);
+      sun.color.copy(WARNA.bulan);
+      sun.intensity = 0.52*halus(0,0.4,elevBulan)*(1-0.6*aw) + kilat*2.2;
+    }
+    campurWarna(hemi.color, WARNA.hemiLangitMalam, WARNA.hemiLangitSiang, siang);
+    campurWarna(hemi.groundColor, WARNA.hemiTanahMalam, WARNA.hemiTanahSiang, siang);
+    hemi.intensity = 0.4 + 0.5*siang - 0.2*aw*siang + kilat*0.7;
+    fill.intensity = 0.1 + 0.4*siang - 0.15*aw;
+    renderer.toneMappingExposure =
+      0.97 + 0.13*siang + 0.12*senja - 0.13*aw*siang + kilat*0.3 +
+      cuaca.pelangi*0.05*siang;
+    if (kontrol.dalam){
+      /* Di dalam bangunan lampu ruangan menyala: jangan ikut gelap */
+      hemi.intensity = Math.max(hemi.intensity, 0.8);
+      fill.intensity = Math.max(fill.intensity, 0.45);
+      renderer.toneMappingExposure =
+        Math.max(renderer.toneMappingExposure, 1.06);
+    }
+
+    /* Langit CSS jadi lapisan pendukung di belakang kubah Sky */
+    if (skyDusk) skyDusk.style.opacity = senja*(1-aw*0.7);
+    if (skyNight) skyNight.style.opacity = gelap;
+    if (skyFresh) skyFresh.style.opacity = cuaca.pelangi*siang;
+    if (skyGrey) skyGrey.style.opacity = aw*(1-hj)*siang;
+    if (skyRain) skyRain.style.opacity = hj*siang;
+    if (vignette) vignette.style.opacity = 0.14 + gelap*0.2;
+
+    campurWarna(tmpWarna, WARNA.fogMalam, WARNA.fogSiang, siang);
+    tmpWarna.lerp(WARNA.fogSenja, senja*0.75);
+    tmpWarna.lerp(WARNA.fogMendung, aw*siang*0.8);
+    scene.fog.color.copy(tmpWarna);
+    scene.fog.near = 215 - 105*aw - pagi*55 - gelap*45;
+    scene.fog.far = 720 - 300*aw - pagi*150 - gelap*170;
+
+    if (cloudMat){
+      campurWarna(tmpWarna, WARNA.awanMalam, WARNA.awanSiang, siang);
+      tmpWarna.lerp(WARNA.awanSenja, senja*0.8);
+      tmpWarna.lerp(WARNA.awanGelap, aw*siang);
+      cloudMat.color.copy(tmpWarna);
+      cloudMat.opacity = 0.94 - gelap*0.34;
+    }
+    awanHujanMat.color.copy(tmpWarna).multiplyScalar(0.72);
+
+    bintangMat.opacity = gelap*(1-aw)*(0.82+0.18*Math.sin(t*1.7));
+    bulanGrup.position.copy(moonDir).multiplyScalar(980);
+    bulanGrup.lookAt(camera.position);
+    bulanMat.opacity = gelap*(1-aw*0.85);
+    bulanGlowMat.opacity = gelap*(1-aw)*0.5;
+
+    /* Lampu & jendela menyala sejak senja */
+    var nyala = jepit(gelap + senja*0.85, 0, 1);
+    lampuMats.forEach(function(m){ m.emissiveIntensity = 0.35 + nyala*2.6; });
+    jendelaMats.forEach(function(m){
+      m.emissiveIntensity = nyala*1.9;
+      m.color.setHex(0x2d5a6e).lerp(tmpWarna2.setHex(0xffd9a0), nyala*0.55);
+    });
+    glowLampuMat.opacity = nyala*0.85;
+    kolamMat.opacity = nyala*0.34;
+    lampuTitik.forEach(function(pl){ pl.intensity = nyala*55; });
+
+    campurWarna(tmpWarna, WARNA.airMalam, WARNA.airSiang, siang);
+    tmpWarna.lerp(WARNA.airSenja, senja*0.8);
+    airMats.forEach(function(m){ m.color.copy(tmpWarna); });
+    kilauMat.opacity = (senja*0.5 + siang*0.16 + gelap*0.3) * (1-aw*0.8);
+    kilauMat.color.setHex(gelap > 0.6 ? 0xbdd2ff : 0xffd9a0);
+    kilauTex.offset.x = (t*0.014)%1;
+    kilauTex.offset.y = Math.sin(t*0.23)*0.02;
+
+    kabutPagiMat.opacity = pagi*(1-aw)*0.17 + gelap*0.04;
+    kabutPagi.forEach(function(m,i){
+      m.position.x += Math.sin(t*0.07+i*2.1)*dt*0.7;
+    });
+
+    gunungMats.forEach(function(m){
+      campurWarna(tmpWarna, WARNA.gunungMalam, m.userData.warnaAsli, siang);
+      tmpWarna.lerp(WARNA.gunungSenja, senja*0.55);
+      m.color.copy(tmpWarna);
+    });
+
+    mahkotaKelapa.forEach(function(k){
+      k.m.rotation.z = Math.sin(t*0.9+k.ph)*0.045;
+      k.m.rotation.x = Math.cos(t*0.7+k.ph)*0.035;
+    });
+
+    /* Partikel hidup */
+    asap.mat.opacity = 0.26 - gelap*0.1;
+    asapData.forEach(function(d,i){
+      d.u += dt*0.09;
+      if (d.u > 1) d.u = 0;
+      var s = asapSumber[d.s];
+      asap.pos[i*3]   = s[0] + Math.sin(d.ph+t*0.6)*0.4 + d.u*d.u*3.2;
+      asap.pos[i*3+1] = s[1] + d.u*5.2;
+      asap.pos[i*3+2] = s[2] + Math.cos(d.ph+t*0.5)*0.4;
+    });
+    asap.pts.geometry.attributes.position.needsUpdate = true;
+    kunang.mat.opacity = gelap*(1-hj)*(0.65+0.35*Math.sin(t*2.3));
+    kunangData.forEach(function(d,i){
+      kunang.pos[i*3]   = d.x + Math.sin(t*d.sp+d.ph)*2.4;
+      kunang.pos[i*3+1] = d.y + Math.sin(t*d.sp*1.7+d.ph*2)*0.55;
+      kunang.pos[i*3+2] = d.z + Math.cos(t*d.sp*0.8+d.ph)*2.4;
+    });
+    kunang.pts.geometry.attributes.position.needsUpdate = true;
+    daunJatuh.mat.opacity = siang*(1-hj)*0.85;
+    daunData.forEach(function(d,i){
+      d.y -= dt*d.v;
+      if (d.y < 0.15) d.y = 7+Math.random()*3;
+      daunJatuh.pos[i*3]   = d.x + Math.sin(t*1.3+d.ph)*1.1;
+      daunJatuh.pos[i*3+1] = d.y;
+      daunJatuh.pos[i*3+2] = d.z + Math.cos(t*1.1+d.ph)*1.1;
+    });
+    daunJatuh.pts.geometry.attributes.position.needsUpdate = true;
+
+    /* Karakter bernapas + berkedip */
+    semuaOrang.forEach(function(p){
+      var napas = Math.sin(t*1.9+p.fase);
+      if (p.dada) p.dada.scale.set(1+napas*0.012, 1, 1+napas*0.014);
+      if (p.bahu) p.bahu.position.y = 0.645 + napas*0.006;
+      var kedip = (t*0.24 + p.fase) % 1;
+      var skalaMata = kedip > 0.965 ? 0.12 : 1;
+      if (p.mata) p.mata.forEach(function(m){ m.scale.y = skalaMata; });
+    });
+
+    /* Bloom malam saja; governor HP tetap berkuasa menurunkan rasio */
+    pakaiComposer = !!composerDesa && nyala > 0.3 &&
+      (typeof rasioIdx === "undefined" || rasioIdx < 3);
+    if (bloomPass) bloomPass.strength = nyala*0.55;
+
+    /* Label jam desa + kabar peralihan */
+    if (btnWaktuLabel && t - labelTerakhir > 2){
+      labelTerakhir = t;
+      var jj = Math.floor(j), mm = Math.floor((j-jj)*60);
+      btnWaktuLabel.textContent =
+        (jj<10?"0":"") + jj + "." + (mm<10?"0":"") + mm;
+      var statusMenu = document.getElementById("menu-waktu-status");
+      if (statusMenu) statusMenu.textContent = btnWaktuLabel.textContent;
+      var itemMenu = document.getElementById("menu-waktu");
+      if (itemMenu) itemMenu.setAttribute("aria-pressed",
+        String(gelap > 0.5));
+      if (btnWaktu){
+        btnWaktu.setAttribute("aria-pressed", String(gelap > 0.5));
+        btnWaktu.title = gelap > 0.5
+          ? "Jam desa " + btnWaktuLabel.textContent + " — lompat ke pagi"
+          : "Jam desa " + btnWaktuLabel.textContent + " — lompat ke malam";
+      }
+    }
+    var faseNama = gelap > 0.65 ? "malam" : senja > 0.55 && j > 12 ? "senja"
+      : pagi > 0.55 ? "pagi" : siang > 0.7 ? "siang" : faseTerakhir;
+    if (faseNama !== faseTerakhir){
+      if (faseTerakhir && faseNama === "senja")
+        kabari("Senja turun — lampu desa mulai menyala");
+      else if (faseTerakhir && faseNama === "malam")
+        kabari("Malam di Kampung Netijzen — kunang-kunang beterbangan");
+      else if (faseTerakhir && faseNama === "pagi")
+        kabari("Pagi menyapa desa, kabut di atas waduk");
+      faseTerakhir = faseNama;
+    }
+  });
+  window.__kampungRenderDesa = function(){
+    if (pakaiComposer && composerDesa) composerDesa.render();
+    else renderer.render(scene,camera);
+  };
+  window.__kampungResizeComposer = function(w,h){
+    if (composerDesa) composerDesa.setSize(w,h);
+  };
+  return state;
+})();
+
 /* ============ Gerakkan Karakterku ============
    Warga login pakai nama user + kode rahasia (dikirim Pak Kades lewat
    DM), lalu menggerakkan karakternya sendiri: joystick sentuh di HP,
@@ -5849,54 +6771,49 @@ function bangunRambut(p, kar){
     return m.userData && m.userData.kumis; });
   var c = parseInt(kar.rambut.slice(1), 16);
   function tambah(m){
-    p.peranMat.rambut.push(m.material); p.grupRambut.add(m); return m;
+    if (p.peranMat.rambut.indexOf(m.material) < 0)
+      p.peranMat.rambut.push(m.material);
+    return m;
   }
   if (kar.gaya === "botak") return;
   if (kar.gaya === "panjang"){
-    var lh = tambah(ball(0.23,c,0.9)); lh.scale.set(1,1.05,1); lh.position.set(0,0.19,-0.045);
-    var back = tambah(box(0.36,0.72,0.14,c,0.9)); back.position.set(0,-0.18,-0.17);
-    var fringe = tambah(ball(0.2,c,0.9)); fringe.scale.set(1,0.55,1); fringe.position.set(0,0.3,0.03);
+    buatRambutPanjang(p.grupRambut, c, tambah);
   } else {
-    var hair = tambah(ball(0.225,c,0.9)); hair.scale.set(0.98,0.92,1); hair.position.set(0,0.22,-0.03);
+    buatRambutPendek(p.grupRambut, c, tambah);
     if (kar.gaya === "sanggul"){
-      var bun = tambah(ball(0.1,c,0.9)); bun.position.set(0,0.34,-0.18);
+      var bun = tambah(new THREE.Mesh(new THREE.SphereGeometry(0.105,16,12),
+        matRambut(c)));
+      bun.position.set(0,0.36,-0.17); p.grupRambut.add(bun);
+      var ikat = tambah(new THREE.Mesh(new THREE.TorusGeometry(0.07,0.02,8,16),
+        matKain(0xe2574c)));
+      ikat.position.set(0,0.315,-0.15); ikat.rotation.x = 0.7; p.grupRambut.add(ikat);
     }
   }
 }
 function bangunTutup(p, kar){
   kosongkanGrup(p.grupTutup);
   p.peranMat.tutup = [];
+  /* Mata hijab lama ikut terbuang bersama grupnya; sisakan mata dasar */
+  if (p.mata) p.mata = p.mata.filter(function(m){ return !!m.parent; });
   var c = parseInt(kar.tutupWarna.slice(1), 16);
   var kulit = parseInt(kar.kulit.slice(1), 16);
   function tambah(m){
-    p.peranMat.tutup.push(m.material); p.grupTutup.add(m); return m;
+    if (p.peranMat.tutup.indexOf(m.material) < 0)
+      p.peranMat.tutup.push(m.material);
+    return m;
   }
   if (kar.tutup === "hijab"){
-    var hj = tambah(ball(0.245,c,0.95)); hj.scale.set(1,1.12,1.02); hj.position.set(0,0.16,-0.035);
-    var drape = tambah(new THREE.Mesh(
-      new THREE.CylinderGeometry(0.2,0.34,0.55,16), mat(c,0.95)));
-    drape.position.set(0,-0.22,-0.02); drape.castShadow = true;
-    var face = ball(0.195,kulit,0.65);
-    face.scale.set(0.9,1.02,0.9); face.position.set(0,0.13,0.045);
-    face.material.userData.wajahHijab = true;
-    p.peranMat.kulit.push(face.material); p.grupTutup.add(face);
-    [-0.07,0.07].forEach(function(x){
-      var eye = ball(0.025,0x241a12,0.4); eye.position.set(x,0.17,0.21);
-      p.grupTutup.add(eye);
+    var wajah = buatHijab(p.grupTutup, c, kulit, tambah, p.mata);
+    p.peranMat.kulit.push(wajah.material);
+    p.grupTutup.traverse(function(m){
+      if (m.isMesh && m.material && m.material.bumpMap === kulitTex &&
+          p.peranMat.kulit.indexOf(m.material) < 0)
+        p.peranMat.kulit.push(m.material);
     });
-    var mulut = new THREE.Mesh(
-      new THREE.TorusGeometry(0.05,0.013,8,14,Math.PI), mat(0x7c4030,0.7));
-    mulut.position.set(0,0.05,0.21); mulut.rotation.z = Math.PI;
-    p.grupTutup.add(mulut);
   } else if (kar.tutup === "peci"){
-    var peci = tambah(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.215,0.2,18),
-      new THREE.MeshStandardMaterial({ color:c, roughness:0.45 })));
-    peci.position.set(0,0.4,-0.01); peci.rotation.x = -0.06; peci.castShadow = true;
-    var band = tambah(cyl(0.22,0.22,0.045,c,18)); band.position.set(0,0.315,0);
+    buatPeci(p.grupTutup, c, tambah);
   } else if (kar.tutup === "topi"){
-    var capTop = tambah(ball(0.225,c,0.9)); capTop.scale.set(1,0.62,1); capTop.position.y = 0.3;
-    var brim = tambah(cyl(0.2,0.2,0.03,c,16));
-    brim.scale.set(0.9,1,1.15); brim.position.set(0,0.27,0.18);
+    buatTopi(p.grupTutup, c, tambah);
   }
 }
 function terapkanKarakter(key, data){
@@ -9772,6 +10689,9 @@ document.querySelectorAll("[data-focus]").forEach(function(b){
     } else if (tujuan === "hujan"){
       document.getElementById("btn-hujan").click();
       sinkronToggle();
+    } else if (tujuan === "waktu"){
+      document.getElementById("btn-waktu").click();
+      tutupMenu();
     }
   });
   /* Kamera terbang ke warga/petak/bangunan: drawer nutup biar
@@ -9790,6 +10710,7 @@ function resize(){
   var w=container.clientWidth, h=container.clientHeight;
   if (!w||!h) return;
   renderer.setSize(w,h);
+  if (window.__kampungResizeComposer) window.__kampungResizeComposer(w,h);
   camera.aspect=w/h;
   camera.fov = kontrol.modeKamera === "orangPertama"
     ? (camera.aspect<0.75 ? 68 : 60)
@@ -9912,7 +10833,8 @@ function frame(now){
      pass shadow-nya separuh beban, bayangan tetap kelihatan hidup. */
   if (!renderer.shadowMap.autoUpdate && frameCount % 2 === 0)
     renderer.shadowMap.needsUpdate = true;
-  renderer.render(scene,camera);
+  if (window.__kampungRenderDesa) window.__kampungRenderDesa();
+  else renderer.render(scene,camera);
   frameCount++;
 }
 
