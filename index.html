@@ -3212,107 +3212,110 @@ function gabungMesh(parts, material){
   return mesh;
 }
 function buatWajah(head, skin, z, mataList, sederhana){
-  [-0.072,0.072].forEach(function(x){
-    var mata = new THREE.Group(); mata.position.set(x,0.175,z);
-    var putih = new THREE.Mesh(geoMataPutih, matMataPutih);
-    putih.scale.set(1,1.18,0.55); mata.add(putih);
-    var iris = new THREE.Mesh(geoIris, matIris);
-    iris.position.z = 0.016; iris.scale.set(1,1.15,0.6); mata.add(iris);
+  /* Kartun lucu tapi rapi (referensi bro 2026-12-27): mata besar
+     oval cokelat gelap + kilau, alis lengkung tipis, hidung mungil,
+     senyum kecil bersih, pipi merona samar. */
+  [-0.07,0.07].forEach(function(x){
+    var mata = new THREE.Group(); mata.position.set(x,0.16,z);
+    var bola = new THREE.Mesh(new THREE.SphereGeometry(0.034,16,12), matIris);
+    bola.scale.set(0.92,1.28,0.5); mata.add(bola);
     if (!sederhana){
-      var kilau = new THREE.Mesh(geoKilau, matKilau);
-      kilau.position.set(0.007,0.009,0.026); mata.add(kilau);
+      var kilau = new THREE.Mesh(new THREE.SphereGeometry(0.011,10,8), matKilau);
+      kilau.position.set(0.011,0.016,0.015); mata.add(kilau);
+      var kilau2 = new THREE.Mesh(new THREE.SphereGeometry(0.0055,8,6), matKilau);
+      kilau2.position.set(-0.009,-0.014,0.016); mata.add(kilau2);
     }
     head.add(mata); if (mataList) mataList.push(mata);
-    var alis = new THREE.Mesh(new THREE.CapsuleGeometry(0.011,0.055,3,8),
+    var alis = new THREE.Mesh(new THREE.TorusGeometry(0.042,0.0085,8,14,Math.PI*0.72),
       matRambut(0x2b2018));
-    alis.position.set(x,0.235,z+0.004);
-    alis.rotation.z = Math.PI/2 + (x<0?0.14:-0.14); alis.rotation.y = x<0?-0.25:0.25;
+    alis.position.set(x,0.225,z+0.002);
+    alis.rotation.z = Math.PI*0.14; alis.rotation.y = x<0?-0.22:0.22;
     head.add(alis);
   });
-  var batang = new THREE.Mesh(new THREE.CapsuleGeometry(0.016,0.055,3,8), matKulit(skin));
-  batang.position.set(0,0.135,z+0.012); batang.rotation.x = 0.22; head.add(batang);
-  var ujung = new THREE.Mesh(new THREE.SphereGeometry(0.027,12,9), matKulit(skin));
-  ujung.scale.set(1.15,0.8,0.9); ujung.position.set(0,0.095,z+0.026); head.add(ujung);
-  var senyum = new THREE.Mesh(new THREE.TorusGeometry(0.052,0.013,8,16,Math.PI), matBibir);
-  senyum.position.set(0,0.055,z+0.012); senyum.rotation.z = Math.PI;
-  senyum.rotation.x = -0.12; head.add(senyum);
-  var bibirBawah = new THREE.Mesh(new THREE.SphereGeometry(0.03,12,8), matBibir);
-  bibirBawah.scale.set(1.25,0.42,0.5); bibirBawah.position.set(0,0.012,z+0.008);
-  head.add(bibirBawah);
-  if (!sederhana) [-0.125,0.125].forEach(function(x){
-    var pipi = new THREE.Mesh(new THREE.SphereGeometry(0.042,12,9),
-      new THREE.MeshStandardMaterial({ color:0xe89a7a, roughness:0.9,
-        transparent:true, opacity:0.55 }));
-    pipi.scale.set(1,0.68,0.38); pipi.position.set(x,0.075,z-0.028); head.add(pipi);
+  var hidung = new THREE.Mesh(new THREE.SphereGeometry(0.017,12,9), matKulit(skin));
+  hidung.scale.set(1,0.82,0.8); hidung.position.set(0,0.098,z+0.014); head.add(hidung);
+  var senyum = new THREE.Mesh(new THREE.TorusGeometry(0.04,0.0095,8,16,Math.PI), matBibir);
+  senyum.position.set(0,0.062,z+0.01); senyum.rotation.z = Math.PI;
+  senyum.rotation.x = -0.1; head.add(senyum);
+  if (!sederhana) [-0.118,0.118].forEach(function(x){
+    var pipi = new THREE.Mesh(new THREE.SphereGeometry(0.036,12,9),
+      new THREE.MeshStandardMaterial({ color:0xf0a184, roughness:0.95,
+        transparent:true, opacity:0.5 }));
+    pipi.scale.set(1,0.62,0.32); pipi.position.set(x,0.08,z-0.03); head.add(pipi);
   });
   return mataList;
 }
 function buatRambutPendek(grup, c, tambah){
   var parts = [
-    { geo:new THREE.SphereGeometry(0.222,20,15), y:0.235, z:-0.038,
-      sx:0.97, sy:0.94, sz:1 }];
-  [-0.11,0,0.11].forEach(function(x,i){
-    parts.push({ geo:new THREE.SphereGeometry(0.085,14,10),
-      x:x, y:0.315-(i===1?0.018:0), z:0.135, rx:0.5,
-      sx:1.15, sy:0.62, sz:0.8 });
+    { geo:new THREE.SphereGeometry(0.212,20,15), y:0.205, z:-0.042,
+      sx:0.96, sy:0.95, sz:1 }];
+  [-0.105,-0.035,0.035,0.105].forEach(function(x,i){
+    parts.push({ geo:new THREE.SphereGeometry(0.062,14,10),
+      x:x, y:0.285-(i%2?0.012:0), z:0.125, rx:0.55,
+      sx:1.05, sy:0.6, sz:0.75 });
   });
-  [-0.185,0.185].forEach(function(x){
-    parts.push({ geo:new THREE.CapsuleGeometry(0.032,0.09,3,8),
-      x:x, y:0.13, z:0.045 });
+  [-0.178,0.178].forEach(function(x){
+    parts.push({ geo:new THREE.CapsuleGeometry(0.028,0.07,3,8),
+      x:x, y:0.145, z:0.03 });
   });
   var rambut = tambah(gabungMesh(parts, matRambut(c)));
   rambut.castShadow = true; grup.add(rambut);
 }
 function buatRambutPanjang(grup, c, tambah){
   var parts = [
-    { geo:new THREE.SphereGeometry(0.228,20,15), y:0.21, z:-0.045,
-      sx:0.99, sy:1.02, sz:1 },
-    { geo:new THREE.CapsuleGeometry(0.185,0.5,6,14), y:-0.22, z:-0.155,
-      sx:1.05, sz:0.52 },
-    { geo:new THREE.SphereGeometry(0.19,16,11), y:0.325, z:0.09, rx:0.45,
-      sy:0.5, sz:0.85 }];
-  [-0.16,0.16].forEach(function(x){
-    parts.push({ geo:new THREE.CapsuleGeometry(0.055,0.34,4,10),
-      x:x, y:-0.08, z:0.055, rz:x<0?0.1:-0.1 });
+    { geo:new THREE.SphereGeometry(0.216,20,15), y:0.195, z:-0.045,
+      sx:0.97, sy:0.98, sz:1 },
+    { geo:new THREE.CapsuleGeometry(0.15,0.42,6,14), y:-0.2, z:-0.145,
+      sx:1.02, sz:0.5 },
+    { geo:new THREE.SphereGeometry(0.175,16,11), y:0.3, z:0.085, rx:0.45,
+      sy:0.48, sz:0.82 }];
+  [-0.155,0.155].forEach(function(x){
+    parts.push({ geo:new THREE.CapsuleGeometry(0.045,0.3,4,10),
+      x:x, y:-0.06, z:0.05, rz:x<0?0.08:-0.08 });
   });
   var rambut = tambah(gabungMesh(parts, matRambut(c)));
   rambut.castShadow = true; grup.add(rambut);
 }
 function buatHijab(grup, c, kulit, tambah, mataList){
+  /* Hijab rapi mengikuti kepala (referensi sage): cangkang pas di
+     kepala, drape berhenti di dada dengan radius lebih kecil dari
+     bahu/lengan, jadi badan dan lengan tetap terlihat. Lathe dari
+     bawah ke atas + DoubleSide supaya sisi depan tidak hilang. */
   var drapePts = [];
-  [[0.205,0.02],[0.24,-0.16],[0.30,-0.34],[0.37,-0.52],[0.40,-0.62]].forEach(function(pt){
+  [[0.275,-0.36],[0.262,-0.22],[0.232,-0.06],[0.208,0.05]].forEach(function(pt){
     drapePts.push(new THREE.Vector2(pt[0],pt[1])); });
+  var matHijab = matKain(c); matHijab.side = THREE.DoubleSide;
   var hj = tambah(gabungMesh([
-    { geo:new THREE.SphereGeometry(0.242,22,16), y:0.165, z:-0.04,
-      sy:1.1, sz:1.02 },
-    { geo:new THREE.LatheGeometry(drapePts,22), y:0.02, z:-0.02, sz:0.88 }
-  ], matKain(c)));
+    { geo:new THREE.SphereGeometry(0.222,22,16), y:0.16, z:-0.038,
+      sx:0.97, sy:1.04, sz:1 },
+    { geo:new THREE.LatheGeometry(drapePts,22), y:0.0, z:-0.018, sz:0.9 }
+  ], matHijab));
   hj.castShadow = true; grup.add(hj);
-  var wajah = new THREE.Mesh(new THREE.SphereGeometry(0.192,22,16), matKulit(kulit));
-  wajah.scale.set(0.88,1.04,0.92); wajah.position.set(0,0.125,0.05);
+  var wajah = new THREE.Mesh(new THREE.SphereGeometry(0.178,22,16), matKulit(kulit));
+  wajah.scale.set(0.87,1.0,0.9); wajah.position.set(0,0.118,0.048);
   wajah.material.userData.wajahHijab = true; grup.add(wajah);
-  buatWajah(grup, kulit, 0.205, mataList);
+  buatWajah(grup, kulit, 0.192, mataList);
   return wajah;
 }
 function buatPeci(grup, c, tambah){
   var peci = tambah(gabungMesh([
-    { geo:new THREE.CylinderGeometry(0.195,0.212,0.21,22),
-      y:0.405, z:-0.01, rx:-0.06 },
-    { geo:new THREE.SphereGeometry(0.195,22,10), y:0.505, z:-0.022,
-      rx:-0.06, sy:0.28 },
-    { geo:new THREE.CylinderGeometry(0.216,0.216,0.045,22),
-      y:0.315, z:-0.004 }
-  ], new THREE.MeshStandardMaterial({ color:c, roughness:0.62,
-      bumpMap:kainTex, bumpScale:0.4, envMapIntensity:0.4 })));
+    { geo:new THREE.CylinderGeometry(0.168,0.182,0.15,22),
+      y:0.35, z:-0.012, rx:-0.05 },
+    { geo:new THREE.SphereGeometry(0.168,22,10), y:0.425, z:-0.02,
+      rx:-0.05, sy:0.3 },
+    { geo:new THREE.CylinderGeometry(0.186,0.186,0.04,22),
+      y:0.285, z:-0.006 }
+  ], new THREE.MeshStandardMaterial({ color:c, roughness:0.6,
+      bumpMap:kainTex, bumpScale:0.35, envMapIntensity:0.45 })));
   peci.castShadow = true; grup.add(peci);
 }
 function buatTopi(grup, c, tambah){
   var topi = tambah(gabungMesh([
-    { geo:new THREE.SphereGeometry(0.225,20,13), y:0.305, z:-0.01,
-      sx:0.98, sy:0.66, sz:1.02 },
-    { geo:new THREE.SphereGeometry(0.19,18,10), y:0.272, z:0.21, rx:0.1,
-      sx:0.92, sy:0.16, sz:1.25 },
-    { geo:new THREE.SphereGeometry(0.032,10,8), y:0.45, z:-0.01 }
+    { geo:new THREE.SphereGeometry(0.208,20,13), y:0.285, z:-0.012,
+      sx:0.97, sy:0.64, sz:1.0 },
+    { geo:new THREE.SphereGeometry(0.175,18,10), y:0.255, z:0.195, rx:0.1,
+      sx:0.9, sy:0.15, sz:1.2 },
+    { geo:new THREE.SphereGeometry(0.028,10,8), y:0.42, z:-0.012 }
   ], matKain(c)));
   topi.castShadow = true; grup.add(topi);
 }
@@ -3339,21 +3342,21 @@ function makePerson(o){
   /* Dada berlekuk: pinggang ramping, dada bidang, bahu menurun —
      profil lathe diskala elips, bukan silinder kotak. */
   var torsoPts = [];
-  [[0.235,0.0],[0.255,0.1],[0.222,0.3],[0.238,0.5],[0.215,0.62],[0.13,0.7],[0.07,0.72]]
+  [[0.228,0.0],[0.245,0.12],[0.215,0.32],[0.232,0.52],[0.208,0.63],[0.128,0.7],[0.07,0.72]]
     .forEach(function(pt){ torsoPts.push(new THREE.Vector2(pt[0],pt[1])); });
   var torso = gabungMesh([
     { geo:new THREE.LatheGeometry(torsoPts,22), sx:1.08, sz:0.8 },
-    { geo:new THREE.TorusGeometry(0.105,0.032,10,22), y:0.705, z:0.01,
+    { geo:new THREE.TorusGeometry(0.095,0.027,10,22), y:0.705, z:0.01,
       rx:Math.PI/2 - 0.18 },
-    { geo:new THREE.BoxGeometry(0.07,0.5,0.03), y:0.42, z:0.185, rx:-0.06 }
+    { geo:new THREE.BoxGeometry(0.052,0.48,0.026), y:0.42, z:0.178, rx:-0.06 }
   ], shirtMat);
   torso.castShadow = true; hips.add(torso);
   var shoulders = new THREE.Mesh(new THREE.SphereGeometry(0.235,20,13), shirtMat);
-  shoulders.scale.set(1.28,0.58,0.86); shoulders.position.y = 0.645;
+  shoulders.scale.set(1.22,0.54,0.84); shoulders.position.y = 0.64;
   shoulders.castShadow = true; hips.add(shoulders);
   if (!o.sederhana){
     var kancing = gabungMesh([0.58,0.44,0.3].map(function(y){
-      return { geo:new THREE.SphereGeometry(0.02,10,8), y:y, z:0.205 };
+      return { geo:new THREE.SphereGeometry(0.017,10,8), y:y, z:0.196 };
     }), new THREE.MeshStandardMaterial({ color:0xf6ead2, roughness:0.4 }));
     hips.add(kancing);
   }
@@ -3363,17 +3366,22 @@ function makePerson(o){
   var badan = [torso, shoulders], rok = null;
   if (o.skirt){
     var rokPts = [];
-    /* Titik lathe relatif origin rok di y=-0,42 (pose duduk
-       mengoverride position.y rok), kelim bawah nyaris menyentuh tanah */
-    [[0.255,0.44],[0.285,0.12],[0.33,-0.2],[0.375,-0.48]].forEach(function(pt){
+    /* Lathe dari bawah ke atas + DoubleSide: sisi depan rok tidak
+       hilang (dulu rok terlihat seperti jubah di belakang kaki).
+       A-line wajar mengelilingi kaki, kelim di atas sepatu. */
+    [[0.34,-0.42],[0.322,-0.18],[0.288,0.12],[0.258,0.44]].forEach(function(pt){
       rokPts.push(new THREE.Vector2(pt[0],pt[1])); });
-    rok = new THREE.Mesh(new THREE.LatheGeometry(rokPts,24), matKain(o.skirt,true));
+    var matRok = matKain(o.skirt,true); matRok.side = THREE.DoubleSide;
+    rok = new THREE.Mesh(new THREE.LatheGeometry(rokPts,24), matRok);
     rok.scale.set(1,1,0.9); rok.position.y = -0.42; rok.castShadow = true;
     hips.add(rok); badan.push(rok); tandai(rok,"celana");
-    var kelim = new THREE.Mesh(new THREE.TorusGeometry(0.37,0.022,8,28), rok.material);
-    kelim.rotation.x = Math.PI/2; kelim.position.y = -0.46;
+    var kelim = new THREE.Mesh(new THREE.TorusGeometry(0.335,0.02,8,28), rok.material);
+    kelim.rotation.x = Math.PI/2; kelim.position.y = -0.415;
     rok.add(kelim); badan.push(kelim);
     rok.userData.kelim = kelim;
+    var banRok = new THREE.Mesh(new THREE.TorusGeometry(0.255,0.028,8,24), rok.material);
+    banRok.rotation.x = Math.PI/2; banRok.position.y = 0.43; banRok.scale.set(1,0.9,1);
+    rok.add(banRok); badan.push(banRok);
   }
   if (o.belt){
     var belt = new THREE.Mesh(new THREE.CylinderGeometry(0.262,0.272,0.1,22),
@@ -3386,27 +3394,27 @@ function makePerson(o){
 
   var head = new THREE.Group(); head.position.y = 0.78; hips.add(head);
   var skull = tandai(gabungMesh([
-    { geo:new THREE.SphereGeometry(0.205,24,18), y:0.15,
-      sx:0.92, sy:1.08, sz:0.97 },
-    { geo:new THREE.SphereGeometry(0.15,18,13), y:0.015, z:0.035,
-      sx:0.88, sy:0.82, sz:0.9 },
-    { geo:new THREE.SphereGeometry(0.045,12,9), x:-0.19, y:0.14,
+    { geo:new THREE.SphereGeometry(0.2,24,18), y:0.145,
+      sx:0.94, sy:1.04, sz:0.97 },
+    { geo:new THREE.SphereGeometry(0.14,18,13), y:0.012, z:0.032,
+      sx:0.88, sy:0.8, sz:0.9 },
+    { geo:new THREE.SphereGeometry(0.04,12,9), x:-0.185, y:0.135,
       sx:0.45, sz:0.72 },
-    { geo:new THREE.SphereGeometry(0.045,12,9), x:0.19, y:0.14,
+    { geo:new THREE.SphereGeometry(0.04,12,9), x:0.185, y:0.135,
       sx:0.45, sz:0.72 }
   ], matKulit(skin)),"kulit");
   skull.castShadow = true; head.add(skull);
-  buatWajah(head, skin, 0.185, mata, o.sederhana);
+  buatWajah(head, skin, 0.182, mata, o.sederhana);
   head.traverse(function(m){
     if (m.isMesh && m.material && m.material.bumpMap === kulitTex)
       tandaiMat(m.material,"kulit");
   });
   if (o.mustache){
-    var mu = tandai(new THREE.Mesh(new THREE.CapsuleGeometry(0.028,0.13,4,10),
+    var mu = tandai(new THREE.Mesh(new THREE.CapsuleGeometry(0.022,0.1,4,10),
       matRambut(o.hair||0x2b2018)),"rambut");
     mu.material.userData.kumis = true;
     mu.rotation.z = Math.PI/2; mu.scale.set(1,1,0.55);
-    mu.position.set(0,0.082,0.2); head.add(mu);
+    mu.position.set(0,0.078,0.192); head.add(mu);
   }
 
   var hairC = o.hair||0x2b2018;
@@ -3430,27 +3438,27 @@ function makePerson(o){
   if (o.cap) buatTopi(grupTutup, o.cap, tambahTutup);
   if (o.hat){
     var caping = tambahTutup(new THREE.Mesh(
-      new THREE.ConeGeometry(0.46,0.24,24,1,true),
+      new THREE.ConeGeometry(0.42,0.2,24,1,true),
       new THREE.MeshStandardMaterial({ color:0xd9b77e, roughness:0.95,
         bumpMap:sarungTex, bumpScale:0.6, side:THREE.DoubleSide })));
-    caping.position.y = 0.38; caping.castShadow = true; grupTutup.add(caping);
+    caping.position.y = 0.355; caping.castShadow = true; grupTutup.add(caping);
     var tali = tambahTutup(new THREE.Mesh(
-      new THREE.TorusGeometry(0.2,0.014,8,22), matKain(0x8a6a42)));
-    tali.rotation.x = Math.PI/2; tali.position.y = 0.27; grupTutup.add(tali);
+      new THREE.TorusGeometry(0.185,0.013,8,22), matKain(0x8a6a42)));
+    tali.rotation.x = Math.PI/2; tali.position.y = 0.26; grupTutup.add(tali);
   }
   if (o.bun){
-    var bun = tambahRambut(new THREE.Mesh(new THREE.SphereGeometry(0.105,16,12),
+    var bun = tambahRambut(new THREE.Mesh(new THREE.SphereGeometry(0.088,16,12),
       matRambut(hairC)));
-    bun.position.set(0,0.36,-0.17); grupRambut.add(bun);
-    var ikat = tambahRambut(new THREE.Mesh(new THREE.TorusGeometry(0.07,0.02,8,16),
+    bun.position.set(0,0.335,-0.155); grupRambut.add(bun);
+    var ikat = tambahRambut(new THREE.Mesh(new THREE.TorusGeometry(0.06,0.018,8,16),
       matKain(0xe2574c)));
-    ikat.position.set(0,0.315,-0.15); ikat.rotation.x = 0.7; grupRambut.add(ikat);
+    ikat.position.set(0,0.295,-0.14); ikat.rotation.x = 0.7; grupRambut.add(ikat);
   }
 
   function arm(side){
     var sh = new THREE.Group(); sh.position.set(side*0.29, 0.62, 0); hips.add(sh);
     var upper = gabungMesh([
-      { geo:new THREE.SphereGeometry(0.105,16,12), y:-0.03,
+      { geo:new THREE.SphereGeometry(0.088,16,12), y:-0.03,
         sx:0.9, sy:1.15, sz:0.95 },
       { geo:new THREE.CapsuleGeometry(0.072,0.22,5,14), y:-0.17 }
     ], shirtMat);
@@ -6781,12 +6789,12 @@ function bangunRambut(p, kar){
   } else {
     buatRambutPendek(p.grupRambut, c, tambah);
     if (kar.gaya === "sanggul"){
-      var bun = tambah(new THREE.Mesh(new THREE.SphereGeometry(0.105,16,12),
+      var bun = tambah(new THREE.Mesh(new THREE.SphereGeometry(0.088,16,12),
         matRambut(c)));
-      bun.position.set(0,0.36,-0.17); p.grupRambut.add(bun);
-      var ikat = tambah(new THREE.Mesh(new THREE.TorusGeometry(0.07,0.02,8,16),
+      bun.position.set(0,0.335,-0.155); p.grupRambut.add(bun);
+      var ikat = tambah(new THREE.Mesh(new THREE.TorusGeometry(0.06,0.018,8,16),
         matKain(0xe2574c)));
-      ikat.position.set(0,0.315,-0.15); ikat.rotation.x = 0.7; p.grupRambut.add(ikat);
+      ikat.position.set(0,0.295,-0.14); ikat.rotation.x = 0.7; p.grupRambut.add(ikat);
     }
   }
 }
