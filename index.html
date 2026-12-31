@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- kampung-fix-20261226-sawah-rata-tanah: sawah rata tanah tanpa kotak tinggi, pematang rendah tipis bisa dilangkahi/dimasuki, papan petak kecil rendah, papan KAWASAN SAWAH jauh di atas kepala, jembatan bisa dilewati -->
-<!-- Kampung Netijzen publik · watermark diperbarui 25 Desember 2026 · Episode 3 tayang 25 Desember 2026 11.29 FB / 11.30 IG WIB: joglo susun 5 lantai usul Skyscraper Ordinary sudah berdiri di lahan kosong bekas danau lama di barat daya alun-alun dengan papan kecil “Joglo Susun 5 Lantai”, kata kunci JOGLO · sapaan antar karakter menyebut nama lawan bicara (ke Pak Kades “Halo, Pak Kades!”, ke warga lain “Halo, nama warga!”), tanpa halo warga · daftar warga jadi menu pencarian saja · kualitas grafik disamakan persis web pantauan · warga tercatat 5 dan bergerak hidup keliling desa · cooyy_01 dinyatakan meninggal dunia karena unfollow 30 Desember 2026, petak 15 kembali kosong · Ijjad petak 51 · petak 15, 36, dan 42 kosong · cca dinyatakan meninggal dunia · aturan baru 25 Desember 2026: usul bangunan hanya dibangun bila dukungan mencapai ambang minimal max(5, 10% jumlah warga dibulatkan ke atas) — 5 warga jadi minimal 5 dukungan; bila banyak usul, yang dibangun usul dukungan terbanyak dan tetap harus capai ambang · mode Gerakkan Karakterku: warga login nama user + kode rahasia dicek server login (token sesi tersimpan di perangkat, ganti password lewat server berlaku semua perangkat, fallback offline memakai penanda sesi lokal sesudah login server berhasil — tanpa verifier hash kode warga di sumber publik), joystick/WASD, kamera Ikut/Orang Pertama (dari mata karakter, hanya tangan+kaki terlihat di bawah layar saat jalan/duduk/mancing, seret buat menoleh, berlaku di luar dan interior)/Bebas, sapa, mancing di waduk/sungai dengan peluang tangkapan kecil 60%/sedang 30%/besar 10%, hasil pancingan dijual ke KopDes kecil 0,5/sedang 1/besar 2 koin lewat klaim komentar maksimal 5 ikan terjual per warga per hari (sudah terjual hari ini dihitung dari localStorage bertanggal per warga login, Jual Ikan hanya menjual sampai sisa kuota hari ini dan kelebihannya tetap di inventaris buat besok, sisa kuota tampil di panel), alat pancing di katalog KopDes 3 koin (alat_pancing) · tani + lumbung desa: Lumbung Desa berpapan nama di tanah terbuka utara sawah teratas (pusat x=30, z=-167,5, menghadap selatan ke sawah) dekat sawah datar timur waduk, bebas tumpang tindih sawah/waduk/sungai/jalan/petak, grafis sama kedua web · aturan tani: warga pemilik sawah beli benih KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), tanam, panen 3 hari, hasil panen dijual ke KopDes 2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti · panel Tani & Lumbung di mode login: pilih benih yang dimiliki/sudah dibeli lewat komentar + petak sawah, tanggal tanam localStorage per warga, status tumbuh/siap panen setelah 3 hari, tombol Panen lalu pilihan Jual ke KopDes (teks klaim komentar siap salin format: Jual panen ke KopDes: [tanaman] X, total T koin) atau Simpan di Lumbung (inventaris lumbung localStorage per warga, bisa dijual nanti dari panel), visual tanaman tumbuh di sawah tahap kecil→hijau→siap panen · Tabungan Desa: 41,5 koin (like bersih 23,5 + komentar 2 + share 3 + pembelian KopDes 13 = 41,5; Muhammad Khayat Tello petak 2 resmi memiliki alat pancing dibeli dari KopDes 3 koin, tampil di chip pencarian dan Kartu Petaknya; like +0,5, 5 komentar +1, share +3, dan pembelian KopDes masuk dana desa sama besar, kata kunci tidak masuk dana, KopDes membeli ikan/panen warga dibayar dari dana desa, saldo warga tidak diubah) terpaku di papan pengumuman sebagai Total Dana Desa: 41,5 koin · layout full screen 100dvh + menu hamburger: judul kecil melayang, panel menu berisi Gerakkan Karakterku/login, Cari Warga, KopDes + Tabungan Desa 40 koin, Papan Pengumuman, Aturan Desa, Unduh APK Android, musik on/off, isi lama di drawer buka-tutup yang scroll sendiri, joystick/tombol game tetap melayang saat login, identik kedua web · duduk santai: tombol Duduk Santai/Berdiri, pose menyesuaikan tempatnya — di kursi/bangku/sofa (alun-alun, gazebo, saung, dan interior Balai/joglo/rumah) pantat di dudukan, paha horizontal ke depan, betis vertikal, kaki menapak tanah/lantai; di tanah/lantai duduk lesehan bersila atau selonjor dengan pantat di tanah/lantai — berlaku karakter login dan warga otomatis di luar dan interior (warga kumpul sesekali duduk di bangku alun-alun, warga yang masuk bangunan sesekali duduk di kursi/sofa atau lesehan di lantai), berdiri lagi lewat tombol Berdiri atau dorongan analog, warga otomatis tidak duduk di tanah saat hujan · tombol Sapa menyapa warga/Pak Kades terdekat dalam radius wajar dengan namanya sambil melambai dan dibalas lambaian menyebut nama penyapa, kalau belum ada yang dekat gelembung Halo! plus arahan mendekat, tidak ada sapaan menyebut nama sendiri · analog floating halus hanya di area 1/3 kiri bawah layar (lebar 1/3 × tinggi 1/3), muncul di titik sentuh jempol di dalam area itu mengikuti geseran jempol dan kembali saat dilepas, sentuh di luar area itu memutar kamera bukan analog, deadzone kecil, kecepatan sebanding dorongan (pelan jalan, penuh lari), akselerasi/deselerasi mulus, belok mulus, kamera follow halus · masuk-keluar bangunan: Balai Warga/KopDes/joglo/lumbung desa bangunan umum siapa saja boleh masuk, rumah Muhammad menengah ke bawah (10 koin) pemilik bebas dan warga lain wajib minta izin di gerbang (pemilik dekat/di rumah menyilakan menyebut nama tamu, pemilik jauh menolak sopan), interior bersekat pintu antarruang sesuai tingkatan rumah KopDes sederhana 5/menengah ke bawah 10/menengah 20/tingkat 25/menengah ke atas 40/mewah 75/sultan 150 dengan nama tingkatan tampil saat masuk, analog jalan antarruang, collision dinding/sekat/perabot, warga otomatis sesekali masuk Balai/rumah sendiri · framing kamera interior joglo/Balai/KopDes/lumbung/rumah semua tingkatan: Kamera Ikut BERADA DI DALAM ruangan dekat belakang-atas karakter (dikurung inset kotak ruangan, tidak mundur keluar dinding), target di depan karakter + FOV interior 66° portrait, dinding depan + plafon + sekat sisi kamera disembunyikan PENUH (visible=false bukan pudarkan), plafon interior menutup langit/desa luar, seluruh interior + perabot + karakter mengisi layar, label nama di dalam ruangan jauh lebih kecil (0,20) dan lebih rendah, kamera orang pertama dari mata dengan tangan/kaki di bawah layar + pose duduk kursi vs lesehan + login server tetap -->
+<!-- Kampung Netijzen publik · watermark diperbarui 30 Desember 2026 · Episode 3 tayang 25 Desember 2026 11.29 FB / 11.30 IG WIB: joglo susun 5 lantai usul Skyscraper Ordinary sudah berdiri di lahan kosong bekas danau lama di barat daya alun-alun dengan papan kecil “Joglo Susun 5 Lantai”, kata kunci JOGLO · sapaan antar karakter menyebut nama lawan bicara (ke Pak Kades “Halo, Pak Kades!”, ke warga lain “Halo, nama warga!”), tanpa halo warga · daftar warga jadi menu pencarian saja · kualitas grafik disamakan persis web pantauan · warga tercatat 5 dan bergerak hidup keliling desa · Ijjad petak 51 · petak 15, 36, dan 42 kosong · cooyy_01 dinyatakan meninggal dunia karena unfollow pada 30 Desember 2026, petak 15 kembali kosong · cca dinyatakan meninggal dunia · aturan baru 25 Desember 2026: usul bangunan hanya dibangun bila dukungan mencapai ambang minimal max(5, 10% jumlah warga dibulatkan ke atas) — 5 warga jadi minimal 5 dukungan; bila banyak usul, yang dibangun usul dukungan terbanyak dan tetap harus capai ambang · mode Gerakkan Karakterku: warga login nama user + kode rahasia dicek server login (token sesi tersimpan di perangkat, ganti password lewat server berlaku semua perangkat, fallback offline memakai penanda sesi lokal sesudah login server berhasil — tanpa verifier hash kode warga di sumber publik), joystick/WASD, kamera Ikut/Orang Pertama (dari mata karakter, hanya tangan+kaki terlihat di bawah layar saat jalan/duduk/mancing, seret buat menoleh, berlaku di luar dan interior)/Bebas, sapa, mancing di waduk/sungai dengan peluang tangkapan kecil 60%/sedang 30%/besar 10%, hasil pancingan dijual ke KopDes kecil 0,5/sedang 1/besar 2 koin lewat klaim komentar maksimal 5 ikan terjual per warga per hari (sudah terjual hari ini dihitung dari localStorage bertanggal per warga login, Jual Ikan hanya menjual sampai sisa kuota hari ini dan kelebihannya tetap di inventaris buat besok, sisa kuota tampil di panel), alat pancing di katalog KopDes 3 koin (alat_pancing) · tani + lumbung desa: Lumbung Desa berpapan nama di tanah terbuka utara sawah teratas (pusat x=30, z=-167,5, menghadap selatan ke sawah) dekat sawah datar timur waduk, bebas tumpang tindih sawah/waduk/sungai/jalan/petak, grafis sama kedua web · aturan tani: warga pemilik sawah beli benih KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), tanam, panen 3 hari, hasil panen dijual ke KopDes 2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti · panel Tani & Lumbung di mode login: pilih benih yang dimiliki/sudah dibeli lewat komentar + petak sawah, tanggal tanam localStorage per warga, status tumbuh/siap panen setelah 3 hari, tombol Panen lalu pilihan Jual ke KopDes (teks klaim komentar siap salin format: Jual panen ke KopDes: [tanaman] X, total T koin) atau Simpan di Lumbung (inventaris lumbung localStorage per warga, bisa dijual nanti dari panel), visual tanaman tumbuh di sawah tahap kecil→hijau→siap panen · Tabungan Desa: 42 koin (like bersih 24 + komentar 2 + share 3 + pembelian KopDes 13 = 42; Muhammad Khayat Tello petak 2 resmi memiliki alat pancing dibeli dari KopDes 3 koin, tampil di chip pencarian dan Kartu Petaknya; like +0,5, 5 komentar +1, share +3, dan pembelian KopDes masuk dana desa sama besar, kata kunci tidak masuk dana, KopDes membeli ikan/panen warga dibayar dari dana desa, saldo warga tidak diubah) terpaku di papan pengumuman sebagai Total Dana Desa: 42 koin · layout full screen 100dvh + menu hamburger: judul kecil melayang, panel menu berisi Gerakkan Karakterku/login, Cari Warga, KopDes + Tabungan Desa 42 koin, Papan Pengumuman, Aturan Desa, Unduh APK Android, musik on/off, isi lama di drawer buka-tutup yang scroll sendiri, joystick/tombol game tetap melayang saat login, identik kedua web · duduk santai: tombol Duduk Santai/Berdiri, pose menyesuaikan tempatnya — di kursi/bangku/sofa (alun-alun, gazebo, saung, dan interior Balai/joglo/rumah) pantat di dudukan, paha horizontal ke depan, betis vertikal, kaki menapak tanah/lantai; di tanah/lantai duduk lesehan bersila atau selonjor dengan pantat di tanah/lantai — berlaku karakter login dan warga otomatis di luar dan interior (warga kumpul sesekali duduk di bangku alun-alun, warga yang masuk bangunan sesekali duduk di kursi/sofa atau lesehan di lantai), berdiri lagi lewat tombol Berdiri atau dorongan analog, warga otomatis tidak duduk di tanah saat hujan · tombol Sapa menyapa warga/Pak Kades terdekat dalam radius wajar dengan namanya sambil melambai dan dibalas lambaian menyebut nama penyapa, kalau belum ada yang dekat gelembung Halo! plus arahan mendekat, tidak ada sapaan menyebut nama sendiri · analog floating halus hanya di area 1/3 kiri bawah layar (lebar 1/3 × tinggi 1/3), muncul di titik sentuh jempol di dalam area itu mengikuti geseran jempol dan kembali saat dilepas, sentuh di luar area itu memutar kamera bukan analog, deadzone kecil, kecepatan sebanding dorongan (pelan jalan, penuh lari), akselerasi/deselerasi mulus, belok mulus, kamera follow halus · masuk-keluar bangunan: Balai Warga/KopDes/joglo/lumbung desa bangunan umum siapa saja boleh masuk, rumah Muhammad menengah ke bawah (10 koin) pemilik bebas dan warga lain wajib minta izin di gerbang (pemilik dekat/di rumah menyilakan menyebut nama tamu, pemilik jauh menolak sopan), interior bersekat pintu antarruang sesuai tingkatan rumah KopDes sederhana 5/menengah ke bawah 10/menengah 20/tingkat 25/menengah ke atas 40/mewah 75/sultan 150 dengan nama tingkatan tampil saat masuk, analog jalan antarruang, collision dinding/sekat/perabot, warga otomatis sesekali masuk Balai/rumah sendiri · framing kamera interior joglo/Balai/KopDes/lumbung/rumah semua tingkatan: Kamera Ikut BERADA DI DALAM ruangan dekat belakang-atas karakter (dikurung inset kotak ruangan, tidak mundur keluar dinding), target di depan karakter + FOV interior 66° portrait, dinding depan + plafon + sekat sisi kamera disembunyikan PENUH (visible=false bukan pudarkan), plafon interior menutup langit/desa luar, seluruh interior + perabot + karakter mengisi layar, label nama di dalam ruangan jauh lebih kecil (0,20) dan lebih rendah, kamera orang pertama dari mata dengan tangan/kaki di bawah layar + pose duduk kursi vs lesehan + login server tetap -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -551,10 +551,10 @@
     <p>Balai Warga dan joglo susun 5 lantai usul Skyscraper Ordinary sudah berdiri, kelima warganya hidup keliling desa. Follow saja — petak gratis nomor acak langsung jadi milikmu.</p>
     <button type="button" class="tabungan-pill" id="btn-tabungan" title="Lihat KopDes dan Tabungan Desa">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.5A6 6 0 1 1 9 15M9 6.5v5M7.2 8h3.6"/></svg>
-      Tabungan Desa: 41,5 koin
+      Tabungan Desa: 42 koin
     </button>
     <div class="apk-download">
-      <a class="apk-btn" href="kampung-netijzen.apk" download>
+      <a class="apk-btn" href="https://kampung-netijzen.pages.dev/kampung-netijzen.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
         Unduh APK Android
       </a>
@@ -609,7 +609,7 @@
 
   <div class="play-hud" id="play-hud" aria-label="Kendali karakter">
     <div class="play-top">
-      <div class="play-who"><small>KAMU MENGGERAKKAN</small><span id="play-who-name">—</span><span id="play-koin" class="play-koin">🪙 Koinmu: — · Dana Desa: 41,5 koin</span></div>
+      <div class="play-who"><small>KAMU MENGGERAKKAN</small><span id="play-who-name">—</span><span id="play-koin" class="play-koin">🪙 Koinmu: — · Dana Desa: 42 koin</span></div>
       <button type="button" class="play-btn small" id="btn-follow" aria-pressed="true" title="Ganti kamera: Ikut, Orang Pertama (dari mata karakter), atau Bebas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <span id="follow-label">Kamera Ikut</span>
@@ -719,7 +719,7 @@
       </form>
       <div id="jual-panel" hidden>
         <h2>Jual Ikan ke KopDes</h2>
-        <p class="sub">Hasil pancinganmu dibeli KopDes: ikan kecil 0,5 koin, sedang 1 koin, besar 2 koin. <strong>Maksimal 5 ikan terjual per warga per hari</strong> — kelebihannya tetap di keranjang buat dijual besok. Peluang tangkapan: kecil 60%, sedang 30%, besar 10%. Pembayarannya diambil dari <strong>Tabungan Desa: 41,5 koin</strong> (dana desa).</p>
+        <p class="sub">Hasil pancinganmu dibeli KopDes: ikan kecil 0,5 koin, sedang 1 koin, besar 2 koin. <strong>Maksimal 5 ikan terjual per warga per hari</strong> — kelebihannya tetap di keranjang buat dijual besok. Peluang tangkapan: kecil 60%, sedang 30%, besar 10%. Pembayarannya diambil dari <strong>Tabungan Desa: 42 koin</strong> (dana desa).</p>
         <div class="jual-list" id="jual-list"></div>
         <div id="jual-klaim-wrap">
           <label for="jual-klaim" style="display:block; margin-top:16px; font-size:13px; font-weight:800; color:var(--green-deep)">Klaim buat dikirim lewat komentar</label>
@@ -737,7 +737,7 @@
       </div>
       <div id="tani-panel" hidden>
         <h2>Tani &amp; Lumbung Desa</h2>
-        <p class="sub">Buat <strong>warga pemilik sawah</strong>: beli benih di KopDes lewat komentar — <strong>padi 2, jagung 2, cabai 3, sayur 2 koin</strong> — lalu tanam di sawahmu di sini. <strong>Panennya 3 hari</strong> sesudah tanam, hasil panen dijual ke KopDes <strong>2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin)</strong> lewat klaim komentar, atau <strong>disimpan di Lumbung Desa</strong> dekat sawah buat dijual nanti. Pembelian benihmu masuk ke dana desa, dan pembayaran jual panenmu diambil dari <strong>Tabungan Desa: 41,5 koin</strong>.</p>
+        <p class="sub">Buat <strong>warga pemilik sawah</strong>: beli benih di KopDes lewat komentar — <strong>padi 2, jagung 2, cabai 3, sayur 2 koin</strong> — lalu tanam di sawahmu di sini. <strong>Panennya 3 hari</strong> sesudah tanam, hasil panen dijual ke KopDes <strong>2x harga benih (padi 4, jagung 4, cabai 6, sayur 4 koin)</strong> lewat klaim komentar, atau <strong>disimpan di Lumbung Desa</strong> dekat sawah buat dijual nanti. Pembelian benihmu masuk ke dana desa, dan pembayaran jual panenmu diambil dari <strong>Tabungan Desa: 42 koin</strong>.</p>
         <form id="tani-form">
           <div class="tani-grid">
             <div class="login-field">
@@ -830,7 +830,7 @@
   <div class="drawer-head">
     <div>
       <h2>Menu Kampung Netijzen</h2>
-      <p><b>Tabungan Desa: 41,5 koin</b> · desa virtual dari komentar netizen</p>
+      <p><b>Tabungan Desa: 42 koin</b> · desa virtual dari komentar netizen</p>
     </div>
     <button type="button" class="drawer-close" id="menu-close" aria-label="Tutup menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
@@ -850,17 +850,17 @@
   </button>
   <button type="button" class="menu-item" data-menu="kopdes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.5A6 6 0 1 1 9 15M9 6.5v5M7.2 8h3.6"/></svg>
-    <span class="menu-text"><b>KopDes</b><small>Tabungan Desa: 41,5 koin · katalog bangunan, benih, hewan, peralatan</small></span>
+    <span class="menu-text"><b>KopDes</b><small>Tabungan Desa: 42 koin · katalog bangunan, benih, hewan, peralatan</small></span>
   </button>
   <button type="button" class="menu-item" data-menu="papan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-    <span class="menu-text"><b>Papan Pengumuman</b><small>Terpaku: Total Dana Desa: 41,5 koin, kabar warga, usul bangunan</small></span>
+    <span class="menu-text"><b>Papan Pengumuman</b><small>Terpaku: Total Dana Desa: 42 koin, kabar warga, usul bangunan</small></span>
   </button>
   <button type="button" class="menu-item" data-menu="aturan">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
     <span class="menu-text"><b>Aturan Desa</b><small>Koin, sawah, tani, lumbung, dana desa, dan cara mainnya</small></span>
   </button>
-  <a class="menu-item gold" href="kampung-netijzen.apk" download data-menu-apk>
+  <a class="menu-item gold" href="https://kampung-netijzen.pages.dev/kampung-netijzen.apk" download data-menu-apk>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
     <span class="menu-text"><b>Unduh APK Android</b><small>~674 KB · izinkan “pasang dari sumber ini” saat memasang</small></span>
   </a>
@@ -895,7 +895,7 @@
   <div class="content-head drawer-head" style="border-bottom:1px solid var(--line)">
     <div>
       <h2 id="content-title">Kampung Netijzen</h2>
-      <p><b>Tabungan Desa: 41,5 koin</b></p>
+      <p><b>Tabungan Desa: 42 koin</b></p>
     </div>
     <button type="button" class="drawer-close" id="content-close" aria-label="Tutup panel isi">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
@@ -905,7 +905,7 @@
   <section aria-labelledby="h-state">
     <div class="sec-head">
       <h2 id="h-state">Keadaan desa hari ini</h2>
-      <p>Persis seperti yang kamu lihat di atas — belum ditambah-tambahi. Lima warga sudah tercatat dan menempati petaknya: Muhammad Khayat Tello di petak 2, Telo di petak 3, Skyscraper Ordinary di petak 13, Serdadu Erf di petak 33, dan Ijjad di petak 51. Kabar duka: cooyy_01 dinyatakan meninggal dunia karena unfollow pada 30 Desember 2026, namanya dihapus dari peta dan daftar warga, dan petak 15 kembali kosong; cca juga dinyatakan meninggal dunia dan petak 42 kosong; petak 36 juga kosong. Rumah warga pertama juga sudah berdiri: Muhammad membeli <strong>rumah menengah ke bawah seharga 10 koin</strong> dari KopDes dan rumahnya kini berdiri di petak 2 menghadap alun-alun. Di belakang Balai Warga agak jauh kini terbentang danau waduk yang sudah diperluas, dialiri aliran yang turun dari celah pegunungan di utara, sungai besarnya mengalir menyusuri sisi timur desa, dengan kawasan sawah datar 15 petak di sisi timur danau yang belum ada yang memiliki, Episode 3 sudah tayang 25 Desember 2026 pukul 11.29 WIB di Facebook dan 11.30 WIB di Instagram: usulan warga pertama — joglo susun 5 lantai dari Skyscraper Ordinary (petak 13), dukungan 1 — sudah dibangun dan kini berdiri di lahan kosong bekas danau lama di barat daya alun-alun, lengkap dengan papan kecil “Joglo Susun 5 Lantai” di samping pintu masuknya, tidak menghalangi tangga dan jalur masuk, tanpa menimpa jalan, petak warga, petak kosong bernomor, waduk, sungai, sawah, maupun bangunan lain. Kata kunci episodenya: <strong>JOGLO</strong>. <strong>Lumbung Desa</strong> kini berdiri berpapan nama di tanah terbuka di utara sawah baris utara, dekat sawah datarnya: warga pemilik sawah bisa beli benih di KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), menanamnya, lalu <strong>panen 3 hari</strong> kemudian — hasil panennya dijual ke KopDes <strong>2x harga benih</strong> (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti.</p>
+      <p>Persis seperti yang kamu lihat di atas — belum ditambah-tambahi. Lima warga sudah tercatat dan menempati petaknya: Muhammad Khayat Tello di petak 2, Telo di petak 3, Skyscraper Ordinary di petak 13, Serdadu Erf di petak 33, dan Ijjad di petak 51. Kabar duka: Innalillahi wa inna ilaihi raji'un. Warga cooyy_01 (petak 15) dinyatakan meninggal dunia karena unfollow pada 30 Desember 2026. Petak 15 kembali kosong. Al-Fatihah untuknya. Sebelumnya cca juga dinyatakan meninggal dunia, namanya dihapus dari peta dan daftar warga, dan petak 42 kembali kosong; petak 36 juga kosong. Rumah warga pertama juga sudah berdiri: Muhammad membeli <strong>rumah menengah ke bawah seharga 10 koin</strong> dari KopDes dan rumahnya kini berdiri di petak 2 menghadap alun-alun. Di belakang Balai Warga agak jauh kini terbentang danau waduk yang sudah diperluas, dialiri aliran yang turun dari celah pegunungan di utara, sungai besarnya mengalir menyusuri sisi timur desa, dengan kawasan sawah datar 15 petak di sisi timur danau yang belum ada yang memiliki, Episode 3 sudah tayang 25 Desember 2026 pukul 11.29 WIB di Facebook dan 11.30 WIB di Instagram: usulan warga pertama — joglo susun 5 lantai dari Skyscraper Ordinary (petak 13), dukungan 1 — sudah dibangun dan kini berdiri di lahan kosong bekas danau lama di barat daya alun-alun, lengkap dengan papan kecil “Joglo Susun 5 Lantai” di samping pintu masuknya, tidak menghalangi tangga dan jalur masuk, tanpa menimpa jalan, petak warga, petak kosong bernomor, waduk, sungai, sawah, maupun bangunan lain. Kata kunci episodenya: <strong>JOGLO</strong>. <strong>Lumbung Desa</strong> kini berdiri berpapan nama di tanah terbuka di utara sawah baris utara, dekat sawah datarnya: warga pemilik sawah bisa beli benih di KopDes (padi 2, jagung 2, cabai 3, sayur 2 koin), menanamnya, lalu <strong>panen 3 hari</strong> kemudian — hasil panennya dijual ke KopDes <strong>2x harga benih</strong> (padi 4, jagung 4, cabai 6, sayur 4 koin) atau disimpan di lumbung desa buat dijual nanti.</p>
     </div>
     <div class="state-grid">
       <article class="state">
@@ -1083,8 +1083,8 @@
       <button type="button" class="btn btn-look" data-focus="toko">Lihat KopDes</button>
     </div>
     <div class="tabungan-panel">
-      <h3>Tabungan Desa: 41,5 koin</h3>
-      <p>Dana desa (tabungan desa) terkumpul dari awal: <strong>like bersih 23,5 koin + komentar 2 koin + share 3 koin + pembelian KopDes 13 koin = 41,5 koin</strong>.</p>
+      <h3>Tabungan Desa: 42 koin</h3>
+      <p>Dana desa (tabungan desa) terkumpul dari awal: <strong>like bersih 24 koin + komentar 2 koin + share 3 koin + pembelian KopDes 13 koin = 42 koin</strong>.</p>
       <p>Aturannya: warga dapat <strong>like +0,5 koin</strong>, <strong>5 komentar +1 koin</strong>, dan <strong>share +3 koin</strong> — jumlah yang sama besar juga masuk ke dana desa. <strong>Pembelian warga di KopDes masuk ke dana desa</strong> sebesar harga belinya. <strong>Kata kunci episode tidak masuk dana desa</strong> (2 koinnya buat warga saja). Dana desa inilah yang dipakai <strong>KopDes membeli ikan dan hasil panen warga</strong> — pembayaran jual ikan/panenmu dibayar dari dana desa ini. <strong>Lapor bug yang terbukti benar dapat bounty 5 koin, dibayar dari dana desa.</strong></p>
     </div>
     <div class="catalog">
@@ -1199,8 +1199,8 @@
       <div class="rule">
         <div class="step">7</div>
         <div>
-          <h3>Tabungan / Dana Desa: 41,5 koin</h3>
-          <p><strong>Tabungan Desa: 41,5 koin</strong> terkumpul dari awal: like bersih 23,5 koin + komentar 2 koin + share 3 koin + pembelian KopDes 13 koin = 41,5 koin. Setiap koin yang diterima warga dari <strong>like (+0,5)</strong>, <strong>5 komentar (+1)</strong>, dan <strong>share (+3)</strong> juga masuk ke dana desa sama besar, dan <strong>pembelian warga di KopDes masuk ke dana desa</strong> sebesar harga belinya. <strong>Kata kunci episode tidak masuk dana desa.</strong> Dana desa ini dipakai <strong>KopDes membeli ikan dan hasil panen warga</strong>, jadi pembayaran jual ikan/panenmu dibayar dari dana desa. <strong>Lapor bug yang terbukti benar dapat bounty 5 koin, dibayar dari dana desa.</strong></p>
+          <h3>Tabungan / Dana Desa: 42 koin</h3>
+          <p><strong>Tabungan Desa: 42 koin</strong> terkumpul dari awal: like bersih 24 koin + komentar 2 koin + share 3 koin + pembelian KopDes 13 koin = 42 koin. Setiap koin yang diterima warga dari <strong>like (+0,5)</strong>, <strong>5 komentar (+1)</strong>, dan <strong>share (+3)</strong> juga masuk ke dana desa sama besar, dan <strong>pembelian warga di KopDes masuk ke dana desa</strong> sebesar harga belinya. <strong>Kata kunci episode tidak masuk dana desa.</strong> Dana desa ini dipakai <strong>KopDes membeli ikan dan hasil panen warga</strong>, jadi pembayaran jual ikan/panenmu dibayar dari dana desa. <strong>Lapor bug yang terbukti benar dapat bounty 5 koin, dibayar dari dana desa.</strong></p>
         </div>
       </div>
     </div>
@@ -1228,7 +1228,7 @@
 </main>
 
 <footer>
-  <span>Kampung Netijzen — desa virtual yang dibangun dari komentar netizen. Diperbarui 30 Desember 2026 · Episode 3 tayang · joglo susun 5 lantai sudah berdiri · 5 warga tercatat · petak 15, 36, dan 42 kosong · usul bangunan dibangun bila dukungan mencapai minimal 5 (10% jumlah warga, paling sedikit 5) · Lumbung Desa berdiri dekat sawah · tani: benih KopDes padi/jagung/sayur 2, cabai 3 koin, panen 3 hari, jual 2x harga benih atau simpan di lumbung · Tabungan Desa: 41,5 koin.</span>
+  <span>Kampung Netijzen — desa virtual yang dibangun dari komentar netizen. Diperbarui 30 Desember 2026 · Episode 3 tayang · joglo susun 5 lantai sudah berdiri · 5 warga tercatat · petak 15, 36, dan 42 kosong · usul bangunan dibangun bila dukungan mencapai minimal 5 (10% jumlah warga, paling sedikit 5) · Lumbung Desa berdiri dekat sawah · tani: benih KopDes padi/jagung/sayur 2, cabai 3 koin, panen 3 hari, jual 2x harga benih atau simpan di lumbung · Tabungan Desa: 42 koin.</span>
   <a href="https://www.facebook.com/profile.php?id=61597661589696" target="_blank" rel="noopener">Halaman Facebook ↗</a>
 </footer>
 </div>
@@ -1247,8 +1247,8 @@
 
   <article class="pin-card">
     <span class="pin-tag">Terpaku · Dana Desa</span>
-    <h3>Total Dana Desa: 41,5 koin</h3>
-    <p>Tabungan Desa sekarang <strong>41,5 koin</strong>, terkumpul dari awal: <strong>like bersih 23,5 koin + komentar 2 koin + share 3 koin + pembelian KopDes 13 koin = 41,5 koin</strong>.</p>
+    <h3>Total Dana Desa: 42 koin</h3>
+    <p>Tabungan Desa sekarang <strong>42 koin</strong>, terkumpul dari awal: <strong>like bersih 24 koin + komentar 2 koin + share 3 koin + pembelian KopDes 13 koin = 42 koin</strong>.</p>
     <p style="margin-top:8px">Aturannya: <strong>like +0,5 koin, 5 komentar +1 koin, share +3 koin</strong> buat warga — jumlah yang sama besar juga masuk ke dana desa — dan <strong>pembelian warga di KopDes menambah dana desa</strong> sebesar harga belinya. <strong>Kata kunci episode tidak masuk dana desa.</strong> Dana desa ini dipakai <strong>KopDes membeli ikan dan hasil panen warga</strong> — pembayaran jual ikan/panen dibayar dari dana desa. <strong>Lapor bug yang terbukti benar dapat bounty 5 koin, dibayar dari dana desa.</strong></p>
   </article>
 
@@ -1266,8 +1266,9 @@
 
   <article class="pin-card">
     <span class="pin-tag">Berita duka</span>
-    <h3>cooyy_01 meninggal dunia</h3>
-    <p>Innalillahi wa inna ilaihi raji'un. Warga cooyy_01 (petak 15) dinyatakan meninggal dunia karena unfollow pada 30 Desember 2026. Petak 15 kembali kosong dan siap diberikan acak ke warga baru berikutnya. Sekarang Kampung Netijzen punya 5 warga tercatat. Al-Fatihah.</p>
+    <h3>cooyy_01 dinyatakan meninggal dunia</h3>
+    <p>Innalillahi wa inna ilaihi raji'un. Warga cooyy_01 (petak 15) dinyatakan meninggal dunia karena unfollow pada 30 Desember 2026. Petak 15 kembali kosong. Al-Fatihah untuknya.</p>
+    <p style="margin-top:8px">Sekarang Kampung Netijzen punya 5 warga tercatat: Muhammad Khayat Tello (petak 2), Telo (petak 3), Skyscraper Ordinary (petak 13), Serdadu Erf (petak 33), dan Ijjad (petak 51). Petak 15, 36, dan 42 kosong.</p>
   </article>
 
   <article class="pin-card">
@@ -1326,12 +1327,12 @@
       <span class="proposer">Pengusul: Skyscraper Ordinary (petak 13)</span>
       <span class="support"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 22V11H3.5v11H7zm1.5 0h8.9c.8 0 1.5-.5 1.7-1.3l1.4-6.2c.2-1-.5-1.9-1.5-1.9h-5l.8-3.7c.1-.6-.1-1.3-.6-1.7L12.4 6 8.5 10.2V22z"/></svg>Dukungan: 1</span>
     </div>
-    <p class="proposal-note">Usulan warga pertama yang tertempel di papan ini sudah dibangun di Episode 3 (tayang 25 Desember 2026) dan berdiri di lahan kosong bekas danau lama di barat daya alun-alun, sebelum aturan ambang dukungan berlaku. Mulai sekarang, usul bangunan hanya dibangun bila dukungannya mencapai ambang minimal: 10% jumlah warga (dibulatkan ke atas), paling sedikit 5 dukungan — warga sekarang 6 orang, jadi minimal 5 dukungan. Kalau ada banyak usul, yang dibangun adalah usul dengan dukungan terbanyak, dan tetap harus mencapai ambang minimal itu dulu. Ajukan usulanmu sendiri dan kumpulkan dukungannya.</p>
+    <p class="proposal-note">Usulan warga pertama yang tertempel di papan ini sudah dibangun di Episode 3 (tayang 25 Desember 2026) dan berdiri di lahan kosong bekas danau lama di barat daya alun-alun, sebelum aturan ambang dukungan berlaku. Mulai sekarang, usul bangunan hanya dibangun bila dukungannya mencapai ambang minimal: 10% jumlah warga (dibulatkan ke atas), paling sedikit 5 dukungan — warga sekarang 5 orang, jadi minimal 5 dukungan. Kalau ada banyak usul, yang dibangun adalah usul dengan dukungan terbanyak, dan tetap harus mencapai ambang minimal itu dulu. Ajukan usulanmu sendiri dan kumpulkan dukungannya.</p>
   </article>
 
   <div class="board-empty">
     <h3>Punya usul lain buat desa?</h3>
-    <p>Tulis di komentar halaman Facebook dan kumpulkan dukungannya. Usul hanya dibangun bila mencapai ambang minimal: 10% jumlah warga (dibulatkan ke atas), paling sedikit 5 dukungan — sekarang warga 6 orang, jadi minimal 5 dukungan. Bila banyak usul, yang dibangun usul dengan dukungan terbanyak, tetap harus mencapai ambang minimal itu dulu.</p>
+    <p>Tulis di komentar halaman Facebook dan kumpulkan dukungannya. Usul hanya dibangun bila mencapai ambang minimal: 10% jumlah warga (dibulatkan ke atas), paling sedikit 5 dukungan — sekarang warga 5 orang, jadi minimal 5 dukungan. Bila banyak usul, yang dibangun usul dengan dukungan terbanyak, tetap harus mencapai ambang minimal itu dulu.</p>
     <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61597661589696" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
       Tulis Usulan di Facebook
@@ -2303,7 +2304,7 @@ var numberedPlots = [];
   });
   scene.add(stakes);
   var near = plots.filter(function(p){
-    if (Math.hypot(p[0]-21.5,p[1]+72.5) < 1 || Math.hypot(p[0]+7,p[1]-43) < 1 || Math.hypot(p[0]+36,p[1]+39.5) < 1) return false; /* petak 13, 33 & 15 */
+    if (Math.hypot(p[0]-21.5,p[1]+72.5) < 1 || Math.hypot(p[0]+7,p[1]-43) < 1) return false; /* petak 13 & 33 */
     return Math.hypot(p[0],p[1]) < 95;
   });
   var flagCols = [0xe9a820, 0x2b9a5b, 0xe2574c, 0x2f7fc4, 0xf2f0e6];
@@ -3072,7 +3073,7 @@ function signTexture(lines, bg, fg, accent){
     }
     paper(258, 380, 420, 400, -0.025,
       ["Selamat datang,", "para warga!"],
-      ["Muhammad Khayat Tello (2)", "Telo (3)", "Skyscraper Ordinary (13)", "Duka cooyy_01 · petak 15 kosong", "Serdadu Erf (33)", "Ijjad (51)", "Duka cca · petak 42 kosong", "Follow Page = jadi warga"], "#d63b28");
+      ["Muhammad Khayat Tello (2)", "Telo (3)", "Skyscraper Ordinary (13)", "Serdadu Erf (33)", "Ijjad (51)", "Duka cooyy_01 · petak 15 kosong", "Duka cca · petak 42 kosong", "Follow Page = jadi warga"], "#d63b28");
     paper(770, 380, 420, 400, 0.02,
       ["Episode 3 tayang!"],
       ["Joglo Susun 5 Lantai", "sudah berdiri!", "", "Usul:", "Skyscraper Ordinary", "(petak 13)", "Kata kunci: JOGLO"], "#1e7a46");
@@ -6594,7 +6595,7 @@ var waktuDesa = (function(){
    server tidak terjangkau, warga yang pernah login server berhasil
    di perangkat ini tetap bisa masuk mode offline memakai penanda
    sesi lokalnya. Posisi terakhir dan keranjang ikan juga tersimpan di perangkat ini. */
-var DANA_DESA = 41.5;
+var DANA_DESA = 42;
 var WARGA_LOGIN = {
   petak2:    { nama:"Muhammad Khayat Tello", petak:2, koin:6 },
   petak3:    { nama:"Telo", petak:3, koin:4 },
@@ -10541,7 +10542,7 @@ document.querySelectorAll("[data-focus]").forEach(function(b){
 
 /* ---------- Menu hamburger + drawer isi (full screen) ----------
    Desa 3D memenuhi layar; isi lama (keadaan desa, cari warga, koin
-   & sawah, KopDes + Tabungan Desa: 41,5 koin, aturan, wajah desa)
+   & sawah, KopDes + Tabungan Desa: 42 koin, aturan, wajah desa)
    tinggal di drawer kanan yang scroll sendiri dan cuma muncul saat
    dibuka dari menu. Joystick/tombol game tetap melayang saat login. */
 (function(){
@@ -10827,9 +10828,29 @@ frame();
    b.onclick=function(){
      var s=sesi(),key=s&&s.key, teks="Beli "+nama+(key&&petak[key]?" untuk petak "+petak[key]:"");
      var info=(key&&saldo[key]!=null)?"\nKoinmu: "+String(saldo[key]).replace(".",",")+" · Harga: "+price.textContent+(saldo[key]>=harga?" · cukup ✅":" · belum cukup ❌"):"\nLogin dulu biar saldo koinmu tampil.";
-     function done(){alert("Teks pembelian tersalin:\n"+teks+info+"\n\nTempel sebagai komentar/DM Facebook/Instagram Kampung Netijzen, diproses maksimal 5 menit. Koin kepotong setelah diproses Pak Kades.");}
-     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(teks).then(done,function(){prompt("Salin teks ini lalu tempel sebagai komentar/DM:",teks)});}
-     else prompt("Salin teks ini lalu tempel sebagai komentar/DM:",teks);
+     function tampil(tersalin){
+       var wrap=document.getElementById("kopdes-salin");
+       if(!wrap){
+         wrap=document.createElement("div");wrap.id="kopdes-salin";wrap.className="login-wrap";
+         wrap.setAttribute("role","dialog");wrap.setAttribute("aria-modal","true");
+         var card=document.createElement("div");card.className="login-card";
+         var h=document.createElement("h2");h.id="kopdes-salin-judul";card.appendChild(h);
+         var sub=document.createElement("p");sub.className="sub";sub.id="kopdes-salin-sub";card.appendChild(sub);
+         var ta=document.createElement("textarea");ta.id="kopdes-salin-teks";ta.className="klaim-box";ta.rows=3;ta.readOnly=true;card.appendChild(ta);
+         var act=document.createElement("div");act.className="login-actions";
+         var tutup=document.createElement("button");tutup.type="button";tutup.className="btn btn-ghost";tutup.textContent="Tutup";
+         tutup.onclick=function(){wrap.classList.remove("open")};
+         act.appendChild(tutup);card.appendChild(act);wrap.appendChild(card);
+         wrap.addEventListener("click",function(e){if(e.target===wrap)wrap.classList.remove("open")});
+         document.body.appendChild(wrap);
+       }
+       document.getElementById("kopdes-salin-judul").textContent=tersalin?"Teks pembelian tersalin":"Salin teks pembelian ini";
+       document.getElementById("kopdes-salin-sub").textContent=(tersalin?"":"Salin teks di bawah, lalu ")+"tempel sebagai komentar/DM Facebook/Instagram Kampung Netijzen, diproses maksimal 5 menit. Koin kepotong setelah diproses Pak Kades."+info;
+       var box=document.getElementById("kopdes-salin-teks");box.value=teks;
+       wrap.classList.add("open");box.focus();box.select();
+     }
+     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(teks).then(function(){tampil(true)},function(){tampil(false)});}
+     else tampil(false);
    };
    li.appendChild(b);
  });
